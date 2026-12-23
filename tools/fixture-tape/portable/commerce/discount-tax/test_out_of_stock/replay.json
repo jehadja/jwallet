@@ -1,0 +1,250 @@
+{
+    "schema": "jwallet-host-fixture-tape-v1",
+    "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_out_of_stock",
+    "profile": {
+        "app_timezone": "UTC",
+        "php_default_timezone": "UTC",
+        "php_version": "8.3.27",
+        "php_int_size": 8,
+        "precision": "14",
+        "serialize_precision": "-1"
+    },
+    "fixtures": [
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Buyer",
+            "logical_table": "users",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "email"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Carolyn Kling DDS"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "kerluke.kyle@example.org"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Carolyn Kling DDS"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "kerluke.kyle@example.org"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "1"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Carolyn Kling DDS"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "kerluke.kyle@example.org"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\ItemDiscountTax",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "brakus.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "250"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "brakus.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "250"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "1"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "brakus.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "250"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:20:13"
+                    }
+                }
+            ]
+        }
+    ],
+    "entropy": []
+}

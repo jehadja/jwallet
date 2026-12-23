@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/bookkeeper/test_sync/capture/phpunit.xml" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.100980">
+    <testsuite name="Fixture replay" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.100980">
+      <testsuite name="Bavix\Wallet\Test\Units\Service\BookkeeperTest" file="tools/fixture-tape/evidence/remaining-hosts/bookkeeper/test_sync/capture/BookkeeperTest.php" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.100980">
+        <testcase name="test_sync" file="tools/fixture-tape/evidence/remaining-hosts/bookkeeper/test_sync/capture/BookkeeperTest.php" line="17" class="Bavix\Wallet\Test\Units\Service\BookkeeperTest" classname="Bavix.Wallet.Test.Units.Service.BookkeeperTest" assertions="2" time="0.100980"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

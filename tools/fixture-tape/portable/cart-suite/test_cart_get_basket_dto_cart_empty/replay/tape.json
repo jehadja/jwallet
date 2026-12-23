@@ -1,0 +1,14 @@
+{
+    "schema": "jwallet-host-fixture-tape-v1",
+    "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_get_basket_dto_cart_empty",
+    "profile": {
+        "app_timezone": "UTC",
+        "php_default_timezone": "UTC",
+        "php_version": "8.3.27",
+        "php_int_size": 8,
+        "precision": "14",
+        "serialize_precision": "-1"
+    },
+    "fixtures": [],
+    "entropy": []
+}

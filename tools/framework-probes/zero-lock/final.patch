@@ -1,0 +1,572 @@
+--- pristine/laravel-rust-0.2.0/src/cache/database.rs
++++ candidate/laravel-rust-0.2.0/src/cache/database.rs
+@@ -184,6 +184,29 @@
+ 
+     async fn put(&self, key: &str, value: String, ttl: Duration) -> Result<()> {
+         self.put_many(vec![(key.to_owned(), value)], ttl).await
++    }
++
++    // Match this backend's established ten-year forever lifetime, not infinity.
++    async fn forever(&self, key: &str, value: String) -> Result<bool> {
++        self.put(key, value, Duration::from_secs(315_360_000)).await?;
++        Ok(true)
++    }
++
++    async fn forever_many(&self, values: Vec<(String, String)>) -> Result<bool> {
++        self.put_many(values, Duration::from_secs(315_360_000)).await?;
++        Ok(true)
++    }
++
++    async fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> Result<bool> {
++        let was_empty = values.is_empty();
++        self.put_many(values, ttl).await?;
++        Ok(!was_empty)
++    }
++
++    // Delete's success differs from the existing had-value forget contract.
++    async fn delete(&self, key: &str) -> Result<bool> {
++        self.forget(key).await?;
++        Ok(true)
+     }
+ 
+     async fn add(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
+@@ -349,6 +372,10 @@
+         Ok(acquired)
+     }
+ 
++    async fn acquire_lock_until_release(&self, name: &str, owner: &str) -> Result<bool> {
++        self.acquire_lock(name, owner, Duration::from_secs(86_400)).await
++    }
++
+     async fn release_lock(&self, name: &str, owner: &str) -> Result<bool> {
+         let released = self
+             .locks()?
+--- pristine/laravel-rust-cache-0.2.0/src/cache/failover.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/failover.rs
+@@ -129,6 +129,22 @@
+         self.attempt(|store| store.put(key, value.clone(), ttl)).await
+     }
+ 
++    async fn forever(&self, key: &str, value: String) -> Result<bool> {
++        self.attempt(|store| store.forever(key, value.clone())).await
++    }
++    async fn forever_many(&self, values: Vec<(String, String)>) -> Result<bool> {
++        self.attempt(|store| store.forever_many(values.clone())).await
++    }
++
++    async fn put_with_result(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
++        self.attempt(|store| store.put_with_result(key, value.clone(), ttl)).await
++    }
++    async fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> Result<bool> {
++        self.attempt(|store| store.put_many_with_result(values.clone(), ttl)).await
++    }
++    async fn delete(&self, key: &str) -> Result<bool> { self.attempt(|store| store.delete(key)).await }
++    async fn clear_with_result(&self) -> Result<bool> { self.attempt(|store| store.clear_with_result()).await }
++
+     async fn add(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
+         self.attempt(|store| store.add(key, value.clone(), ttl)).await
+     }
+@@ -174,6 +190,10 @@
+         self.lock_store().acquire_lock(name, owner, ttl).await
+     }
+ 
++    async fn acquire_lock_until_release(&self, name: &str, owner: &str) -> Result<bool> {
++        self.lock_store().acquire_lock_until_release(name, owner).await
++    }
++
+     async fn release_lock(&self, name: &str, owner: &str) -> Result<bool> {
+         self.lock_store().release_lock(name, owner).await
+     }
+--- pristine/laravel-rust-cache-0.2.0/src/cache/lazy.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/lazy.rs
+@@ -17,6 +17,26 @@
+ 
+     fn put<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<()>> {
+         Box::pin(async move { self.get().await?.put(key, value, ttl).await })
++    }
++
++    fn forever<'a>(&'a self, key: &'a str, value: String) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(async move { self.get().await?.forever(key, value).await })
++    }
++    fn forever_many(&self, values: Vec<(String, String)>) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(async move { self.get().await?.forever_many(values).await })
++    }
++
++    fn put_with_result<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(async move { self.get().await?.put_with_result(key, value, ttl).await })
++    }
++    fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(async move { self.get().await?.put_many_with_result(values, ttl).await })
++    }
++    fn delete<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(async move { self.get().await?.delete(key).await })
++    }
++    fn clear_with_result(&self) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(async move { self.get().await?.clear_with_result().await })
+     }
+ 
+     fn add<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<bool>> {
+@@ -69,6 +89,10 @@
+         Box::pin(async move { self.get().await?.acquire_lock(name, owner, ttl).await })
+     }
+ 
++    fn acquire_lock_until_release<'a>(&'a self, name: &'a str, owner: &'a str) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(async move { self.get().await?.acquire_lock_until_release(name, owner).await })
++    }
++
+     fn release_lock<'a>(&'a self, name: &'a str, owner: &'a str) -> BoxFuture<'a, Result<bool>> {
+         Box::pin(async move { self.get().await?.release_lock(name, owner).await })
+     }
+--- pristine/laravel-rust-cache-0.2.0/src/cache/lock.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/lock.rs
+@@ -51,10 +51,17 @@
+     key: String,
+     owner: String,
+     ttl: Duration,
++    until_release: bool,
+     between_attempts: Duration,
+ }
+ 
+ impl Lock {
++    pub(super) fn until_release(mut self) -> Self {
++        self.until_release = true;
++        self
++    }
++
++
+     pub(super) fn new(
+         store: Arc<dyn ErasedStore>,
+         name: &str,
+@@ -68,6 +75,7 @@
+             key,
+             owner: owner.map_or_else(owner_token, str::to_owned),
+             ttl,
++            until_release: false,
+             between_attempts: Duration::from_millis(250),
+         }
+     }
+@@ -105,6 +113,9 @@
+     ///
+     /// Panics outside an application context.
+     pub async fn acquire(&self) -> Result<bool> {
++        if self.until_release {
++            return self.store().acquire_lock_until_release(&self.key, &self.owner).await;
++        }
+         self.store()
+             .acquire_lock(&self.key, &self.owner, self.positive_ttl(self.ttl)?)
+             .await
+--- pristine/laravel-rust-cache-0.2.0/src/cache/memory.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/memory.rs
+@@ -91,6 +91,25 @@
+         Ok(())
+     }
+ 
++    async fn forever(&self, key: &str, value: String) -> Result<bool> {
++        let now = crate::clock::system_now();
++        let mut entries = self.entries();
++        entries.values.insert(key.to_owned(), Entry { value, expires_at: None });
++        entries.writes_since_sweep += 1;
++        if entries.writes_since_sweep >= (entries.values.len() + entries.locks.len()).max(64) {
++            entries.values.retain(|_, entry| entry.is_live(now));
++            entries.locks.retain(|_, lock| lock.is_live(now));
++            entries.writes_since_sweep = 0;
++        }
++        Ok(true)
++    }
++
++    async fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> Result<bool> {
++        let was_empty = values.is_empty();
++        self.put_many(values, ttl).await?;
++        Ok(!was_empty)
++    }
++
+     async fn add(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
+         let now = crate::clock::system_now();
+         let mut entries = self.entries();
+@@ -210,6 +229,19 @@
+             .locks
+             .insert(name.to_owned(), Entry::new(owner.to_owned(), ttl, now));
+ 
++        Ok(true)
++    }
++
++    async fn acquire_lock_until_release(&self, name: &str, owner: &str) -> Result<bool> {
++        let now = crate::clock::system_now();
++        let mut entries = self.entries();
++        if entries.held_lock(name, now).is_some() {
++            return Ok(false);
++        }
++        entries.locks.insert(name.to_owned(), Entry {
++            value: owner.to_owned(),
++            expires_at: None,
++        });
+         Ok(true)
+     }
+ 
+--- pristine/laravel-rust-cache-0.2.0/src/cache/redis.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/redis.rs
+@@ -115,6 +115,26 @@
+             .map_err(self.failed())
+     }
+ 
++    async fn forever(&self, key: &str, value: String) -> Result<bool> {
++        let _: () = self.connection()?.set(key, value).await.map_err(self.failed())?;
++        Ok(true)
++    }
++
++    async fn forever_many(&self, values: Vec<(String, String)>) -> Result<bool> {
++        let connection = self.connection()?;
++        let _: Vec<()> = try_join_all(values.into_iter().map(|(key, value)| {
++            let mut connection = connection.clone();
++            async move { connection.set(key, value).await }
++        })).await.map_err(self.failed())?;
++        Ok(true)
++    }
++
++    async fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> Result<bool> {
++        let was_empty = values.is_empty();
++        self.put_many(values, ttl).await?;
++        Ok(!was_empty)
++    }
++
+     async fn add(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
+         let stored = self
+             .connection()?
+@@ -205,6 +225,10 @@
+         Ok(acquired.is_some())
+     }
+ 
++    async fn acquire_lock_until_release(&self, name: &str, owner: &str) -> Result<bool> {
++        self.lock_connection()?.set_nx(name, owner).await.map_err(self.lock_failed())
++    }
++
+     async fn release_lock(&self, name: &str, owner: &str) -> Result<bool> {
+         let mut connection = self.lock_connection()?;
+ 
+--- pristine/laravel-rust-cache-0.2.0/src/cache/repository.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/repository.rs
+@@ -282,6 +282,103 @@
+         Ok(())
+     }
+ 
++    /// Store a typed value through the selected store's forever capability.
++    ///
++    /// # Errors
++    /// Fails on serialization or a backend error.
++    /// # Panics
++    /// Panics outside an application context.
++    pub async fn forever(&self, key: &str, value: impl Serialize) -> Result<bool> {
++        let context = context();
++        let value = self.encode(key, value)?;
++        let started = Instant::now();
++        let prefixed = self.key(key);
++        let span = self.span("cache.forever", Some(key));
++        let stored = self.trace(&span, self.store.forever(&prefixed, value)).await?;
++        self.forget_memoized(&context, [prefixed.as_str()]);
++        span.in_scope(|| tracing::debug!(target: TARGET, store = %self.name, key, forever = true,
++            duration_ms = duration_ms(started.elapsed()), "Cache forever write completed"));
++        Ok(stored)
++    }
++
++    /// Store typed values through the selected store's batch forever capability.
++    ///
++    /// Serializes the complete batch before any backend write.
++    /// # Errors
++    /// Fails on serialization or a backend error.
++    /// # Panics
++    /// Panics outside an application context.
++    pub async fn forever_many<K: AsRef<str>, V: Serialize>(
++        &self, values: impl IntoIterator<Item = (K, V)>,
++    ) -> Result<bool> {
++        let context = context();
++        let values = values.into_iter().map(|(key, value)| {
++            Ok((key.as_ref().to_owned(), self.encode(key.as_ref(), value)?))
++        }).collect::<Result<Vec<_>>>()?;
++        let (keys, prefixed): (Vec<String>, Vec<(String, String)>) = values.into_iter().map(|(key, value)| {
++            let prefixed = self.key(&key); (key, (prefixed, value))
++        }).unzip();
++        let prefixed_keys: Vec<_> = prefixed.iter().map(|(key, _)| key.clone()).collect();
++        let started = Instant::now();
++        let span = self.span("cache.forever", None);
++        let stored = self.trace(&span, self.store.forever_many(prefixed)).await?;
++        self.forget_memoized(&context, prefixed_keys.iter().map(String::as_str));
++        span.in_scope(|| { for key in &keys { tracing::debug!(target: TARGET, store = %self.name, key,
++            forever = true, duration_ms = duration_ms(started.elapsed()), "Cache forever write completed"); } });
++        Ok(stored)
++    }
++
++    /// Store a finite value, preserving the selected backend's boolean result.
++    pub async fn put_with_result(&self, key: &str, value: impl Serialize, ttl: impl Into<ZonedDateTimeArithmetic>) -> Result<bool> {
++        let context = context();
++        let ttl = exact_duration(ttl);
++        if ttl.is_zero() { return self.delete(key).await; }
++        let value = self.encode(key, value)?;
++        let prefixed = self.key(key);
++        let started = Instant::now();
++        let span = self.span("cache.put", Some(key));
++        let stored = self.trace(&span, self.store.put_with_result(&prefixed, value, ttl)).await?;
++        self.forget_memoized(&context, [prefixed.as_str()]);
++        span.in_scope(|| self.written(key, ttl, started.elapsed()));
++        Ok(stored)
++    }
++    /// Store a finite batch through a selected batch-result capability.
++    pub async fn put_many_with_result<K: AsRef<str>, V: Serialize>(&self, values: impl IntoIterator<Item=(K,V)>, ttl: impl Into<ZonedDateTimeArithmetic>) -> Result<bool> {
++        let context = context();
++        let ttl = exact_duration(ttl);
++        let values = values.into_iter().map(|(key,value)| Ok((key.as_ref().to_owned(), self.encode(key.as_ref(), value)?))).collect::<Result<Vec<_>>>()?;
++        if ttl.is_zero() {
++            let mut removed = true;
++            for (key, _) in values { let actual = self.delete(&key).await?; removed &= actual; }
++            return Ok(removed);
++        }
++        let (keys,prefixed):(Vec<String>,Vec<(String,String)>) = values.into_iter().map(|(key,value)| {let prefixed=self.key(&key);(key,(prefixed,value))}).unzip();
++        let prefixed_keys:Vec<_> = prefixed.iter().map(|(key,_)|key.clone()).collect();
++        let started = Instant::now();
++        let span = self.span("cache.put",None);
++        let stored = self.trace(&span,self.store.put_many_with_result(prefixed,ttl)).await?;
++        self.forget_memoized(&context,prefixed_keys.iter().map(String::as_str));
++        span.in_scope(|| {for key in &keys {self.written(key,ttl,started.elapsed());}});
++        Ok(stored)
++    }
++    /// Delete through the selected backend's result capability, without changing forget.
++    pub async fn delete(&self, key: &str) -> Result<bool> {
++        let context = context();
++        let prefixed=self.key(key);
++        let span=self.span("cache.remove",Some(key));
++        let removed=self.trace(&span,self.store.delete(&prefixed)).await?;
++        self.forget_memoized(&context,[prefixed.as_str()]);
++        Ok(removed)
++    }
++    /// Clear through the selected backend's result capability, without changing flush.
++    pub async fn clear_with_result(&self) -> Result<bool> {
++        let context = context();
++        let span=self.span("cache.flush",None);
++        let cleared = self.trace(&span,self.store.clear_with_result()).await?;
++        context.local::<crate::cache::Memos>().clear(self.id);
++        Ok(cleared)
++    }
++
+     /// Store a value only when the key has none, and say whether it was stored. Checking
+     /// and storing are one atomic operation, so concurrent callers can use `add` as a claim.
+     /// A zero TTL stores nothing.
+@@ -661,6 +758,12 @@
+         Lock::new(Arc::clone(&self.store), name, self.key(name), exact_duration(ttl), None)
+     }
+ 
++    /// Acquire a lease using the selected backend's until-release policy.
++    #[must_use]
++    pub fn lock_until_release(&self, name: &str) -> Lock {
++        Lock::new(Arc::clone(&self.store), name, self.key(name), Duration::ZERO, None).until_release()
++    }
++
+     /// A lock that `owner` holds, where `owner` is the token from another lock's
+     /// [`owner`](Lock::owner). Use it to release or check the lock in another task or process,
+     /// and refresh it with [`refresh_for`](Lock::refresh_for).
+--- pristine/laravel-rust-cache-0.2.0/src/cache/store.rs
++++ candidate/laravel-rust-cache-0.2.0/src/cache/store.rs
+@@ -80,6 +80,45 @@
+     ///
+     /// Fails when the store can't be written.
+     fn put(&self, key: &str, value: String, ttl: Duration) -> impl Future<Output = Result<()>> + Send;
++
++    /// Store a value without a caller-supplied lifetime.
++    ///
++    /// Fails by default for custom stores that have not implemented this capability.
++    fn forever(&self, key: &str, value: String) -> impl Future<Output = Result<bool>> + Send {
++        let _ = (key, value);
++        async { Err(crate::error::fail("the cache store does not support forever writes")) }
++    }
++
++    /// Store several values without a caller-supplied lifetime.
++    ///
++    /// By default calls each actual forever implementation, preserving false and errors.
++    fn forever_many(&self, values: Vec<(String, String)>) -> impl Future<Output = Result<bool>> + Send {
++        async move {
++            let mut stored = true;
++            for (key, value) in values {
++                let accepted = self.forever(&key, value).await?;
++                stored &= accepted;
++            }
++            Ok(stored)
++        }
++    }
++
++    /// Store a finite value and retain a backend's optional boolean result.
++    fn put_with_result(&self, key: &str, value: String, ttl: Duration) -> impl Future<Output = Result<bool>> + Send {
++        async move { self.put(key, value, ttl).await?; Ok(true) }
++    }
++    /// Store a finite batch, retaining an overridden legacy batch operation by default.
++    fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> impl Future<Output = Result<bool>> + Send {
++        async move { self.put_many(values, ttl).await?; Ok(true) }
++    }
++    /// Delete through the selected backend. Legacy stores default to their actual forget result.
++    fn delete(&self, key: &str) -> impl Future<Output = Result<bool>> + Send {
++        self.forget(key)
++    }
++    /// Clear through the selected backend and retain an optional boolean result.
++    fn clear_with_result(&self) -> impl Future<Output = Result<bool>> + Send {
++        async move { self.flush().await?; Ok(true) }
++    }
+ 
+     /// Store a value only when the key has none, atomically, and say whether it was stored.
+     ///
+@@ -234,6 +273,12 @@
+         async { Err(locks_unsupported()) }
+     }
+ 
++    /// Acquire the backend's until-release lease capability.
++    fn acquire_lock_until_release(&self, name: &str, owner: &str) -> impl Future<Output = Result<bool>> + Send {
++        let _ = (name, owner);
++        async { Err(crate::error::fail("the cache store does not support until-release locks")) }
++    }
++
+     /// Release a lock if `owner` holds it, and say whether it was released.
+     ///
+     /// # Errors
+@@ -285,6 +330,23 @@
+         self.as_ref().put(key, value, ttl).await
+     }
+ 
++    async fn forever(&self, key: &str, value: String) -> Result<bool> {
++        self.as_ref().forever(key, value).await
++    }
++
++    async fn forever_many(&self, values: Vec<(String, String)>) -> Result<bool> {
++        self.as_ref().forever_many(values).await
++    }
++
++    async fn put_with_result(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
++        self.as_ref().put_with_result(key, value, ttl).await
++    }
++    async fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> Result<bool> {
++        self.as_ref().put_many_with_result(values, ttl).await
++    }
++    async fn delete(&self, key: &str) -> Result<bool> { self.as_ref().delete(key).await }
++    async fn clear_with_result(&self) -> Result<bool> { self.as_ref().clear_with_result().await }
++
+     async fn add(&self, key: &str, value: String, ttl: Duration) -> Result<bool> {
+         self.as_ref().add(key, value, ttl).await
+     }
+@@ -327,6 +389,10 @@
+ 
+     async fn acquire_lock(&self, name: &str, owner: &str, ttl: Duration) -> Result<bool> {
+         self.as_ref().acquire_lock(name, owner, ttl).await
++    }
++
++    async fn acquire_lock_until_release(&self, name: &str, owner: &str) -> Result<bool> {
++        self.as_ref().acquire_lock_until_release(name, owner).await
+     }
+ 
+     async fn release_lock(&self, name: &str, owner: &str) -> Result<bool> {
+@@ -362,6 +428,26 @@
+         Ok(())
+     }
+ 
++    async fn forever(&self, _key: &str, _value: String) -> Result<bool> {
++        Ok(false)
++    }
++
++    async fn forever_many(&self, values: Vec<(String, String)>) -> Result<bool> {
++        Ok(values.is_empty())
++    }
++
++    async fn put_with_result(&self, _key: &str, _value: String, _ttl: Duration) -> Result<bool> {
++        Ok(false)
++    }
++
++    async fn put_many_with_result(&self, _values: Vec<(String, String)>, _ttl: Duration) -> Result<bool> {
++        Ok(false)
++    }
++
++    async fn delete(&self, _key: &str) -> Result<bool> {
++        Ok(true)
++    }
++
+     async fn add(&self, _key: &str, _value: String, _ttl: Duration) -> Result<bool> {
+         Ok(false)
+     }
+@@ -384,6 +470,10 @@
+ 
+     async fn compare_and_swap(&self, _key: &str, current: Option<&str>, _new: String, _ttl: Duration) -> Result<bool> {
+         Ok(current.is_none())
++    }
++
++    async fn acquire_lock_until_release(&self, _name: &str, _owner: &str) -> Result<bool> {
++        Ok(true)
+     }
+ 
+     async fn acquire_lock(&self, _name: &str, _owner: &str, _ttl: Duration) -> Result<bool> {
+@@ -454,6 +544,30 @@
+ pub trait ErasedStore: Send + Sync {
+     fn get<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<Option<String>>>;
+     fn put<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<()>>;
++    fn forever<'a>(&'a self, key: &'a str, value: String) -> BoxFuture<'a, Result<bool>> {
++        let _ = (key, value);
++        Box::pin(async { Err(crate::error::fail("the cache store does not support forever writes")) })
++    }
++    fn forever_many(&self, values: Vec<(String, String)>) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(async move {
++            let mut stored = true;
++            for (key, value) in values {
++                let accepted = self.forever(&key, value).await?;
++                stored &= accepted;
++            }
++            Ok(stored)
++        })
++    }
++    fn put_with_result<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(async move { self.put(key, value, ttl).await?; Ok(true) })
++    }
++    fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(async move { self.put_many(values, ttl).await?; Ok(true) })
++    }
++    fn delete<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<bool>> { self.forget(key) }
++    fn clear_with_result(&self) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(async move { self.flush().await?; Ok(true) })
++    }
+     fn add<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<bool>>;
+     fn increment<'a>(&'a self, key: &'a str, by: i64) -> BoxFuture<'a, Result<Option<i64>>>;
+     fn forget<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<bool>>;
+@@ -471,6 +585,10 @@
+     fn put_many(&self, values: Vec<(String, String)>, ttl: Duration) -> BoxFuture<'_, Result<()>>;
+     fn prune(&self) -> BoxFuture<'_, Result<bool>>;
+     fn acquire_lock<'a>(&'a self, name: &'a str, owner: &'a str, ttl: Duration) -> BoxFuture<'a, Result<bool>>;
++    fn acquire_lock_until_release<'a>(&'a self, name: &'a str, owner: &'a str) -> BoxFuture<'a, Result<bool>> {
++        let _ = (name, owner);
++        Box::pin(async { Err(crate::error::fail("the cache store does not support until-release locks")) })
++    }
+     fn release_lock<'a>(&'a self, name: &'a str, owner: &'a str) -> BoxFuture<'a, Result<bool>>;
+     fn force_release_lock<'a>(&'a self, name: &'a str) -> BoxFuture<'a, Result<()>>;
+     fn refresh_lock<'a>(&'a self, name: &'a str, owner: &'a str, ttl: Duration) -> BoxFuture<'a, Result<bool>>;
+@@ -486,6 +604,20 @@
+         Box::pin(Store::put(self, key, value, ttl))
+     }
+ 
++    fn forever<'a>(&'a self, key: &'a str, value: String) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(Store::forever(self, key, value))
++    }
++    fn forever_many(&self, values: Vec<(String, String)>) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(Store::forever_many(self, values))
++    }
++    fn put_with_result<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(Store::put_with_result(self, key, value, ttl))
++    }
++    fn put_many_with_result(&self, values: Vec<(String, String)>, ttl: Duration) -> BoxFuture<'_, Result<bool>> {
++        Box::pin(Store::put_many_with_result(self, values, ttl))
++    }
++    fn delete<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<bool>> { Box::pin(Store::delete(self, key)) }
++    fn clear_with_result(&self) -> BoxFuture<'_, Result<bool>> { Box::pin(Store::clear_with_result(self)) }
+     fn add<'a>(&'a self, key: &'a str, value: String, ttl: Duration) -> BoxFuture<'a, Result<bool>> {
+         Box::pin(Store::add(self, key, value, ttl))
+     }
+@@ -536,6 +668,10 @@
+         Box::pin(Store::acquire_lock(self, name, owner, ttl))
+     }
+ 
++    fn acquire_lock_until_release<'a>(&'a self, name: &'a str, owner: &'a str) -> BoxFuture<'a, Result<bool>> {
++        Box::pin(Store::acquire_lock_until_release(self, name, owner))
++    }
++
+     fn release_lock<'a>(&'a self, name: &'a str, owner: &'a str) -> BoxFuture<'a, Result<bool>> {
+         Box::pin(Store::release_lock(self, name, owner))
+     }

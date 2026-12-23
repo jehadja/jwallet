@@ -1,0 +1,76 @@
+{
+  "schema": "jwallet-php-merchant-fee-fixture-suite-v1",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "runtime_discovery_sha256": "271478ae227d44592a47061d4f5f22cd362c5c257dec69b5f6647dee4c863164",
+  "case_count": 6,
+  "case_set_matches_discovery": true,
+  "capture_assertions": 56,
+  "replay_assertions": 56,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_gift",
+      "passed": true,
+      "evidence_sha256": "8d5225e3b4f1126ebf7a61543dffe3bbbda81c68ef6616fa288eab6d0e1c8909",
+      "input_tape_path": "test_gift/capture.json",
+      "input_tape_sha256": "c20a99591c934d782d8d28d8529196444b173cc5310943c9d6661e98b268bde8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_gift_fail",
+      "passed": true,
+      "evidence_sha256": "d4c94e61c2f62732a55360672f46f53aac51e578c2152304e3ab057993ea5ce9",
+      "input_tape_path": "test_gift_fail/capture.json",
+      "input_tape_sha256": "f76766fc6e6a4fd6b569564b8eb7400eb2711eb75db308e7a336f0e7cffb2967"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay",
+      "passed": true,
+      "evidence_sha256": "16b598ade466ce75b43cf239061a95413284b785bc8b6db5b18f3d92a8fb1bb1",
+      "input_tape_path": "test_pay/capture.json",
+      "input_tape_sha256": "ec5c26e20a53897b52baaeffe6301b3bdf5983d2fb8230db407456dcf639343e"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay_multi_wallet",
+      "passed": true,
+      "evidence_sha256": "31688de1b7a73c1f571a82b3b9c94695cb847cf3c4f272d8e5d03625afa845d0",
+      "input_tape_path": "test_pay_multi_wallet/capture.json",
+      "input_tape_sha256": "e583d919deecdf1a3fcad0537a6d3414f3ad3d33aa1db0f22da266894fbf6de5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay_with_exact_amount",
+      "passed": true,
+      "evidence_sha256": "1f303c1e3f0b6a1c1495ab1882083c0b9679f02056a9d9869ac3ef074cfd7281",
+      "input_tape_path": "test_pay_with_exact_amount/capture.json",
+      "input_tape_sha256": "6ab430c6ebe8e51be0ea865931b182d4025884b2fcf5d760c74b070ad63a0b89"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_transfer",
+      "passed": true,
+      "evidence_sha256": "15a3f07e2617357cab9696dce1a1fd7987f7a8e11be7bcdb9f0a4ed504109580",
+      "input_tape_path": "test_transfer/capture.json",
+      "input_tape_sha256": "b71c159889edcedd2651219932f47752b9106ba4ea48b06c1e66c6fde23af849"
+    }
+  ],
+  "gate_passed": true,
+  "limitation": "PHP capture/replay input proof only; no Rust wallet execution or matched cases."
+}

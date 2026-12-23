@@ -1,0 +1,1340 @@
+{
+    "kind": "additional_php_float_boundaries_not_rust_or_primary_coverage",
+    "reference_commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "probe_sha256": "ac444bec8f8bfe75a6e8eee4da4d721d0f99782d40260383b78d5d0b0e53f91c",
+    "previous_numeric_probe_sha256": "479c39bc4e3938ef0a03ba6f7c1c8691b1aa7af9d8e296518119735b680a4c8c",
+    "runtime": {
+        "php_version": "8.3.27",
+        "zend_version": "4.3.27",
+        "php_binary": "/opt/homebrew/Cellar/php@8.3/8.3.27_1/bin/php",
+        "php_integer_bytes": 8,
+        "php_os": "Darwin",
+        "precision": "14",
+        "serialize_precision": "-1",
+        "LC_NUMERIC": "C",
+        "memory_limit": "128M",
+        "max_execution_time": "10",
+        "php_ini": "/opt/homebrew/etc/php/8.3/php.ini"
+    },
+    "brick_math": {
+        "version": "1.0.0",
+        "source_reference": "2effe05d2177c451b86c6a073196a4034c02f211"
+    },
+    "source_hashes": {
+        "src/Internal/Service/MathService.php": "daf03f41e70c0354b16538392cc1f700535535bfa6b0087a79c96de53db9312b",
+        "src/Services/FormatterService.php": "d45e807fa94d84e0cabc747f9c3b1f4b379eeb84b3d44d119c75dc3bbbe2b470",
+        "vendor/brick/math/src/BigNumber.php": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049",
+        "vendor/brick/math/src/BigDecimal.php": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c",
+        "vendor/brick/math/src/BigRational.php": "99d999ae1d4ccb9bbe231a2e5242f315b9483f317b8b5bd226277ced1a4ba2ab",
+        "vendor/brick/math/src/Internal/Safe.php": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf"
+    },
+    "provenance": {
+        "original_files_verified_before_after": 432,
+        "isolated_files_verified_before_after": 432,
+        "snapshots_equal": true,
+        "manifest_sha256": "842712810edf4da6c55cb64788dab47595ba48e94305bb1623a52fe567c6adea",
+        "duplicate_operation_inputs_against_prior53": 0
+    },
+    "case_count": 57,
+    "cases": [
+        {
+            "id": "tie_even_positive_previous",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe4ff",
+                    "decoded_bits": "42a674e79c5fe4ff",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "12345678901234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901234"
+            }
+        },
+        {
+            "id": "tie_even_positive_exact",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe500",
+                    "decoded_bits": "42a674e79c5fe500",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "12345678901234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901234"
+            }
+        },
+        {
+            "id": "tie_even_positive_next",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe501",
+                    "decoded_bits": "42a674e79c5fe501",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "12345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901235"
+            }
+        },
+        {
+            "id": "tie_even_negative_previous",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2a674e79c5fe501",
+                    "decoded_bits": "c2a674e79c5fe501",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-12345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901235"
+            }
+        },
+        {
+            "id": "tie_even_negative_exact",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2a674e79c5fe500",
+                    "decoded_bits": "c2a674e79c5fe500",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-12345678901234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901234"
+            }
+        },
+        {
+            "id": "tie_even_negative_next",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2a674e79c5fe4ff",
+                    "decoded_bits": "c2a674e79c5fe4ff",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-12345678901234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901234"
+            }
+        },
+        {
+            "id": "tie_odd_positive_previous",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe6ff",
+                    "decoded_bits": "42a674e79c5fe6ff",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "12345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901235"
+            }
+        },
+        {
+            "id": "tie_odd_positive_exact",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe700",
+                    "decoded_bits": "42a674e79c5fe700",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "12345678901236"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901236"
+            }
+        },
+        {
+            "id": "tie_odd_positive_next",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe701",
+                    "decoded_bits": "42a674e79c5fe701",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "12345678901236"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901236"
+            }
+        },
+        {
+            "id": "tie_odd_negative_previous",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2a674e79c5fe701",
+                    "decoded_bits": "c2a674e79c5fe701",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-12345678901236"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901236"
+            }
+        },
+        {
+            "id": "tie_odd_negative_exact",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2a674e79c5fe700",
+                    "decoded_bits": "c2a674e79c5fe700",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-12345678901236"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901236"
+            }
+        },
+        {
+            "id": "tie_odd_negative_next",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2a674e79c5fe6ff",
+                    "decoded_bits": "c2a674e79c5fe6ff",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-12345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901235"
+            }
+        },
+        {
+            "id": "carry_to_scientific_positive_previous",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e8fffdf",
+                    "decoded_bits": "42d6bcc41e8fffdf",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "99999999999999"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "99999999999999"
+            }
+        },
+        {
+            "id": "carry_to_scientific_positive_exact",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e8fffe0",
+                    "decoded_bits": "42d6bcc41e8fffe0",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "carry_to_scientific_positive_next",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e8fffe1",
+                    "decoded_bits": "42d6bcc41e8fffe1",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "carry_to_scientific_negative_previous",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2d6bcc41e8fffe1",
+                    "decoded_bits": "c2d6bcc41e8fffe1",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "carry_to_scientific_negative_exact",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2d6bcc41e8fffe0",
+                    "decoded_bits": "c2d6bcc41e8fffe0",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "carry_to_scientific_negative_next",
+            "group": "precision14_ties_and_carries",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c2d6bcc41e8fffdf",
+                    "decoded_bits": "c2d6bcc41e8fffdf",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-99999999999999"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "99999999999999"
+            }
+        },
+        {
+            "id": "fixed_lower_threshold_previous",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3f1a36e2eb1c432c",
+                    "decoded_bits": "3f1a36e2eb1c432c",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0.0001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0001"
+            }
+        },
+        {
+            "id": "fixed_lower_threshold_exact",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3f1a36e2eb1c432d",
+                    "decoded_bits": "3f1a36e2eb1c432d",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0.0001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0001"
+            }
+        },
+        {
+            "id": "fixed_lower_threshold_next",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3f1a36e2eb1c432e",
+                    "decoded_bits": "3f1a36e2eb1c432e",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0.0001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0001"
+            }
+        },
+        {
+            "id": "scientific_upper_threshold_previous",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e8fffff",
+                    "decoded_bits": "42d6bcc41e8fffff",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "scientific_upper_threshold_exact",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e900000",
+                    "decoded_bits": "42d6bcc41e900000",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "scientific_upper_threshold_next",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e900001",
+                    "decoded_bits": "42d6bcc41e900001",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.0E+14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000"
+            }
+        },
+        {
+            "id": "lower_scientific_last",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3f1a36e2eb1c42e3",
+                    "decoded_bits": "3f1a36e2eb1c42e3",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "9.9999999999999E-5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000099999999999999"
+            }
+        },
+        {
+            "id": "lower_fixed_rounded_above",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3f1a36e2eb1c460f",
+                    "decoded_bits": "3f1a36e2eb1c460f",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0.00010000000000001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00010000000000001"
+            }
+        },
+        {
+            "id": "upper_fixed_last_integer",
+            "group": "fixed_scientific_thresholds",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42d6bcc41e8fffc0",
+                    "decoded_bits": "42d6bcc41e8fffc0",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "99999999999999"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "99999999999999"
+            }
+        },
+        {
+            "id": "smallest_subnormal",
+            "group": "subnormal_normal_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000001",
+                    "decoded_bits": "0000000000000001",
+                    "classification": "subnormal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "4.9406564584125E-324"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584125"
+            }
+        },
+        {
+            "id": "next_subnormal",
+            "group": "subnormal_normal_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000002",
+                    "decoded_bits": "0000000000000002",
+                    "classification": "subnormal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "9.8813129168249E-324"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000098813129168249"
+            }
+        },
+        {
+            "id": "largest_subnormal",
+            "group": "subnormal_normal_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "000fffffffffffff",
+                    "decoded_bits": "000fffffffffffff",
+                    "classification": "subnormal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.2250738585072E-308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022250738585072"
+            }
+        },
+        {
+            "id": "smallest_normal",
+            "group": "subnormal_normal_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0010000000000000",
+                    "decoded_bits": "0010000000000000",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.2250738585072E-308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022250738585072"
+            }
+        },
+        {
+            "id": "next_normal",
+            "group": "subnormal_normal_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0010000000000001",
+                    "decoded_bits": "0010000000000001",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.2250738585072E-308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022250738585072"
+            }
+        },
+        {
+            "id": "negative_smallest_subnormal",
+            "group": "subnormal_normal_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000001",
+                    "decoded_bits": "8000000000000001",
+                    "classification": "subnormal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-4.9406564584125E-324"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584125"
+            }
+        },
+        {
+            "id": "max_finite_previous",
+            "group": "finite_overflow_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7feffffffffffffe",
+                    "decoded_bits": "7feffffffffffffe",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.7976931348623E+308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "179769313486230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "max_finite",
+            "group": "finite_overflow_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7fefffffffffffff",
+                    "decoded_bits": "7fefffffffffffff",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.7976931348623E+308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "179769313486230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "negative_max_finite",
+            "group": "finite_overflow_boundary",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "ffefffffffffffff",
+                    "decoded_bits": "ffefffffffffffff",
+                    "classification": "normal",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-1.7976931348623E+308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "179769313486230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "quiet_nan",
+            "group": "nonfinite_error_taxonomy",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000000",
+                    "decoded_bits": "7ff8000000000000",
+                    "classification": "nan",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "NAN"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NAN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "quiet_nan_payload1",
+            "group": "nonfinite_error_taxonomy",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000001",
+                    "decoded_bits": "7ff8000000000001",
+                    "classification": "nan",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "NAN"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NAN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "negative_quiet_nan_payload1",
+            "group": "nonfinite_error_taxonomy",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "fff8000000000001",
+                    "decoded_bits": "fff8000000000001",
+                    "classification": "nan",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "NAN"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NAN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "positive_infinity",
+            "group": "nonfinite_error_taxonomy",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "decoded_bits": "7ff0000000000000",
+                    "classification": "infinity",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "negative_infinity",
+            "group": "nonfinite_error_taxonomy",
+            "service": "math",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "fff0000000000000",
+                    "decoded_bits": "fff0000000000000",
+                    "classification": "infinity",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"-INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "positive_zero_negative",
+            "group": "signed_zero_other_operations",
+            "service": "math",
+            "method": "negative",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000000",
+                    "decoded_bits": "0000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "positive_zero_round2",
+            "group": "signed_zero_other_operations",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000000",
+                    "decoded_bits": "0000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "positive_zero_unscaled3",
+            "group": "signed_zero_other_operations",
+            "service": "formatter",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000000",
+                    "decoded_bits": "0000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000"
+            }
+        },
+        {
+            "id": "negative_zero_negative",
+            "group": "signed_zero_other_operations",
+            "service": "math",
+            "method": "negative",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "decoded_bits": "8000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "negative_zero_round2",
+            "group": "signed_zero_other_operations",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "decoded_bits": "8000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-0"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "negative_zero_unscaled3",
+            "group": "signed_zero_other_operations",
+            "service": "formatter",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "decoded_bits": "8000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-0"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000"
+            }
+        },
+        {
+            "id": "decimal_1_005_previous_round2",
+            "group": "conversion_before_wallet_halfup",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff0147ae147ae13",
+                    "decoded_bits": "3ff0147ae147ae13",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.005"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.01"
+            }
+        },
+        {
+            "id": "decimal_1_005_exact_round2",
+            "group": "conversion_before_wallet_halfup",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff0147ae147ae14",
+                    "decoded_bits": "3ff0147ae147ae14",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.005"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.01"
+            }
+        },
+        {
+            "id": "decimal_1_005_next_round2",
+            "group": "conversion_before_wallet_halfup",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff0147ae147ae15",
+                    "decoded_bits": "3ff0147ae147ae15",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.005"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.01"
+            }
+        },
+        {
+            "id": "decimal_2_675_previous_round2",
+            "group": "conversion_before_wallet_halfup",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4005666666666665",
+                    "decoded_bits": "4005666666666665",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.675"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2.68"
+            }
+        },
+        {
+            "id": "decimal_2_675_exact_round2",
+            "group": "conversion_before_wallet_halfup",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4005666666666666",
+                    "decoded_bits": "4005666666666666",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.675"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2.68"
+            }
+        },
+        {
+            "id": "decimal_2_675_next_round2",
+            "group": "conversion_before_wallet_halfup",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4005666666666667",
+                    "decoded_bits": "4005666666666667",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.675"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2.68"
+            }
+        },
+        {
+            "id": "negative_round_precision",
+            "group": "additional_error_taxonomy",
+            "service": "math",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4004000000000000",
+                    "decoded_bits": "4004000000000000",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "2.5"
+                },
+                {
+                    "type": "int",
+                    "value": "-1"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\InvalidArgumentException",
+                "message": "The scale must not be negative.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "InvalidArgumentException",
+                    "LogicException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "unscaled_nonintegral_float",
+            "group": "additional_error_taxonomy",
+            "service": "formatter",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff0147ae147ae14",
+                    "decoded_bits": "3ff0147ae147ae14",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.005"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This decimal number cannot be represented as an integer without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "negative_zero_divisor",
+            "group": "additional_error_taxonomy",
+            "service": "math",
+            "method": "div",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff0147ae147ae14",
+                    "decoded_bits": "3ff0147ae147ae14",
+                    "classification": "normal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "1.005"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "decoded_bits": "8000000000000000",
+                    "classification": "zero",
+                    "negative_sign_bit": true,
+                    "php_string_cast": "-0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\DivisionByZeroException",
+                "message": "Division by zero.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        },
+        {
+            "id": "float_input_scale_overflow",
+            "group": "additional_error_taxonomy",
+            "service": "math",
+            "method": "mul",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000001",
+                    "decoded_bits": "0000000000000001",
+                    "classification": "subnormal",
+                    "negative_sign_bit": false,
+                    "php_string_cast": "4.9406564584125E-324"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 + 337 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "package_exception_interface": false,
+                "brick_math_exception_interface": true,
+                "parents": [
+                    "RuntimeException",
+                    "Exception"
+                ]
+            }
+        }
+    ],
+    "limitations": [
+        "PHP-only observations, not Rust implementation/comparison or original-case coverage.",
+        "One int64/precision14/serialize_precision-1/observed LC_NUMERIC profile only.",
+        "Quiet NaNs sampled; signaling NaNs and non-default floating hardware rounding modes remain uncharacterized.",
+        "No Rust float adapter implementation or broad random binary64 distribution proof.",
+        "Bounded memory/time profile; scale-overflow case uses zero coefficient and fails before decimal allocation."
+    ]
+}

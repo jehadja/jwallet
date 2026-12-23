@@ -1,0 +1,2486 @@
+{
+  "schema": "jwallet-numeric-observation-plan-v1",
+  "status": "reviewable_plan_not_runtime_report",
+  "reference_commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+  "case_manifest_path": "tests/parity/case-mapping.json",
+  "case_manifest_sha256_at_plan": "dae2feda0745112f93411fd76bf203fda554628fdf5c2db55a2c6a6e38e9f21b",
+  "scope": {
+    "planned_cases": 18,
+    "global_primary_cases": 288,
+    "source_checkpoints": 96,
+    "service_calls": 110,
+    "planned_typed_stages": 316,
+    "actual_matched_cases": 0
+  },
+  "baseline_required_before_behavioral_red": true,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3",
+      "rust_test_id": "units::service::formatter_test::test_float_value_d_p3",
+      "rust_test_path": "tests/php_parity/units/service/formatter_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3",
+      "php_source_path": "laravel-wallet/tests/Units/Service/FormatterTest.php",
+      "php_source_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3::operation:1:input",
+          "kind": "interaction",
+          "service": "formatter",
+          "php_method": "floatValue",
+          "rust_method": "float_value",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(result, \"12.345\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "025f2f8bc46a793d12a2fc2afd95f1030a49bc0bf82007e311afad613185ea1a",
+      "reviewed_rust_body_sha256": "1e88190e774e389e6a23ee734c07fc6ae2e299437b994663b5d765e9c2d1d19e"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2",
+      "rust_test_id": "units::service::formatter_test::test_float_value_d_p2",
+      "rust_test_path": "tests/php_parity/units/service/formatter_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2",
+      "php_source_path": "laravel-wallet/tests/Units/Service/FormatterTest.php",
+      "php_source_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2::operation:1:input",
+          "kind": "interaction",
+          "service": "formatter",
+          "php_method": "floatValue",
+          "rust_method": "float_value",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(result, \"123.45\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "025f2f8bc46a793d12a2fc2afd95f1030a49bc0bf82007e311afad613185ea1a",
+      "reviewed_rust_body_sha256": "904d4e900ee0c778bbb01cd165d7a5bb36ea43c874c182efded84722135473c7"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3",
+      "rust_test_id": "units::service::formatter_test::test_int_value_d_p3",
+      "rust_test_path": "tests/php_parity/units/service/formatter_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3",
+      "php_source_path": "laravel-wallet/tests/Units/Service/FormatterTest.php",
+      "php_source_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3::operation:1:input",
+          "kind": "interaction",
+          "service": "formatter",
+          "php_method": "intValue",
+          "rust_method": "int_value",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(result, \"12345\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "025f2f8bc46a793d12a2fc2afd95f1030a49bc0bf82007e311afad613185ea1a",
+      "reviewed_rust_body_sha256": "737050cbdea9f22fdf2016f5032530e3d5556c31174716f28384b5ae3ccc8434"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2",
+      "rust_test_id": "units::service::formatter_test::test_int_value_d_p2",
+      "rust_test_path": "tests/php_parity/units/service/formatter_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2",
+      "php_source_path": "laravel-wallet/tests/Units/Service/FormatterTest.php",
+      "php_source_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2::operation:1:input",
+          "kind": "interaction",
+          "service": "formatter",
+          "php_method": "intValue",
+          "rust_method": "int_value",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(result, \"12345\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "025f2f8bc46a793d12a2fc2afd95f1030a49bc0bf82007e311afad613185ea1a",
+      "reviewed_rust_body_sha256": "aaa07a2264491dcd0d8302e1c5c15b916902886db5bc4433235755b21535e746"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:0",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#0",
+      "rust_test_id": "units::service::math_test::test_abs_invalid_dataset_0",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:0::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:0::operation:1:outcome",
+          "kind": "exception",
+          "actual_contract": "actual complete typed error"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid::checkpoint:1",
+          "kind": "exception",
+          "source_matcher": "expectException",
+          "actual_contract": "actual caught error, after original class expectation independently verified",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider.abs(\".\").unwrap_err().kind(),\n        ErrorKind::NumberFormat\n    )",
+          "rust_actual_capture": "retained actual forwarder error after original error-kind assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "d441c4e4dc9774e4eaab004c4c84a8b1ba9256b40d5d319637e6a53dfbb3b168"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:1",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#1",
+      "rust_test_id": "units::service::math_test::test_abs_invalid_dataset_1",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:1::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:1::operation:1:outcome",
+          "kind": "exception",
+          "actual_contract": "actual complete typed error"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid::checkpoint:1",
+          "kind": "exception",
+          "source_matcher": "expectException",
+          "actual_contract": "actual caught error, after original class expectation independently verified",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider.abs(\"hello\").unwrap_err().kind(),\n        ErrorKind::NumberFormat\n    )",
+          "rust_actual_capture": "retained actual forwarder error after original error-kind assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "43fa767debb61281f961f2f292764fc398456d6c25f4c062948c0f947e68ea11"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:2",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#2",
+      "rust_test_id": "units::service::math_test::test_abs_invalid_dataset_2",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:2::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:2::operation:1:outcome",
+          "kind": "exception",
+          "actual_contract": "actual complete typed error"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid::checkpoint:1",
+          "kind": "exception",
+          "source_matcher": "expectException",
+          "actual_contract": "actual caught error, after original class expectation independently verified",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider.abs(\"--121\").unwrap_err().kind(),\n        ErrorKind::NumberFormat\n    )",
+          "rust_actual_capture": "retained actual forwarder error after original error-kind assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "1a32ed17cda28b618e23a5069d84237d0149b8c54e846a22531386a41bdae918"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:3",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#3",
+      "rust_test_id": "units::service::math_test::test_abs_invalid_dataset_3",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 1,
+      "operation_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:3::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#dataset:3::operation:1:outcome",
+          "kind": "exception",
+          "actual_contract": "actual complete typed error"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid::checkpoint:1",
+          "kind": "exception",
+          "source_matcher": "expectException",
+          "actual_contract": "actual caught error, after original class expectation independently verified",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider.abs(\"---121\").unwrap_err().kind(),\n        ErrorKind::NumberFormat\n    )",
+          "rust_actual_capture": "retained actual forwarder error after original error-kind assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "05709d7c0fa0ae036ca47f481ab8a20ac769a10090f75b675dfb0f8dfd4fba31"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs",
+      "rust_test_id": "units::service::math_test::test_abs",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 10,
+      "operation_count": 10,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.abs(123).unwrap()), 123)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.abs(-123).unwrap()), 123)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.abs(0.0).unwrap()), 0)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.abs(123.0).unwrap()), 123)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.abs(123.11).unwrap()), 123.11)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.abs(-123.11).unwrap()), 123.11)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:7",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.abs(\"123.\").unwrap()), 123)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:8",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.abs(\".11\").unwrap()), 0.11)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:9:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:9:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:9",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.abs(\"123.11\").unwrap()), 123.11)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:10:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "abs",
+          "rust_method": "abs",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::operation:10:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs::checkpoint:10",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.abs(\"-123.11\").unwrap()), 123.11)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "dea23633ea1578376aba72ee16219eb5ddd522995ec7099ba2b812e5cab5dfc1"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare",
+      "rust_test_id": "units::service::math_test::test_compare",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 9,
+      "operation_count": 9,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(1, 1).unwrap(), 0)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(1, 2).unwrap(), -1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(2, 1).unwrap(), 1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(1.33, 1.33).unwrap(), 0)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(1.44, 2).unwrap(), -1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(2, 1.44).unwrap(), 1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:7",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(\"1.33\", \"1.33\").unwrap(), 0)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:8",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(\"1.44\", \"2\").unwrap(), -1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:9:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::operation:9:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare::checkpoint:9",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.compare(\"2\", \"1.44\").unwrap(), 1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "7692afacc61c473a029059796ada5898f38a56e91e42455b067160d3c8d5f3af"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add",
+      "rust_test_id": "units::service::math_test::test_add",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 6,
+      "operation_count": 12,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "add",
+          "rust_method": "add",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(provider.add(1, 5, None).unwrap(), 6)\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "add",
+          "rust_method": "add",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(provider.add(-1, 5, None).unwrap(), 4)\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "add",
+          "rust_method": "add",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(provider.add(1.17, 4.83, None).unwrap(), 6.0)\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "add",
+          "rust_method": "add",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(provider.add(-1.44, 5.43, None).unwrap(), 3.99)\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:9:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "add",
+          "rust_method": "add",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:9:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:10:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:10:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .add(\"4.331733759839529271053448625299468628\", 1.4, None)\n                    .unwrap(),\n                \"5.731733759839529271053448625299468628\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:11:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "add",
+          "rust_method": "add",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:11:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:12:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::operation:12:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .add(\n                        \"5.731733759839529271053448625299468628\",\n                        \"-5.731733759839529271053448625299468627\",\n                        None\n                    )\n                    .unwrap(),\n                \"0.000000000000000000000000000000000001\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "0074ca7a1fffcce4bd2b5d59bed683e2a3e1937ba17a466280a50add7c0f25f5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub",
+      "rust_test_id": "units::service::math_test::test_sub",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 6,
+      "operation_count": 8,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "sub",
+          "rust_method": "sub",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.sub(1, 5, None).unwrap()), -4)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "sub",
+          "rust_method": "sub",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.sub(-1, 5, None).unwrap()), -6)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "sub",
+          "rust_method": "sub",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.sub(1.17, 4.83, None).unwrap()), -3.66)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "sub",
+          "rust_method": "sub",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.sub(-1.44, 5.43, None).unwrap()), -6.87)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "sub",
+          "rust_method": "sub",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .sub(\"4.331733759839529271053448625299468628\", 1.4, None)\n                    .unwrap(),\n                \"2.931733759839529271053448625299468628\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "sub",
+          "rust_method": "sub",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .sub(\n                        \"5.731733759839529271053448625299468628\",\n                        \"5.731733759839529271053448625299468627\",\n                        None\n                    )\n                    .unwrap(),\n                \"0.000000000000000000000000000000000001\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "799597fffc7e19ee8edaae773ba0554699ec09ffc65445c24fab1a0aa4071830"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div",
+      "rust_test_id": "units::service::math_test::test_div",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 6,
+      "operation_count": 8,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "div",
+          "rust_method": "div",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.div(1, 5, None).unwrap()), 0.2)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "div",
+          "rust_method": "div",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.div(-1, 5, None).unwrap()), -0.2)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "div",
+          "rust_method": "div",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        php_float(&provider.div(1.17, 4.83, Some(14)).unwrap()),\n        0.24223602484472\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "div",
+          "rust_method": "div",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        php_float(&provider.div(-1.44, 5.43, Some(14)).unwrap()),\n        -0.26519337016574\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "div",
+          "rust_method": "div",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .div(\"4.331733759839529271053448625299468628\", 1.4, None)\n                    .unwrap(),\n                \"3.0940955427425209078953204466424775914285714285714285714285714285\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "div",
+          "rust_method": "div",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .div(\n                        \"5.731733759839529271053448625299468628\",\n                        \"5.731733759839529271053448625299468627\",\n                        None\n                    )\n                    .unwrap(),\n                \"1.0000000000000000000000000000000000001744672802157504419105369811\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "dbf478f39848ea3d4550b7b2aac19257217c49d22056299741149e9d73ac24a1"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul",
+      "rust_test_id": "units::service::math_test::test_mul",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 6,
+      "operation_count": 8,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "mul",
+          "rust_method": "mul",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.mul(1, 5, None).unwrap()), 5)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "mul",
+          "rust_method": "mul",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.mul(-1, 5, None).unwrap()), -5)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "mul",
+          "rust_method": "mul",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.mul(1.17, 4.83, None).unwrap()), 5.6511)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "mul",
+          "rust_method": "mul",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        php_float(&provider.mul(-1.44, 5.43, None).unwrap()),\n        -7.8192\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "mul",
+          "rust_method": "mul",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .mul(\"4.331733759839529271053448625299468628\", 1.4, None)\n                    .unwrap(),\n                \"6.0644272637753409794748280754192560792000000000000000000000000000\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "mul",
+          "rust_method": "mul",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .mul(\n                        \"5.731733759839529271053448625299468628\",\n                        \"5.731733759839529271053448625299468627\",\n                        None\n                    )\n                    .unwrap(),\n                \"32.8527718936841866108362353549577464458763784076112941028307058338\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "5c980d406b8f90bbc401c981c6e61d32535c14bd3036e35e55a60352a66143a2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow",
+      "rust_test_id": "units::service::math_test::test_pow",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 6,
+      "operation_count": 8,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "pow",
+          "rust_method": "pow",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.pow(1, 5, None).unwrap()), 1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "pow",
+          "rust_method": "pow",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_int(&provider.pow(-1, 5, None).unwrap()), -1)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "pow",
+          "rust_method": "pow",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(php_float(&provider.pow(1.17, 4, None).unwrap()), 1.87388721)",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "pow",
+          "rust_method": "pow",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        php_float(&provider.pow(-1.44, 5, None).unwrap()),\n        -6.1917364224\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "pow",
+          "rust_method": "pow",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .pow(\"4.331733759839529271053448625299468628\", 14, None)\n                    .unwrap(),\n                \"818963567.1194514424328910747572247977826032927674623819207642247854744523\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "pow",
+          "rust_method": "pow",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "compare",
+          "rust_method": "compare",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .compare(\n                provider\n                    .pow(\"5.731733759839529271053448625299468628\", 6, None)\n                    .unwrap(),\n                \"35458.1485207464760293448564751702377579632773756221209731837301291644\"\n            )\n            .unwrap(),\n        0\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "6e5a4fffd2e2d10e8613ca59d94da852adc458cff026d178c821f1bb968b3bea"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil",
+      "rust_test_id": "units::service::math_test::test_ceil",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 13,
+      "operation_count": 13,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(35458).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(\"35458.00000000\").unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(35458.0000001).unwrap(), \"35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(35458.4).unwrap(), \"35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(35458.5).unwrap(), \"35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(35458.6).unwrap(), \"35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:7",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .ceil(\"35458.1485207464760293448564751702377579632773756221209731837301291644\")\n            .unwrap(),\n        \"35459\"\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:8",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(-35458).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:9:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:9:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:9",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(-35458.0000001).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:10:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:10:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:10",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(-35458.4).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:11:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:11:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:11",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(-35458.5).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:12:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:12:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:12",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.ceil(-35458.6).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:13:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "ceil",
+          "rust_method": "ceil",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::operation:13:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil::checkpoint:13",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .ceil(\"-35458.1485207464760293448564751702377579632773756221209731837301291644\")\n            .unwrap(),\n        \"-35458\"\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "233ea4f01067ae62927dcffb2fd40cf1e373a246809cc1d0b268865fb9db16b1"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor",
+      "rust_test_id": "units::service::math_test::test_floor",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 13,
+      "operation_count": 13,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(35458).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(\"35458.00000000\").unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(35458.0000001).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(35458.4).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(35458.5).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(35458.6).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:7",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .floor(\"35458.1485207464760293448564751702377579632773756221209731837301291644\")\n            .unwrap(),\n        \"35458\"\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:8",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(-35458).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:9:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:9:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:9",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(-35458.0000001).unwrap(), \"-35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:10:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:10:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:10",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(-35458.4).unwrap(), \"-35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:11:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:11:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:11",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(-35458.5).unwrap(), \"-35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:12:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:12:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:12",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.floor(-35458.6).unwrap(), \"-35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:13:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "floor",
+          "rust_method": "floor",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::operation:13:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor::checkpoint:13",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .floor(\"-35458.1485207464760293448564751702377579632773756221209731837301291644\")\n            .unwrap(),\n        \"-35459\"\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "e07401e910d529c7b3e0f41df4b5b3ad1bf5c40031eec758676738e796682d00"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round",
+      "rust_test_id": "units::service::math_test::test_round",
+      "rust_test_path": "tests/php_parity/units/service/math_test.rs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round",
+      "php_source_path": "laravel-wallet/tests/Units/Service/MathTest.php",
+      "php_source_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a",
+      "source_checkpoint_count": 13,
+      "operation_count": 13,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:1:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:1:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:1",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(35458, 0).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:2:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:2:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:2",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(\"35458.00000000\", 0).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:3:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:3:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:3",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(35458.0000001, 0).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:4:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:4:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:4",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(35458.4, 0).unwrap(), \"35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:5:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:5:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:5",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(35458.5, 0).unwrap(), \"35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:6:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:6:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:6",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(35458.6, 0).unwrap(), \"35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:7:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:7:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:7",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .round(\n                \"35458.1485207464760293448564751702377579632773756221209731837301291644\",\n                0\n            )\n            .unwrap(),\n        \"35458\"\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:8:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:8:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:8",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(-35458, 0).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:9:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:9:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:9",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(-35458.0000001, 0).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:10:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:10:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:10",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(-35458.4, 0).unwrap(), \"-35458\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:11:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:11:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:11",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(-35458.5, 0).unwrap(), \"-35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:12:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:12:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:12",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(provider.round(-35458.6, 0).unwrap(), \"-35459\")",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:13:input",
+          "kind": "interaction",
+          "service": "math",
+          "php_method": "round",
+          "rust_method": "round",
+          "actual_contract": "typed object {service:string,method:canonical snake_case string,arguments:ordered typed array including explicit defaults} from actual runtime invocation"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::operation:13:outcome",
+          "kind": "return",
+          "actual_contract": "typed int for compare; exact typed string for every other numeric return"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round::checkpoint:13",
+          "kind": "assertion",
+          "source_matcher": "assertSame",
+          "actual_contract": "actual source assertion operand after its original cast; int/string/finite float64_bits",
+          "reviewed_rust_assertion_expression": "assert_eq!(\n        provider\n            .round(\n                \"-35458.1485207464760293448564751702377579632773756221209731837301291644\",\n                0\n            )\n            .unwrap(),\n        \"-35458\"\n    )",
+          "rust_actual_capture": "first actual assert_eq operand; evaluate operands once then run original assertion"
+        }
+      ],
+      "reviewed_rust_file_sha256": "e0fac1f893be48220a3bdc650b262e0afbf74b90923dbc4a093293be741f681a",
+      "reviewed_rust_body_sha256": "cf4d529e9b9ed84f23c80d2925f84d6c8b4acd13c9cbd6b4fd478bd3a310b33d"
+    }
+  ]
+}

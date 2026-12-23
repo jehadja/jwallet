@@ -1,0 +1,557 @@
+<article hidden id="guide" data-topic="introduction/index" data-group="Getting started" data-source="website/src/examples.rs">
+  <h2>Introduction</h2>
+  <div class="cover"><span>Jwallet<small>Virtual wallets for Laravel Rust</small></span><img src="./jwallet.svg" width="550" height="430" alt=""></div>
+  <p>Jwallet gives a Laravel Rust model a wallet. Record a deposit, move funds between users, or sell an item and refund it. The ledger keeps individual movements so you can compare them with the stored balance.</p>
+  <p><strong>v{{version}} is a testing release.</strong> Use disposable data only. This independent Rust port follows <a href="https://bavix.github.io/laravel-wallet/">bavix/laravel-wallet</a> by Babichev Maxim (Bavix) and the original contributors.</p>
+  <h3>Try a wallet</h3>
+  <p><a href="#guide/introduction/installation">Install Jwallet</a> to run the real Laravel Rust application, or try the <a href="#playground">playground</a>. In the first example a user deposits 10 and spends 1. Forcing a second withdrawal of 200 takes the balance to −191.</p>
+  <h3>Support</h3>
+  <p><a href="https://github.com/jehadja/jwallet/discussions">Ask a question</a> or <a href="https://github.com/jehadja/jwallet/issues">report a reproducible issue</a>. Include your database and framework versions. Remove account details and credentials.</p>
+</article>
+
+<article hidden id="guide/introduction/installation" data-topic="introduction/installation" data-group="Getting started" data-source="website/Cargo.toml">
+  <h2>Installation</h2>
+  <p>Use Rust 1.99 or later with Laravel Rust 0.2.0. Jwallet v{{version}} is available from the source checkout. The example includes the database, cache and framework overrides.</p>
+  <h3>Run the example app</h3>
+  <pre><code>git clone https://github.com/jehadja/jwallet.git
+cd jwallet
+cargo test --locked --manifest-path website/Cargo.toml
+cargo run --locked --manifest-path website/Cargo.toml</code></pre>
+  <p>Open <a href="http://127.0.0.1:8741/#playground">127.0.0.1:8741</a>. Each run starts a new in-memory SQLite database and compares the resulting balance against SQL.</p>
+  <h3>Add Jwallet to a sibling application</h3>
+  <p>Merge these entries into the consuming workspace’s root <code>Cargo.toml</code>. Cargo reads overrides from the root. Keep all three when you move the application.</p>
+  <pre><code>[dependencies]
+jwallet = { version = "=0.0.1", path = "../jwallet" }
+laravel-rust = { version = "=0.2.0", default-features = false, features = ["database-sqlite"] }
+
+[patch.crates-io]
+laravel-rust = { path = "../jwallet/vendor/laravel-rust-0.2.0" }
+laravel-rust-database = { path = "../jwallet/vendor/laravel-rust-database-0.2.0" }
+laravel-rust-cache = { path = "../jwallet/vendor/laravel-rust-cache-0.2.0" }</code></pre>
+  <h3>Register the provider</h3>
+  <pre><code>laravel::Application::configure()
+    .with_providers(|providers| {
+        providers.add(jwallet::JwalletServiceProvider);
+    })</code></pre>
+  <p>Run <code>cargo run -- migrate</code> in the consuming app with a disposable database selected. Implement <code>WalletOwner</code> on your model adapter and register its loader with <code>PayableModelRegistry</code>. Follow the <a href="https://github.com/jehadja/jwallet/blob/main/website/src/models.rs">working user and item models</a>.</p>
+</article>
+
+<article hidden id="guide/introduction/configuration" data-topic="introduction/configuration" data-group="Getting started" data-source="src/config.rs">
+  <h2>Configuration</h2>
+  <p>Start with <a href="https://github.com/jehadja/jwallet/blob/main/website/src/app.rs">the demo configuration</a>. It selects SQLite in memory, limits the pool to a single connection and uses memory cache. Separate in-memory SQLite connections would see different databases.</p>
+  <h3>Wallet defaults</h3>
+  <pre><code>use jwallet::config::{WalletDefaults, WalletTables};
+let defaults = WalletDefaults::default();
+assert_eq!(defaults.slug, "default");
+assert_eq!(defaults.decimal_places, 2);
+let tables = WalletTables::default();
+assert_eq!(tables.physical(&amp;tables.purchase), "wallet_purchases");</code></pre>
+  <p>The other tables are <code>wallets</code>, <code>transactions</code> and <code>transfers</code>. Match table prefixes and connection settings to your migrations. Keep all financial writes on the same connection.</p>
+  <h3>Choose precision before funding</h3>
+  <p>The default scale of 2 interprets 137 minor units as 1.37. Changing the scale to 3 would display the same stored amount as 0.137. Decide the scale when creating each wallet and test conversions before importing data.</p>
+  <p><a href="https://github.com/jehadja/jwallet/blob/main/docs/porting/sdk-compatibility-installation.md">Review the SDK configuration</a> before switching drivers. Memory locks only coordinate work within a process.</p>
+</article>
+
+<article hidden id="guide/introduction/basic-usage" data-topic="introduction/basic-usage" data-group="Getting started" data-source="website/src/examples.rs">
+  <h2>Basic Usage</h2>
+  <p>Each example below assumes an async Laravel application scope and a persisted <code>user</code> from the <a href="https://github.com/jehadja/jwallet/blob/main/website/src/models.rs">demo models</a>. Resolve the service inside that scope. Start each independent example with a fresh wallet unless it specifies an opening balance.</p>
+  <h3>Record and read</h3>
+  <pre><code>use jwallet::wallet::WalletService;
+let wallet = laravel::resolve::&lt;WalletService&gt;().await?;
+wallet.deposit(&amp;user, "10", None, true).await?;
+wallet.withdraw(&amp;user, "1", None, true).await?;
+assert_eq!(wallet.balance(&amp;user).await?, "9");</code></pre>
+  <p>The amount is a string of minor units. <code>None</code> leaves metadata empty. The last argument confirms each entry so it affects the balance immediately. Use <code>?</code> to propagate a failure to the transaction owner.</p>
+  <h3>Pick a target</h3>
+  <p>A holder selects its default wallet. For transfers, import <code>jwallet::models::WalletTarget</code> and use <code>WalletTarget::Holder(&amp;user)</code> or pass an explicit <a href="#guide/multi/new-wallet">named wallet</a>. See <a href="#guide/fractional/deposit">fractional deposits</a> when your input is in major units.</p>
+</article>
+
+<article hidden id="guide/introduction/upgrade" data-topic="introduction/upgrade" data-group="Getting started" data-source="docs/verification.md">
+  <h2>Upgrade</h2>
+  <p>Version 0.0.1 is the first testing version. There is no stable upgrade path. Pin the checkout and lockfile together with the three SDK patches. Use a disposable copy of the schema to rehearse a change.</p>
+  <h3>Recheck an integration</h3>
+  <pre><code>python3 tools/package-sdk.py --check
+cargo test --locked --all-features
+cargo test --locked --manifest-path website/Cargo.toml</code></pre>
+  <p>Compare each stored wallet balance with its confirmed ledger, including pending transactions and soft-deleted wallets. Recheck precision and duplicate handling before migrating any data.</p>
+  <h3>Known differences</h3>
+  <p>The recorded Rust runs passed 288 primary scenarios on each of four databases. The separate SQLite comparison matched 285 of 288 PHP observations. Rust retained exact values in two large-amount cases. After deposits of 1 and 2 separated by a soft deletion, PHP reported 3 but stored 1. Rust reported and stored 3. <a href="https://github.com/jehadja/jwallet/blob/main/docs/verification.md">Read the verification notes</a>.</p>
+</article>
+
+<article hidden id="guide/single/deposit" data-topic="single/deposit" data-group="Single/Default Wallet" data-source="src/wallet.rs">
+  <h2>Deposit</h2>
+  <p>A deposit adds a positive amount in minor units. For a new user with a two-place wallet, 250 represents 2.50. Keep external references in metadata so a test order can be traced to its ledger entry.</p>
+  <pre><code>let meta = serde_json::json!({"order": "demo-17"});
+let entry = wallet.deposit(&amp;user, "250", Some(meta), true).await?;
+assert!(entry.confirmed());
+assert_eq!(wallet.balance(&amp;user).await?, "250");</code></pre>
+  <h3>Pending funds</h3>
+  <p>Pass <code>false</code> for the last argument to create a pending entry. Its amount stays out of the confirmed balance until you <a href="#guide/single/confirm">confirm it</a>. Metadata alone does not prevent duplicate credits. Enforce a unique operation reference in your application before processing a repeated request.</p>
+  <a href="#playground" data-example="wallet">Try this example →</a>
+</article>
+
+<article hidden id="guide/single/withdraw" data-topic="single/withdraw" data-group="Single/Default Wallet" data-source="src/wallet.rs">
+  <h2>Withdraw</h2>
+  <p>A normal withdrawal checks spending capacity. On a wallet with 100 and no credit, a request for 101 fails. The failed withdrawal leaves the original deposit as the only entry.</p>
+  <pre><code>wallet.deposit(&amp;user, "100", None, true).await?;
+assert!(!wallet.can_withdraw(&amp;user, "101", false).await?);
+let result = wallet.withdraw(&amp;user, "101", None, true).await;
+assert!(result.is_err());
+assert_eq!(wallet.balance(&amp;user).await?, "100");</code></pre>
+  <h3>Choosing a method</h3>
+  <p>Use <code>can_withdraw</code> for a preview. Its last argument controls allowance for zero. The final check belongs to the write because another request may spend first. Handle errors from <code>withdraw</code> directly when the reason matters.</p>
+  <p><code>force_withdraw</code> bypasses the usual funds check and can leave a negative balance. Restrict this capability to an explicit policy. See <a href="#guide/single/credit-limits">credit limits</a> for bounded borrowing.</p>
+  <a href="#playground" data-example="decline">Try this example →</a>
+</article>
+
+<article hidden id="guide/single/transfer" data-topic="single/transfer" data-group="Single/Default Wallet" data-source="src/wallet.rs">
+  <h2>Transfer</h2>
+  <p>Use one transfer to debit a sender and credit a recipient. In this example the sender has 100, the recipient starts at zero and neither charges fees.</p>
+  <pre><code>use jwallet::models::WalletTarget;
+let movement = wallet.transfer(
+    WalletTarget::Holder(&amp;user),
+    WalletTarget::Holder(&amp;recipient),
+    "40", None,
+).await?;
+assert_eq!(wallet.balance(&amp;user).await?, "60");
+assert_eq!(wallet.balance(&amp;recipient).await?, "40");</code></pre>
+  <h3>Check both legs</h3>
+  <p>The transfer links a withdrawal and a deposit. The initial credit plus these legs yield three confirmed entries. Use the transfer record for reconciliation. Two independent calls could leave only one side recorded after a failure. Use <a href="#guide/single/exchange">exchange</a> if the units need conversion.</p>
+  <a href="#playground" data-example="transfer">Try this example →</a>
+</article>
+
+<article hidden id="guide/single/refresh" data-topic="single/refresh" data-group="Single/Default Wallet" data-source="src/models.rs">
+  <h2>Refresh Balance</h2>
+  <p>A wallet carries a stored balance and a ledger. Use <code>available_balance</code> to inspect the confirmed total. A mismatch warrants investigation before you ask Jwallet to synchronize the stored value.</p>
+  <pre><code>let account = wallet.wallet_for_owner(&amp;user).await?;
+let stored = account.balance().await?;
+let ledger = account.available_balance().await?;</code></pre>
+  <h3>Reconcile</h3>
+  <p>After reviewing the difference, run the refresh under the wallet’s atomic service. A successful refresh can also mean the amounts already agreed. Read both values again to verify the result.</p>
+  <pre><code>account.refresh_balance().await?;
+assert_eq!(account.balance().await?, account.available_balance().await?);</code></pre>
+  <p>Refresh cannot reconstruct missing transactions. Preserve evidence of any mismatch and investigate missing or duplicated entries separately.</p>
+</article>
+
+<article hidden id="guide/single/confirm" data-topic="single/confirm" data-group="Single/Default Wallet" data-source="src/wallet/confirmation.rs">
+  <h2>Confirm Transaction</h2>
+  <p>Create a pending credit when your application needs a separate approval step. On a fresh wallet the entry exists but the balance stays at zero until confirmation.</p>
+  <pre><code>let tx = wallet.deposit(&amp;user, "75", None, false).await?;
+assert_eq!(wallet.balance(&amp;user).await?, "0");
+assert!(wallet.confirm(&amp;user, &amp;tx).await?);
+assert_eq!(wallet.balance(&amp;user).await?, "75");</code></pre>
+  <h3>Approve once</h3>
+  <p>Authorize the operation against the original owner and transaction. Confirming a pending withdrawal can fail when funds have changed. If the response is lost, look up its current status before attempting another confirmation. Never create a replacement deposit to confirm a pending one.</p>
+</article>
+
+<article hidden id="guide/single/cancel" data-topic="single/cancel" data-group="Single/Default Wallet" data-source="src/wallet/confirmation.rs">
+  <h2>Cancel Transaction</h2>
+  <p>Use <code>reset_confirm</code> to return a confirmed transaction to pending status. The row stays available for inspection. For a credit, resetting removes its contribution from the confirmed balance.</p>
+  <pre><code>let tx = wallet.deposit(&amp;user, "75", None, true).await?;
+assert!(wallet.reset_confirm(&amp;user, &amp;tx).await?);
+assert_eq!(wallet.balance(&amp;user).await?, "0");</code></pre>
+  <h3>Choose the correct reversal</h3>
+  <p>An already pending entry has no confirmed amount to undo. Check ownership and confirmation state before resetting. For a completed purchase use <a href="#guide/purchases/refund">refund</a> so the original order and both sides of the payment stay connected.</p>
+</article>
+
+<article hidden id="guide/single/exchange" data-topic="single/exchange" data-group="Single/Default Wallet" data-source="src/exchange.rs">
+  <h2>Exchange</h2>
+  <p>A transfer moves an amount between wallets. Exchange adds a conversion step. The bundled <code>ExchangeService</code> returns the input amount unchanged. For test wallets with equal scales and no fees, exchanging 40 credits 40.</p>
+  <pre><code>use jwallet::models::WalletTarget;
+let source = wallet.wallet_for_owner(&amp;user).await?;
+let target = wallet.get_wallet_or_fail(&amp;user, "savings").await?;
+source.exchange(WalletTarget::Wallet(&amp;target), "40", None).await?;</code></pre>
+  <h3>Supply rates</h3>
+  <p>Implement <code>ExchangeConverter::convert_to</code> for your application’s currency identifiers and bind it in the container. Decide the rate source, timestamp and rounding rule. Reject unavailable pairs explicitly. Test unequal decimal scales and keep a record of the quote. The default converter never fetches a market price.</p>
+</article>
+
+<article hidden id="guide/single/credit-limits" data-topic="single/credit-limits" data-group="Single/Default Wallet" data-source="src/models.rs">
+  <h2>Credit Limits</h2>
+  <p>A wallet reads its allowance from <code>meta.credit</code> in minor units. Missing credit defaults to zero. Create an account with a limit of 500 and a zero starting balance.</p>
+  <pre><code>use jwallet::records::AttributeValue;
+let account = wallet.create_wallet(&amp;user, vec![
+    ("name".into(), AttributeValue::Text("Credit".into())),
+    ("meta".into(), AttributeValue::Json(
+        serde_json::json!({"credit": "500"})
+    )),
+]).await?;
+assert_eq!(account.credit(), "500");</code></pre>
+  <h3>Spending capacity</h3>
+  <p>With no fees a withdrawal of 300 leaves −300 and 200 of remaining credit. An additional 201 exceeds that limit. Keep the allowance separate from the recorded balance. Restrict edits to the credit field and avoid forced withdrawals when this limit must apply.</p>
+</article>
+
+<article hidden id="guide/multi/new-wallet" data-topic="multi/new-wallet" data-group="Multi Wallet" data-source="src/wallet/named.rs">
+  <h2>New Wallet</h2>
+  <p>Use multiple wallets to keep savings, spending and rewards separate for one owner. Give each wallet a stable slug. The default creation policy can derive it from the name.</p>
+  <pre><code>use jwallet::records::AttributeValue;
+let savings = wallet.create_wallet(&amp;user, vec![
+    ("name".into(), AttributeValue::Text("Savings".into())),
+]).await?;
+let same = wallet.get_wallet_or_fail(&amp;user, "savings").await?;
+assert_eq!(savings.uuid(), same.uuid());</code></pre>
+  <h3>Load existing wallets</h3>
+  <p>Use <code>get_wallet</code> when absence is expected. Use <code>get_wallet_or_fail</code> when the operation requires a specific account. A missing destination should stop a transfer. For a list view, preload relations before rendering balances.</p>
+  <pre><code>wallet.load_default_wallet_relations(&amp;[&amp;user], true).await?;
+wallet.load_named_wallet_relations(&amp;user, true).await?;</code></pre>
+</article>
+
+<article hidden id="guide/multi/transfer" data-topic="multi/transfer" data-group="Multi Wallet" data-source="src/wallet.rs">
+  <h2>Transfer</h2>
+  <p>A holder target selects the default wallet even if that user owns several. Pass the destination wallet explicitly to move 25 from the user’s funded default balance to savings.</p>
+  <pre><code>use jwallet::models::WalletTarget;
+let savings = wallet.get_wallet_or_fail(&amp;user, "savings").await?;
+wallet.transfer(
+    WalletTarget::Holder(&amp;user),
+    WalletTarget::Wallet(&amp;savings),
+    "25", None,
+).await?;</code></pre>
+  <h3>Verify the destination</h3>
+  <p>Starting at 100 and 0 with no fees, the two balances become 75 and 25. Reverse the targets to move funds back. The same approach works with two named wallets. Check the owner, currency and decimal places on each side before moving funds.</p>
+</article>
+
+<article hidden id="guide/multi/transaction-filter" data-topic="multi/transaction-filter" data-group="Multi Wallet" data-source="src/models.rs">
+  <h2>Transaction Filter</h2>
+  <p>Start a query from the wallet you want to audit. Filtering only by the owner can mix activity from different wallets. Here the query returns confirmed deposits to savings.</p>
+  <pre><code>use jwallet::models::TransactionType;
+let savings = wallet.get_wallet_or_fail(&amp;user, "savings").await?;
+let deposits = savings.wallet_transactions().await?
+    .where_confirmed(true)
+    .where_type(TransactionType::Deposit)
+    .get().await?;</code></pre>
+  <h3>Find a particular order</h3>
+  <pre><code>let matches = savings.wallet_transactions().await?
+    .where_meta_text("order", "demo-17")
+    .count().await?;</code></pre>
+  <p>The metadata key and value must match the recorded entry. For a pending review queue, filter with <code>where_confirmed(false)</code>. When reconciling an entire balance, include confirmed withdrawals too.</p>
+</article>
+
+<article hidden id="guide/fractional/deposit" data-topic="fractional/deposit" data-group="Fractional Wallet" data-source="src/wallet/fractional.rs">
+  <h2>Deposit</h2>
+  <p>Use <code>deposit_float</code> for an amount expressed in major units. Pass decimal text directly from validated input. A two-place wallet converts 1.37 to 137 minor units.</p>
+  <pre><code>wallet.deposit(&amp;user, "100", None, true).await?;
+wallet.deposit_float(&amp;user, "1.37", None, true).await?;
+assert_eq!(wallet.balance(&amp;user).await?, "237");
+assert_eq!(wallet.balance_float(&amp;user).await?, "2.37");</code></pre>
+  <h3>Decide how to handle extra digits</h3>
+  <p>The default formatter truncates excess digits toward zero. At scale 2, 1.379 becomes 137 minor units. If the user must approve the exact entered value, reject excess fractional digits before performing the deposit.</p>
+  <a href="#playground" data-example="decimal">Try this example →</a>
+</article>
+
+<article hidden id="guide/fractional/withdraw" data-topic="fractional/withdraw" data-group="Fractional Wallet" data-source="src/wallet/fractional.rs">
+  <h2>Withdraw</h2>
+  <p>A fractional withdrawal converts the text using the selected wallet’s scale before the funds check. With a starting balance of 2.37, withdrawing 0.42 spends 42 minor units.</p>
+  <pre><code>wallet.withdraw_float(&amp;user, "0.42", None, true).await?;
+assert_eq!(wallet.balance(&amp;user).await?, "195");
+assert_eq!(wallet.balance_float(&amp;user).await?, "1.95");</code></pre>
+  <h3>Small amounts</h3>
+  <p>At scale 2 an input of 0.009 converts to zero. Validate the minimum and scale at the boundary. Preserve a failed withdrawal as a failure and show the user the accepted precision. Avoid converting decimal text through a binary floating point value.</p>
+</article>
+
+<article hidden id="guide/fractional/transfer" data-topic="fractional/transfer" data-group="Fractional Wallet" data-source="src/wallet/fractional.rs">
+  <h2>Transfer</h2>
+  <p>The sender’s scale determines the converted minor units. When both wallets have two places, a transfer of 1.25 debits 125 and credits 125 before fees.</p>
+  <pre><code>use jwallet::models::WalletTarget;
+wallet.transfer_float(
+    WalletTarget::Holder(&amp;user),
+    WalletTarget::Holder(&amp;recipient),
+    "1.25", None,
+).await?;</code></pre>
+  <h3>Mixed precision</h3>
+  <p>A recipient using three places displays 125 minor units as 0.125. Verify the destination scale before calling the method. When you need a different unit or exchange rate, implement the <a href="#guide/single/exchange">conversion policy</a> and test the two resulting legs.</p>
+</article>
+
+<article hidden id="guide/purchases/payment" data-topic="purchases/payment" data-group="Purchases" data-source="src/payment.rs">
+  <h2>Payment</h2>
+  <p>Implement <code>Customer</code> for the buyer and <code>Product</code> for the item. A product provides an amount for the customer and optional metadata. A limited product can supply <code>ProductLimited::can_buy</code> for availability checks.</p>
+  <pre><code>use jwallet::payment::PaymentService;
+use jwallet::purchase::{PurchaseQuery, PurchaseQueryHandler};
+let payments = laravel::resolve::&lt;PaymentService&gt;().await?;
+let orders = laravel::resolve::&lt;PurchaseQueryHandler&gt;().await?;
+let sale = payments.pay(&amp;user, &amp;item, false).await?;
+let query = PurchaseQuery::create(&amp;user, &amp;item, false, None);
+assert!(orders.one(query).await?.is_some());</code></pre>
+  <h3>Verify the purchase</h3>
+  <p>For an item priced at 100 with no fees, a funded buyer starting at 100 ends at 0. The final flag disables forced spending. Check the recorded purchase before granting access. With <code>safe_pay</code>, distinguish an absent transfer from a returned error.</p>
+  <a href="#playground" data-example="purchase">Try this example →</a>
+</article>
+
+<article hidden id="guide/purchases/payment-free" data-topic="purchases/payment-free" data-group="Purchases" data-source="src/payment.rs">
+  <h2>Payment Free</h2>
+  <p>Use the free payment path to grant a product without charging the buyer. It still runs availability checks. This lets a free promotion share the normal purchase history.</p>
+  <pre><code>let before = wallet.balance(&amp;user).await?;
+let grant = payments.pay_free(&amp;user, &amp;item).await?;
+assert_eq!(wallet.balance(&amp;user).await?, before);</code></pre>
+  <h3>Verify eligibility</h3>
+  <p>Authorize the promotion in your application. Check the purchase query after the grant and prevent duplicate redemptions. A forced paid purchase can spend beyond the available balance and is unsuitable for a giveaway. Use <code>pay_free_cart</code> to apply the free path to an entire cart.</p>
+</article>
+
+<article hidden id="guide/purchases/refund" data-topic="purchases/refund" data-group="Purchases" data-source="src/payment.rs">
+  <h2>Refund</h2>
+  <p>Begin with a successful <a href="#guide/purchases/payment">payment</a>. A refund operates on the purchase history and reverses the related movement. In the example the buyer originally paid 100 and the item still has the funds.</p>
+  <pre><code>let refunded = payments.refund(&amp;user, &amp;item, false, false).await?;
+assert!(refunded);
+let query = PurchaseQuery::create(&amp;user, &amp;item, false, None);
+assert!(orders.one(query).await?.is_none());
+assert_eq!(wallet.balance(&amp;user).await?, "100");</code></pre>
+  <h3>Handle failures</h3>
+  <p>The first flag controls force and the second selects gifts. Check the boolean as well as any returned error. If the result is uncertain, reconcile the original transfer and refund records before retrying. An unrelated deposit would lose the purchase link.</p>
+  <a href="#playground" data-example="purchase">Try this example →</a>
+</article>
+
+<article hidden id="guide/purchases/gift" data-topic="purchases/gift" data-group="Purchases" data-source="src/gift.rs">
+  <h2>Gift</h2>
+  <p>A gift separates the person paying from the person receiving the purchase. Here the user pays for an item and the recipient gets the purchase. The final argument keeps the usual funds check.</p>
+  <pre><code>use jwallet::{gift::GiftService, models::WalletTarget};
+let gift = GiftService.gift(
+    &amp;user, WalletTarget::Holder(&amp;recipient), &amp;item, false,
+).await?;</code></pre>
+  <h3>Audit three roles</h3>
+  <p>Verify the payer’s debit, the receiving merchant’s credit and the beneficiary’s purchase record independently. A gift differs from a direct transfer to the beneficiary. For returns, use the gift-aware refund path and verify who receives the reversal.</p>
+</article>
+
+<article hidden id="guide/purchases/cart" data-topic="purchases/cart" data-group="Purchases" data-source="src/cart.rs">
+  <h2>Cart</h2>
+  <p>Build the cart in the same application scope as the buyer. The cast service resolves wallet targets and the math service handles amounts. Each <code>with_item</code> call returns a new cart.</p>
+  <pre><code>use jwallet::{cart::Cart, cast::WalletCast, math::MathOperations};
+let cast = laravel::resolve::&lt;dyn WalletCast&gt;().await?;
+let math = laravel::resolve::&lt;dyn MathOperations&gt;().await?;
+let empty = Cart::new(cast.into(), math.into());
+let cart = empty.with_item(&amp;item, 2, None, None)?;
+let transfers = payments.pay_cart(&amp;user, &amp;cart, false).await?;</code></pre>
+  <h3>Price and quantity</h3>
+  <p>The arguments after quantity are the optional unit price and receiving wallet. For a product priced at 100, two units cost 200 before fees or discounts. Check stock for the whole quantity. Keep the returned transfers to reconcile each purchased unit and any later refunds.</p>
+</article>
+
+<article hidden id="guide/purchases/commissions" data-topic="purchases/commissions" data-group="Purchases" data-source="src/pricing.rs">
+  <h2>Commissions</h2>
+  <p>Expose <code>Taxable</code> on the receiving model to supply a percentage. The default tax service floors the calculated fee in minor units, then applies optional minimum and maximum fee policies. Without fee capabilities the default is zero.</p>
+  <pre><code>use jwallet::{models::WalletTarget, pricing::TaxService};
+let fee = TaxService.get_fee(WalletTarget::Holder(&amp;item), "250").await?;</code></pre>
+  <h3>Check the amount charged</h3>
+  <p>With 3% and no bounds the fee on 250 is 7. A minimum of 10 would raise it to 10. Test small amounts around the rounding boundary. Verify the final payer debit and recipient credit under the selected <a href="#guide/purchases/merchant-fee-deductible">merchant fee policy</a>.</p>
+</article>
+
+<article hidden id="guide/purchases/merchant-fee-deductible" data-topic="purchases/merchant-fee-deductible" data-group="Purchases" data-source="src/product.rs">
+  <h2>Merchant Fee Deductible</h2>
+  <p>The merchant can cover the commission from proceeds. On a price of 100 with a fee of 5, the usual split debits the buyer 105 and credits the merchant 100. With deduction enabled the buyer spends 100 and the merchant receives 95.</p>
+  <h3>Expose the policy</h3>
+  <p>First implement <code>Taxable</code> on your product. Add the marker and expose it through the model’s <code>WalletOwner</code> implementation alongside the tax capability.</p>
+  <pre><code>impl jwallet::product::MerchantFeeDeductible for Item {}</code></pre>
+  <p>Inside the existing <code>WalletOwner</code> implementation, return the capability.</p>
+  <pre><code>fn merchant_fee_deductible(&amp;self)
+    -&gt; Option&lt;&amp;dyn jwallet::product::MerchantFeeDeductible&gt;
+{
+    Some(self)
+}</code></pre>
+  <p>Test the boundary where a minimum fee approaches the price. Reconcile both legs and the recorded fee before allowing refunds.</p>
+</article>
+
+<article hidden id="guide/purchases/receiving" data-topic="purchases/receiving" data-group="Purchases" data-source="src/payment.rs">
+  <h2>Customize receiving</h2>
+  <p>A product can represent what is being sold while a separate wallet receives the proceeds. Use the last argument of <code>with_item</code> to select a receiving wallet for that line.</p>
+  <pre><code>use jwallet::models::WalletTarget;
+let revenue = wallet.get_wallet_or_fail(&amp;merchant, "revenue").await?;
+let cart = empty.with_item(
+    &amp;item, 1, None, Some(WalletTarget::Wallet(&amp;revenue)),
+)?;
+payments.pay_cart(&amp;user, &amp;cart, false).await?;</code></pre>
+  <h3>Preserve the route</h3>
+  <p>Start with the empty <a href="#guide/purchases/cart">cart</a>. A missing override uses the normal product destination. Verify the merchant owns the chosen wallet and test the refund with the same receiving information. The buyer’s purchase is still associated with the item.</p>
+</article>
+
+<article hidden id="guide/db/atomic-service" data-topic="db/atomic-service" data-group="Database Transaction" data-source="src/atomic.rs">
+  <h2>Atomic Service</h2>
+  <p>Group dependent changes under the same wallet lock and database transaction. Here the second withdrawal depends on a credit made inside the callback. Propagate every failure to the outer service.</p>
+  <pre><code>use jwallet::{atomic::AtomicService, models::WalletTarget};
+let atomic = laravel::resolve::&lt;AtomicService&gt;().await?;
+atomic.block(WalletTarget::Holder(&amp;user), async || {
+    wallet.deposit(&amp;user, "50", None, true).await?;
+    wallet.withdraw(&amp;user, "20", None, true).await?;
+    Ok(true)
+}).await?;</code></pre>
+  <h3>Know the scope</h3>
+  <p>For several known accounts, use <code>blocks</code> and list the targets up front. Keep the callback short. A remote request can outlive a lock lease, and a database rollback cannot undo a remote charge. Check <a href="#guide/db/transaction">transaction return values</a> before nesting calls.</p>
+</article>
+
+<article hidden id="guide/db/race-condition" data-topic="db/race-condition" data-group="Database Transaction" data-source="src/lock.rs">
+  <h2>Race Condition</h2>
+  <p>Two requests can both read a balance of 100 before each tries to spend 80. A balance check in a controller cannot reserve money. Let the write enforce the funds check and coordinate the whole decision when it spans several writes.</p>
+  <h3>Test the competing requests</h3>
+  <p>Run two independent tasks against the same persisted wallet using your real connection pool and lock store. With no credit and no fees, verify one successful withdrawal, one failure, a final balance of 20 and exactly one confirmed debit.</p>
+  <h3>Multiple workers</h3>
+  <p>A memory lock only covers a single process. For shared deployments, configure a shared lock store and the same key namespace in every worker. Exercise expired leases, cancellation, opposite-direction transfers and a lazy receiver. Even with locking, use a durable request identifier to catch duplicate deliveries.</p>
+  <p><a href="https://github.com/jehadja/jwallet/blob/main/docs/adr/0016-explicit-until-release-locks.md">Read the lock cleanup decision</a>.</p>
+</article>
+
+<article hidden id="guide/db/transaction" data-topic="db/transaction" data-group="Database Transaction" data-source="src/database.rs">
+  <h2>Transaction</h2>
+  <p>Use a single financial connection for wallet and application writes. The database service interprets the callback’s return value. A false boolean or an empty counted result requests rollback. An inner call can return before the outer transaction commits.</p>
+  <pre><code>use jwallet::database::DatabaseService;
+let db = laravel::resolve::&lt;DatabaseService&gt;().await?;
+let result = db.transaction(async || {
+    wallet.deposit(&amp;user, "10", None, true).await?;
+    Ok(false)
+}).await?;
+assert!(!result);</code></pre>
+  <p>Run this as the root transaction on a fresh wallet. Confirm that the balance stays zero and no ledger row survived.</p>
+  <h3>A failure after commit</h3>
+  <p>When <code>error.sql_commit_acknowledged()</code> is true, SQL commit already succeeded. A false result leaves the outcome uncertain. Look up the operation in durable records and reconcile the ledger before retrying. See <a href="https://github.com/jehadja/jwallet/blob/main/docs/adr/0018-wallet-commit-integrity.md">commit integrity</a>.</p>
+</article>
+
+<article hidden id="guide/events/balance-updated-event" data-topic="events/balance-updated-event" data-group="Events" data-source="src/events.rs">
+  <h2>Balance Updated</h2>
+  <p>Use <code>BalanceUpdatedEvent</code> to refresh a displayed balance or update a read model. The event carries a wallet ID, UUID, exact balance string and update time. Treat the balance as the resulting total.</p>
+  <pre><code>use jwallet::events::BalanceUpdatedEvent;
+fn display_update(event: &amp;BalanceUpdatedEvent) -&gt; (&amp;str, &amp;str) {
+    (&amp;event.wallet_uuid, &amp;event.balance)
+}</code></pre>
+  <h3>Avoid double counting</h3>
+  <p>If a wallet goes from 100 to 125, this event carries 125. Adding it to the old balance would display 225. For an individual movement use the <a href="#guide/events/transaction-created-event">transaction event</a>. Check the durable result before triggering irreversible external work.</p>
+</article>
+
+<article hidden id="guide/events/wallet-state-projection" data-topic="events/wallet-state-projection" data-group="Events" data-source="src/projector.rs">
+  <h2>Wallet State Projection</h2>
+  <p>A wallet projection can write additional columns alongside a batch balance change. Add the application’s columns in a migration first. Implement <code>WalletBatchProjector</code> and register the implementation in the container.</p>
+  <h3>Map by wallet ID</h3>
+  <p>For an example column called <code>balance_after</code>, the body of <code>project</code> can return one attributes list per affected ID. The input balances are exact strings.</p>
+  <pre><code>use jwallet::records::AttributeValue;
+Ok(balances.iter().map(|(id, amount)| {
+    (*id, vec![("balance_after".into(),
+        AttributeValue::Text(amount.clone()))])
+}).collect())</code></pre>
+  <p>The default projector supplies no additional fields. Join extra wallet data by ID, even if the input orders differ. Test a batch with two wallets and a rolled-back update so a custom projection cannot drift from the committed balance.</p>
+</article>
+
+<article hidden id="guide/events/transaction-state-projection" data-topic="events/transaction-state-projection" data-group="Events" data-source="src/state.rs">
+  <h2>Transaction State Projection</h2>
+  <p>For a statement you may need the balance before and after each entry in a batch. <code>TransactionStateService</code> keeps ordered snapshots by transaction UUID. Your application supplies the calculation and persistence.</p>
+  <pre><code>use jwallet::state::{TransactionStateService, WalletKey};
+let mut state = TransactionStateService::new();
+state.push("entry-1", WalletKey::Integer(7),
+    vec![("balance".into(), "100".into())],
+    vec![("balance".into(), "125".into())]);
+assert_eq!(state.after("entry-1")?[0].1, "125");</code></pre>
+  <h3>Integrate the snapshot</h3>
+  <p>Use the real transaction UUID in your assembler. Carry the previous confirmed result forward in operation order. An unconfirmed entry should leave the confirmed total unchanged. Keep this helper local to one operation, persist custom fields inside the transaction and discard the snapshots on rollback. Creating the helper alone writes no columns.</p>
+</article>
+
+<article hidden id="guide/events/wallet-created-event" data-topic="events/wallet-created-event" data-group="Events" data-source="src/events.rs">
+  <h2>Wallet Created</h2>
+  <p>Listen for <code>WalletCreatedEvent</code> to pair a new wallet with its holder. The payload includes the holder type, holder key, wallet ID, UUID and creation timestamp.</p>
+  <pre><code>use jwallet::events::WalletCreatedEvent;
+fn wallet_identity(event: &amp;WalletCreatedEvent) -&gt; (i64, &amp;str) {
+    (event.wallet_id, &amp;event.wallet_uuid)
+}</code></pre>
+  <h3>Match the owner</h3>
+  <p>Keep holder type and key together. An item and a user may share the same numeric ID. Preserve text keys and use the wallet UUID to distinguish multiple wallets belonging to one owner. Creation alone tells you nothing about whether the first deposit succeeded.</p>
+</article>
+
+<article hidden id="guide/events/transaction-created-event" data-topic="events/transaction-created-event" data-group="Events" data-source="src/events.rs">
+  <h2>Transaction Created</h2>
+  <p>A new ledger entry identifies the transaction ID, wallet ID, type and creation time. Use the IDs to retrieve the transaction when your listener needs the amount, metadata or confirmation status.</p>
+  <pre><code>use jwallet::events::TransactionCreatedEvent;
+fn ledger_key(event: &amp;TransactionCreatedEvent) -&gt; (i64, i64) {
+    (event.wallet_id, event.id)
+}</code></pre>
+  <h3>Pending transactions</h3>
+  <p>A newly created credit may be pending. Check confirmation before granting spendable value. Transfers produce separate legs, so deduplicate downstream notifications by the business operation when a customer should receive a single receipt.</p>
+</article>
+
+<article hidden id="guide/events/customize" data-topic="events/customize" data-group="Events" data-source="src/events/assembler.rs">
+  <h2>Customize</h2>
+  <p>Jwallet provides separate assemblers for wallet creation, transaction creation and balance updates. Bind only the interface you need to change and register a Laravel Rust listener for the payload you return.</p>
+  <h3>Example balance notification</h3>
+  <pre><code>use jwallet::{Error, models::Wallet};
+use jwallet::events::{AssembledEvent, BalanceUpdatedEventAssembler};
+struct Changed(String);
+struct CustomBalance;
+impl BalanceUpdatedEventAssembler for CustomBalance {
+    fn create(&amp;self, wallet: &amp;Wallet) -&gt; Result&lt;AssembledEvent, Error&gt; {
+        Ok(AssembledEvent::new(Changed(wallet.uuid())))
+    }
+}</code></pre>
+  <p>Here the listener receives only the UUID. If existing listeners expect <code>BalanceUpdatedEvent</code>, preserve their payload or migrate them together. Test ordering, listener failure and nested rollback. <a href="https://github.com/jehadja/jwallet/blob/main/docs/adr/0015-transaction-scoped-event-rollback.md">Review event cleanup</a> before relying on dispatch timing.</p>
+</article>
+
+<article hidden id="guide/helpers/formatter" data-topic="helpers/formatter" data-group="Helpers" data-source="src/formatter.rs">
+  <h2>Formatter</h2>
+  <p>The formatter converts between decimal display strings and integer minor units without moving funds. Supply the wallet’s scale explicitly.</p>
+  <pre><code>use jwallet::formatter::FormatterService;
+let formatter = FormatterService::new();
+assert_eq!(formatter.int_value("1.379", 2)?, "137");
+assert_eq!(formatter.float_value("137", 2)?, "1.37");
+assert_eq!(formatter.int_value("-1.379", 2)?, "-137");</code></pre>
+  <h3>Truncation and display</h3>
+  <p>Conversion to minor units drops excess digits toward zero. Apply a separately tested rounding policy before conversion if required. Keep values as strings across JSON and database boundaries. Add currency symbols and locale separators only when presenting a value.</p>
+</article>
+
+<article hidden id="guide/high-performance/batch-transactions" data-topic="high-performance/batch-transactions" data-group="High performance API" data-source="src/api.rs">
+  <h2>Batch Transactions</h2>
+  <p>Prepare an ordered list of ledger commands and apply it in one call. This example credits 1.25 and 0.75 to the same two-place wallet. Both entries are confirmed and the combined change is 200 minor units.</p>
+  <pre><code>use jwallet::api::{TransactionCommand, TransactionQueryHandler};
+use jwallet::models::{TransactionType, WalletTarget};
+let mut commands = Vec::new();
+for amount in ["1.25", "0.75"] {
+    commands.push(TransactionCommand::fractional(
+        TransactionType::Deposit, WalletTarget::Holder(&amp;user),
+        amount, None, true, None,
+    ).await?);
+}
+let entries = TransactionQueryHandler.apply(commands).await?;
+assert_eq!(entries.len(), 2);</code></pre>
+  <h3>Validate the batch</h3>
+  <p>The fractional constructor resolves precision while building the command. Keep the returned UUID and transaction pairs. Check authorizations and limits before accepting raw commands. Compare the confirmed total with the resulting balance and test duplicate IDs and partial failures.</p>
+</article>
+
+<article hidden id="guide/high-performance/batch-transfers" data-topic="high-performance/batch-transfers" data-group="High performance API" data-source="src/wallet/batch.rs">
+  <h2>Batch Transfers</h2>
+  <p>Use a transfer command for each pair of wallets. The following two payments send 1.00 and 0.50 from the same funded sender. At scale 2 with no fees the combined debit is 150.</p>
+  <pre><code>use jwallet::api::{TransferCommand, TransferQueryHandler};
+use jwallet::models::WalletTarget;
+let mut batch = Vec::new();
+for amount in ["1.00", "0.50"] {
+    batch.push(TransferCommand::fractional(
+        WalletTarget::Holder(&amp;user),
+        WalletTarget::Holder(&amp;recipient), amount, None,
+    ).await?);
+}
+let results = TransferQueryHandler.apply(batch).await?;</code></pre>
+  <h3>Before using a batch</h3>
+  <p>This low-level handler prepares transfers in order. Enforce spending limits for the entire batch and test overlapping senders and recipients. Check both legs of every transfer, including fees. Cap batch size to keep lock duration bounded. <a href="#benchmarks">See the benchmark conditions</a>.</p>
+</article>
+
+<article hidden id="guide/cqrs/create-wallet" data-topic="cqrs/create-wallet" data-group="CQRS" data-source="src/wallet/creation.rs">
+  <h2>Create Wallet</h2>
+  <p>Command and query responsibility segregation separates a request to create a wallet from the read that finds it. Your application can assign a UUID to a command, enqueue it and process it in a worker. The library supplies the wallet operation. Queue delivery and duplicate protection belong to the application.</p>
+  <h3>Handle a command</h3>
+  <pre><code>use jwallet::records::AttributeValue;
+let created = wallet.create_wallet(&amp;user, vec![
+    ("name".into(), AttributeValue::Text("Rewards".into())),
+    ("uuid".into(), AttributeValue::Text(request_uuid.clone())),
+]).await?;</code></pre>
+  <h3>Read the result</h3>
+  <pre><code>let found = wallet.find_by_uuid(&amp;request_uuid).await?;</code></pre>
+  <p>Generate and validate the UUID on a trusted boundary. Persist a unique command key, handle duplicate deliveries and verify ownership on reads. An absent result can mean the worker is still processing. Use <code>WalletCreationPolicy</code> for custom named-wallet creation rules.</p>
+</article>
+
+<article hidden id="guide/additions/swap" data-topic="additions/swap" data-group="Additions" data-source="src/exchange.rs">
+  <h2>Swap</h2>
+  <p>The <a href="https://github.com/bavix/laravel-wallet-swap">Bavix Swap package</a> is a separate PHP extension. Jwallet 0.0.1 includes an exchange interface and the identity converter. It ships without a live rate feed.</p>
+  <h3>Inspect the default</h3>
+  <pre><code>use jwallet::exchange::{ExchangeConverter, ExchangeService};
+let amount = ExchangeService.convert_to("A", "B", "150".into()).await?;
+assert_eq!(amount, "150");</code></pre>
+  <p>This example only calls the converter and moves no funds. For a real integration define rate expiry, unavailable pairs, rounding and scale conversion. Exercise the configured converter with the <a href="#guide/single/exchange">exchange operation</a> in a disposable database.</p>
+</article>
+
+<article hidden id="guide/additions/uuid" data-topic="additions/uuid" data-group="Additions" data-source="src/wallet/named.rs">
+  <h2>UUID</h2>
+  <p>Jwallet supports generated identifiers and lookup by wallet UUID. The separate <a href="https://github.com/bavix/laravel-wallet-uuid">Bavix UUID extension</a> has its own schema and behavior. Its installation steps apply to PHP.</p>
+  <h3>Look up a named wallet</h3>
+  <pre><code>let savings = wallet.get_wallet_or_fail(&amp;user, "savings").await?;
+let id = savings.uuid();
+let maybe_wallet = wallet.find_by_uuid(&amp;id).await?;
+let required = wallet.get_by_uuid(&amp;id).await?;
+assert_eq!(required.uuid(), id);</code></pre>
+  <p>Use the optional lookup for an expected miss and the required lookup when absence should fail. A UUID identifies a wallet. It gives the caller no authorization. Verify ownership before returning data and preserve database keys when joining ledger records.</p>
+</article>

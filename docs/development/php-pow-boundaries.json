@@ -1,0 +1,2231 @@
+{
+    "scope": "Read-only pinned PHP pow characterization, no Rust/primary/matched coverage",
+    "runtime": {
+        "php": "8.3.27",
+        "int_bytes": 8,
+        "precision": "14",
+        "serialize_precision": "-1",
+        "LC_NUMERIC": "C",
+        "calculator": "Brick\\Math\\Internal\\Calculator\\GmpCalculator"
+    },
+    "source_hashes": {
+        "src/Internal/Service/MathService.php": "daf03f41e70c0354b16538392cc1f700535535bfa6b0087a79c96de53db9312b",
+        "vendor/brick/math/src/BigDecimal.php": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c",
+        "vendor/brick/math/src/BigNumber.php": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049",
+        "vendor/brick/math/src/Internal/DecimalHelper.php": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016",
+        "vendor/brick/math/src/Internal/Calculator.php": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655",
+        "vendor/brick/math/src/Internal/Calculator/NativeCalculator.php": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a",
+        "vendor/brick/math/src/Internal/Calculator/GmpCalculator.php": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420",
+        "vendor/brick/math/src/Internal/CalculatorRegistry.php": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088",
+        "vendor/brick/math/src/RoundingMode.php": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d",
+        "vendor/brick/math/src/Internal/Safe.php": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf",
+        "vendor/brick/math/src/Exception/IntegerOverflowException.php": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b",
+        "vendor/brick/math/src/Exception/InvalidArgumentException.php": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+    },
+    "source_files_verified_before_after": 432,
+    "brick_math_files_verified_before_after": 27,
+    "brick_math_source_manifest_sha256": "3f6f19f5799f7277736b92b26c0b81397b4c1d2a4656afbd5f2e5e75cab61da5",
+    "brick_math_reference": "2effe05d2177c451b86c6a073196a4034c02f211",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "case_count": 87,
+    "cases": [
+        {
+            "id": "primary_native_positive",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "native_exponent_cast": "5",
+            "effective_exponent": "5",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "1"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_native_negative",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "native_exponent_cast": "5",
+            "effective_exponent": "5",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-1"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_float_positive",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "native_exponent_cast": "4",
+            "effective_exponent": "4",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff2b851eb851eb8",
+                    "php_string_cast": "1.17"
+                },
+                {
+                    "type": "int",
+                    "value": "4"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.8738872100000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_float_negative",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "native_exponent_cast": "5",
+            "effective_exponent": "5",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "bff70a3d70a3d70a",
+                    "php_string_cast": "-1.44"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-6.1917364224000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_high_precision_14",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "native_exponent_cast": "14",
+            "effective_exponent": "14",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "4.331733759839529271053448625299468628"
+                },
+                {
+                    "type": "int",
+                    "value": "14"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "818963567.1194514424328910747572247977826032927674623819207642247854744523"
+            }
+        },
+        {
+            "id": "primary_high_precision_6",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "native_exponent_cast": "6",
+            "effective_exponent": "6",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "5.731733759839529271053448625299468628"
+                },
+                {
+                    "type": "int",
+                    "value": "6"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35458.1485207464760293448564751702377579632773756221209731837301291644"
+            }
+        },
+        {
+            "id": "constructor_scale2_default",
+            "method": "pow",
+            "constructor_scale": 2,
+            "requested_scale": null,
+            "effective_scale": 2,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.52"
+            }
+        },
+        {
+            "id": "explicit_override_constructor",
+            "method": "pow",
+            "constructor_scale": 2,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.5227"
+            }
+        },
+        {
+            "id": "constructor_negative_scale_clamped",
+            "method": "pow",
+            "constructor_scale": -7,
+            "requested_scale": null,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.9"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-6"
+            }
+        },
+        {
+            "id": "explicit_negative_scale_clamped",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": -2,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.9"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "6"
+            }
+        },
+        {
+            "id": "native_min_scale_clamped",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": -9223372036854775808,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.9"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-6"
+            }
+        },
+        {
+            "id": "negative_constructor_positive_override",
+            "method": "pow",
+            "constructor_scale": -7,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.5227"
+            }
+        },
+        {
+            "id": "positive_down_not_half_up",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "4",
+            "effective_exponent": "4",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.17"
+                },
+                {
+                    "type": "int",
+                    "value": "4"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.87"
+            }
+        },
+        {
+            "id": "negative_down_not_floor",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "5",
+            "effective_exponent": "5",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.44"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-6.19"
+            }
+        },
+        {
+            "id": "zero_exponent_is_one",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.2300"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.0000"
+            }
+        },
+        {
+            "id": "zero_to_zero_is_one",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 3,
+            "effective_scale": 3,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.000"
+            }
+        },
+        {
+            "id": "negative_native_exponent_clamps_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "-3",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "int",
+                    "value": "-3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.0000"
+            }
+        },
+        {
+            "id": "native_min_exponent_clamps_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "-9223372036854775808",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "int",
+                    "value": "-9223372036854775808"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "one_exponent_retains_base_scale_until_target",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2300"
+                },
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.2300"
+            }
+        },
+        {
+            "id": "zero_base_positive_exponent",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.00"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000"
+            }
+        },
+        {
+            "id": "negative_base_even_exponent",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.20"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.4400"
+            }
+        },
+        {
+            "id": "negative_tiny_result_unsigned_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.001"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000"
+            }
+        },
+        {
+            "id": "unbounded_native_min_squared",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-9223372036854775808"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "85070591730234615865843651857942052864"
+            }
+        },
+        {
+            "id": "unbounded_1100_digit_squared",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            }
+        },
+        {
+            "id": "unbounded_two_to400",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "400",
+            "effective_exponent": "400",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "int",
+                    "value": "400"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2582249878086908589655919172003011874329705792829223512830659356540647622016841194629645353280137831435903171972747493376"
+            }
+        },
+        {
+            "id": "positive_exponent_beyond1000",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e1001"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "negative_exponent_beyond1000",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2003,
+            "effective_scale": 2003,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-1001"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010"
+            }
+        },
+        {
+            "id": "terminating_rational_base",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 12,
+            "effective_scale": 12,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/8"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.001953125000"
+            }
+        },
+        {
+            "id": "negative_rational_base",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 12,
+            "effective_scale": 12,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1/8"
+                },
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.001953125000"
+            }
+        },
+        {
+            "id": "base_float_precision14",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 28,
+            "effective_scale": 28,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff3c0ca428c59fb",
+                    "php_string_cast": "1.2345678901235"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.5241578753239903688452522500"
+            }
+        },
+        {
+            "id": "base_float_scientific_trailing_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 16,
+            "effective_scale": 16,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3e7ad7f29abcaf48",
+                    "php_string_cast": "1.0E-7"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000100"
+            }
+        },
+        {
+            "id": "base_float_smallest_subnormal_squared",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 674,
+            "effective_scale": 674,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000001",
+                    "php_string_cast": "4.9406564584125E-324"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002441008624005314734202015625"
+            }
+        },
+        {
+            "id": "base_float_max_squared",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7fefffffffffffff",
+                    "php_string_cast": "1.7976931348623E+308"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "32317006071310435356399612900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "base_float_negative_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 3,
+            "effective_scale": 3,
+            "native_exponent_cast": "5",
+            "effective_exponent": "5",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "php_string_cast": "-0"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000"
+            }
+        },
+        {
+            "id": "exponent_float_truncates_fraction",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "400f333333333333",
+                    "php_string_cast": "3.9"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "8"
+            }
+        },
+        {
+            "id": "exponent_float_negative_clamps_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "-3",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "c00f333333333333",
+                    "php_string_cast": "-3.9"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_float_before_precision14_rounding",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "3fffffffffffffd3",
+                    "php_string_cast": "2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2"
+            }
+        },
+        {
+            "id": "exponent_float_nan_cast_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000000",
+                    "php_string_cast": "NAN"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_float_inf_cast_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_float_minus_inf_cast_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "fff0000000000000",
+                    "php_string_cast": "-INF"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_float_negative_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "php_string_cast": "-0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_text_fraction_truncates",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "3.9"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "8"
+            }
+        },
+        {
+            "id": "exponent_text_scientific",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "300",
+            "effective_exponent": "300",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "3e2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376"
+            }
+        },
+        {
+            "id": "exponent_text_prefix_junk",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "3junk"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "8"
+            }
+        },
+        {
+            "id": "exponent_text_whitespace",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": " \t+3.9tail\n"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "8"
+            }
+        },
+        {
+            "id": "exponent_text_nonnumeric_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "hello"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_text_empty_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_text_dot_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_text_rational_prefix",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "1/2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2"
+            }
+        },
+        {
+            "id": "exponent_text_zero_denominator_not_parse_error",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "1/0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2"
+            }
+        },
+        {
+            "id": "exponent_text_nonterminating_not_parse_error",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2"
+            }
+        },
+        {
+            "id": "exponent_text_negative_zero_clamp",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "-3",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "-3.9"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "exponent_text_non_numeric_hex_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "0x10"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "first_format_precedes_zero_exponent",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_rational_precedes_zero_exponent",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/3"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_zero_denominator_is_parse_error",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/0"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The denominator of a rational number must not be zero.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_inf_precedes_nonnumeric_exponent",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                },
+                {
+                    "type": "string",
+                    "value": "hello"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_minus_inf_is_parse_error",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "fff0000000000000",
+                    "php_string_cast": "-INF"
+                },
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"-INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_nan_is_parse_error",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000000",
+                    "php_string_cast": "NAN"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NAN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_format_precedes_native_scale_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854775807",
+            "effective_exponent": "9223372036854775807",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                },
+                {
+                    "type": "int",
+                    "value": "9223372036854775807"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_base_expanded_size_before_power",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-9223372036854775807"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The number exceeds the maximum number of 9223372036854775807 digits.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_base_exponent_before_power",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-9223372036854775808"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The exponent is too large to be represented as an integer.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "huge_scale_zero_exp0_shortcut",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "huge_scale_zero_exp1_shortcut",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "huge_scale_zero_exp2_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 2 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "huge_scale_nonzero_exp0_shortcut",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "huge_scale_nonzero_exp2_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 2 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "native_max_exp_scale2_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854775807",
+            "effective_exponent": "9223372036854775807",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "int",
+                    "value": "9223372036854775807"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 2 * 9223372036854775807 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "text_max_exp_scale2_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854775807",
+            "effective_exponent": "9223372036854775807",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "string",
+                    "value": "9223372036854775807"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 2 * 9223372036854775807 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "text_above_max_saturates_then_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854775807",
+            "effective_exponent": "9223372036854775807",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "string",
+                    "value": "9223372036854775808"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 2 * 9223372036854775807 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "text_1e20_saturates_then_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854775807",
+            "effective_exponent": "9223372036854775807",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "string",
+                    "value": "1e20"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 2 * 9223372036854775807 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "float_1e20_native_wrap_then_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "7766279631452241920",
+            "effective_exponent": "7766279631452241920",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.0000000001"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "4415af1d78b58c40",
+                    "php_string_cast": "1.0E+20"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 10 * 7766279631452241920 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "float_2pow62_scale10_overflow",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "4611686018427387904",
+            "effective_exponent": "4611686018427387904",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.0000000001"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "43d0000000000000",
+                    "php_string_cast": "4.6116860184274E+18"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 10 * 4611686018427387904 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "float_2pow63_wraps_min_then_clamps",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "-9223372036854775808",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "43e0000000000000",
+                    "php_string_cast": "9.2233720368548E+18"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "float_max_native_cast_zero",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "7fefffffffffffff",
+                    "php_string_cast": "1.7976931348623E+308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "text_negative_overflow_saturates_then_clamps",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "-9223372036854775808",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "string",
+                    "value": "-9223372036854775809"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "zero_exp2_max_target_final_type",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 9223372036854775807,
+            "effective_scale": 9223372036854775807,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "thrown": {
+                "class": "TypeError",
+                "message": "str_pad(): Argument #2 ($length) must be of type int, float given",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": false
+            }
+        },
+        {
+            "id": "zero_exp1_max_target_final_type",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 9223372036854775807,
+            "effective_scale": 9223372036854775807,
+            "native_exponent_cast": "1",
+            "effective_exponent": "1",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "thrown": {
+                "class": "TypeError",
+                "message": "str_pad(): Argument #2 ($length) must be of type int, float given",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": false
+            }
+        },
+        {
+            "id": "scale_overflow_precedes_max_target_type",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 9223372036854775807,
+            "effective_scale": 9223372036854775807,
+            "native_exponent_cast": "2",
+            "effective_exponent": "2",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 2 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "exponent_text_exact_integer_beyond53bits",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9007199254740993",
+            "effective_exponent": "9007199254740993",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "string",
+                    "value": "9007199254740993"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 9007199254740993 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "exponent_text_decimal_rounds_beyond53bits",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9007199254740992",
+            "effective_exponent": "9007199254740992",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "string",
+                    "value": "9007199254740993.0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 9007199254740992 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "exponent_text_scientific_rounds_beyond53bits",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9007199254740992",
+            "effective_exponent": "9007199254740992",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "string",
+                    "value": "9.007199254740993e15"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 9007199254740992 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "exponent_text_decimal_rounds_to_max_boundary",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854775807",
+            "effective_exponent": "9223372036854775807",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "string",
+                    "value": "9223372036854775806.0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 9223372036854775806 * 9223372036854775807 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "exponent_text_trailing_e_prefix_is_integer",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "3e+"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "8"
+            }
+        },
+        {
+            "id": "exponent_text_null_byte_ends_prefix",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "3",
+            "effective_exponent": "3",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "3\u0000junk"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "8"
+            }
+        },
+        {
+            "id": "negative_float_below_min_wraps_positive",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "9223372036854773760",
+            "effective_exponent": "9223372036854773760",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "c3e0000000000001",
+                    "php_string_cast": "-9.2233720368548E+18"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\IntegerOverflowException",
+                "message": "Cannot compute 2 * 9223372036854773760 because the result is outside the native integer range [-9223372036854775808, 9223372036854775807].",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "text_nbsp_prefix_is_not_ascii_whitespace",
+            "method": "pow",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "native_exponent_cast": "0",
+            "effective_exponent": "0",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "\u00a03"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete/replay/phpunit.xml" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="0.099126">
+    <testsuite name="Fixture replay" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="0.099126">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\SoftDeletesTest" file="tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete/replay/SoftDeletesTest.php" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="0.099126">
+        <testcase name="test_transfer_delete" file="tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete/replay/SoftDeletesTest.php" line="106" class="Bavix\Wallet\Test\Units\Domain\SoftDeletesTest" classname="Bavix.Wallet.Test.Units.Domain.SoftDeletesTest" assertions="16" time="0.099126"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

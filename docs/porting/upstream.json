@@ -1,0 +1,42 @@
+{
+  "captured_on": "2026-12-05",
+  "package": "bavix/laravel-wallet",
+  "reference_directory": "laravel-wallet",
+  "repository": "https://github.com/bavix/laravel-wallet",
+  "commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+  "baseline_status": "clean",
+  "license": "MIT",
+  "license_file": "laravel-wallet/LICENSE",
+  "readme_version_line": "12.x",
+  "composer_constraints": {
+    "php": "^8.3",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "brick/math": "^1.0.0",
+    "illuminate/contracts": "^13.0",
+    "illuminate/database": "^13.0",
+    "ramsey/uuid": "^4.0"
+  },
+  "composer_lock_present": false,
+  "tracked_file_count": 432,
+  "sha256_manifest": "docs/porting/upstream-files.sha256",
+  "sha256_manifest_digest": "842712810edf4da6c55cb64788dab47595ba48e94305bb1623a52fe567c6adea",
+  "inventory": {
+    "php_source_files": 194,
+    "php_test_and_support_files": 125,
+    "test_class_files": 51,
+    "migration_files": 10,
+    "guide_pages": 42
+  },
+  "verification_command": "shasum -a 256 -c docs/porting/upstream-files.sha256",
+  "rust_implementation_status": "not started",
+  "framework": {
+    "name": "Official Laravel for Rust",
+    "crate": "laravel-rust",
+    "crate_version": null,
+    "msrv": null,
+    "official_site": "https://laravel.com/rust",
+    "skeleton_repository": "https://github.com/laravel/rust",
+    "framework_repository": "https://github.com/laravel/rust-framework"
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/transaction-float/test_transaction_amount_float_accessor/capture/phpunit.xml" tests="1" assertions="4" errors="0" failures="0" skipped="0" time="0.093107">
+    <testsuite name="Fixture replay" tests="1" assertions="4" errors="0" failures="0" skipped="0" time="0.093107">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\TransactionAmountFloatAccessorTest" file="tools/fixture-tape/evidence/remaining-hosts/transaction-float/test_transaction_amount_float_accessor/capture/TransactionAmountFloatAccessorTest.php" tests="1" assertions="4" errors="0" failures="0" skipped="0" time="0.093107">
+        <testcase name="test_transaction_amount_float_accessor" file="tools/fixture-tape/evidence/remaining-hosts/transaction-float/test_transaction_amount_float_accessor/capture/TransactionAmountFloatAccessorTest.php" line="19" class="Bavix\Wallet\Test\Units\Domain\TransactionAmountFloatAccessorTest" classname="Bavix.Wallet.Test.Units.Domain.TransactionAmountFloatAccessorTest" assertions="4" time="0.093107"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/balance/test_throw_update/replay/phpunit.xml" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.091734">
+    <testsuite name="Fixture replay" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.091734">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\BalanceTest" file="tools/fixture-tape/evidence/remaining-hosts/balance/test_throw_update/replay/BalanceTest.php" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.091734">
+        <testcase name="test_throw_update" file="tools/fixture-tape/evidence/remaining-hosts/balance/test_throw_update/replay/BalanceTest.php" line="229" class="Bavix\Wallet\Test\Units\Domain\BalanceTest" classname="Bavix.Wallet.Test.Units.Domain.BalanceTest" assertions="5" time="0.091734"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

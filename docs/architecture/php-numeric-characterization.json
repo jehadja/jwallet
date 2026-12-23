@@ -1,0 +1,921 @@
+{
+    "kind": "additional_php_numeric_characterization_not_primary_test_coverage",
+    "reference_commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "probe_sha256": "d9b188c5c343c5efdf1f391d8767098a4339079d1b68a986d26018df8850bcfd",
+    "php_version": "8.3.27",
+    "php_integer_bytes": 8,
+    "precision": "14",
+    "serialize_precision": "-1",
+    "brick_math_version": "1.0.0",
+    "source_hashes": {
+        "src/Internal/Service/MathService.php": "daf03f41e70c0354b16538392cc1f700535535bfa6b0087a79c96de53db9312b",
+        "src/Services/FormatterService.php": "d45e807fa94d84e0cabc747f9c3b1f4b379eeb84b3d44d119c75dc3bbbe2b470",
+        "vendor/brick/math/src/BigNumber.php": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049",
+        "vendor/brick/math/src/BigDecimal.php": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c"
+    },
+    "case_count": 53,
+    "cases": [
+        {
+            "id": "parse-0",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "parse-1",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.00"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "parse-2",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "+001.2300"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.2300"
+            }
+        },
+        {
+            "id": "parse-3",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "123."
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "123"
+            }
+        },
+        {
+            "id": "parse-4",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": ".11"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.11"
+            }
+        },
+        {
+            "id": "parse-5",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1000"
+            }
+        },
+        {
+            "id": "parse-6",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.001"
+            }
+        },
+        {
+            "id": "parse-7",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1_000"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1_000\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-8",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": " 1"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \" 1\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-9",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1 "
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1 \" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-10",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-11",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.5"
+            }
+        },
+        {
+            "id": "parse-12",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "NaN"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NaN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-13",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-14",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1e\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "parse-15",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "--1"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"--1\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "float-0",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000000",
+                    "php_string_cast": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "float-1",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "php_string_cast": "-0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "float-2",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3fb999999999999a",
+                    "php_string_cast": "0.1"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.1"
+            }
+        },
+        {
+            "id": "float-3",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3fd3851eb851eb85",
+                    "php_string_cast": "0.305"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.305"
+            }
+        },
+        {
+            "id": "float-4",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff3c0ca428c59fb",
+                    "php_string_cast": "1.2345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.2345678901235"
+            }
+        },
+        {
+            "id": "float-5",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3e7ad7f29abcaf48",
+                    "php_string_cast": "1.0E-7"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000010"
+            }
+        },
+        {
+            "id": "float-6",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4415af1d78b58c40",
+                    "php_string_cast": "1.0E+20"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000000000"
+            }
+        },
+        {
+            "id": "grammar-edge-0",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "grammar-edge-1",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1/8"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.125"
+            }
+        },
+        {
+            "id": "grammar-edge-2",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2/4"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.5"
+            }
+        },
+        {
+            "id": "grammar-edge-3",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0/3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "grammar-edge-4",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The denominator of a rational number must not be zero.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "grammar-edge-5",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/-2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1/-2\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "grammar-edge-6",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.0/2"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1.0/2\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "grammar-edge-7",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1\n"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1\\n\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "over-framework-digit-limit",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+            }
+        },
+        {
+            "id": "over-framework-positive-exponent-limit",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e1001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "over-framework-negative-exponent-limit",
+            "method": "abs",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-1001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            }
+        },
+        {
+            "id": "scaled-negative-zero",
+            "method": "add",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.0001"
+                },
+                {
+                    "type": "string",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": 2
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "negative-truncation",
+            "method": "div",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-2"
+                },
+                {
+                    "type": "string",
+                    "value": "3"
+                },
+                {
+                    "type": "int",
+                    "value": 4
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.6666"
+            }
+        },
+        {
+            "id": "negative-scale-clamps-zero",
+            "method": "add",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.9"
+                },
+                {
+                    "type": "string",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": -3
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "division-by-zero",
+            "method": "div",
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": 1
+                },
+                {
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\DivisionByZeroException",
+                "message": "Division by zero.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "round-positive-tie",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "3"
+            }
+        },
+        {
+            "id": "round-negative-tie",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-3"
+            }
+        },
+        {
+            "id": "round-negative-precision",
+            "method": "round",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "125"
+                },
+                {
+                    "type": "int",
+                    "value": -1
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\InvalidArgumentException",
+                "message": "The scale must not be negative.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "floor-negative",
+            "method": "floor",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.01"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-2"
+            }
+        },
+        {
+            "id": "ceil-negative",
+            "method": "ceil",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.01"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1"
+            }
+        },
+        {
+            "id": "pow-negative-exponent-clamps-zero",
+            "method": "pow",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2"
+                },
+                {
+                    "type": "int",
+                    "value": -2
+                },
+                {
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "pow-fractional-exponent-truncates",
+            "method": "pow",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "2.9"
+                },
+                {
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "4"
+            }
+        },
+        {
+            "id": "pow-unknown-exponent-php-cast",
+            "method": "pow",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2"
+                },
+                {
+                    "type": "string",
+                    "value": "hello"
+                },
+                {
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "pow-beyond-default-decimal-context",
+            "method": "pow",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.23456789012345678901234567890123456789"
+                },
+                {
+                    "type": "int",
+                    "value": 8
+                },
+                {
+                    "type": "int",
+                    "value": 130
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "5.3965948887994423843426526601250613698047594258810465082996923504026317156012457573858283944280948043407975739287520377699469242101"
+            }
+        },
+        {
+            "id": "formatter-truncate-negative",
+            "method": "intValue",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-12.3456"
+                },
+                {
+                    "type": "int",
+                    "value": 2
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1234"
+            }
+        },
+        {
+            "id": "formatter-negative-places-clamps",
+            "method": "intValue",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "12.3456"
+                },
+                {
+                    "type": "int",
+                    "value": -2
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12"
+            }
+        },
+        {
+            "id": "formatter-unscaled-scientific-integer",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e3"
+                },
+                {
+                    "type": "int",
+                    "value": 2
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "10.00"
+            }
+        },
+        {
+            "id": "formatter-unscaled-fraction",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2"
+                },
+                {
+                    "type": "int",
+                    "value": 2
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This decimal number cannot be represented as an integer without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": 0
+                }
+            }
+        },
+        {
+            "id": "formatter-unscaled-whole-decimal",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.0"
+                },
+                {
+                    "type": "int",
+                    "value": 2
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.01"
+            }
+        },
+        {
+            "id": "formatter-unscaled-negative",
+            "method": "floatValue",
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-12345"
+                },
+                {
+                    "type": "int",
+                    "value": 3
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-12.345"
+            }
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "jwallet-php-stress-fixture-suite-v1",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "6a4c38ff36e04377633a3991e770274b67424b2b64fcfe7a8a29e21a914b7916"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "6a4c38ff36e04377633a3991e770274b67424b2b64fcfe7a8a29e21a914b7916"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "runtime_discovery_sha256": "271478ae227d44592a47061d4f5f22cd362c5c257dec69b5f6647dee4c863164",
+  "case_count": 1,
+  "case_set_matches_discovery": true,
+  "capture_assertions": 293,
+  "replay_assertions": 293,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\Issue1000StressTest::test_issue1000_on_multiple_wallets_and_products",
+      "passed": true,
+      "evidence_sha256": "0f900ff6e6a470691cdfe66ce7f9ada03572aea1611caf7d723666066c140809",
+      "input_tape_path": "test_issue1000_on_multiple_wallets_and_products/capture.json",
+      "input_tape_sha256": "739b6ec496007285b8d9a16dc69da0136709a551e8821c4acdc90eaabadcdafd"
+    }
+  ],
+  "gate_passed": true,
+  "limitation": "PHP capture/replay input proof only; no Rust wallet execution or matched cases."
+}

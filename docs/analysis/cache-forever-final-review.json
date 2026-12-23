@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "approved_bounded_isolated_forever_capability_and13_actual_controls; not_root_adoption_or_complete_storage_parity",
+  "review": "BA readonly source, archive, guard, raw runtime and PHP reference reconciliation; no commands/native/PHP rerun",
+  "bindings": {
+    "/private/tmp/jwallet-cache-forever/handoff.json": "80ab2682ce323da8831b2a310a06e44e5fbc63997a34392aa034a96cb98f21d6",
+    "/private/tmp/jwallet-cache-forever/provenance.json": "2efe0b6ca7519c63cac509cb44630fad7aed3f7f4d67dc222dce53c1da29b15b",
+    "/private/tmp/jwallet-cache-forever/final.patch": "60db91678147a456d7505f90dc5efbb3df5fc8211250e66d9c0fc5c0745030f1",
+    "/private/tmp/jwallet-cache-forever/test-first.json": "503930179f09316d0fb4b21699b829bafd7431463c26953a343b2a5b2cbf622e",
+    "/private/tmp/jwallet-cache-forever/baseline-v2/result.json": "54f2fd8d5d034ed7aa7800c41692fd8e0bbfea71399c947ee99a2f33d71f2c0c",
+    "/private/tmp/jwallet-cache-forever/green-v1/result.json": "69eff9e4e7c7358f22b8e3d639f36c7e85ad07a8c2a75e89b09761818b251a73",
+    "docs/analysis/storage-ttl-reference/review-v2.json": "ef6787f7626eff77ba5572c18c2faf168da92e18eddcb5843f574be5fb594f1f"
+  },
+  "verified": {
+    "packet_artifacts": 73,
+    "named_source_pins": 13,
+    "bad_hashes": 0,
+    "locked_archive_source_files": {
+      "laravel-rust-cache0.2.0": 18,
+      "laravel-rust0.2.0": 379
+    },
+    "provenance": "Actual archive full file sets/digests equal extracted pristine maps and Root lock checksums; exactly seven candidate files differ. Sequence comparison shows insertion-only changes preserving every original line/finite method. No database SDK13 change. Child registry404 packages match Root name/version/source/checksum; Root Cargo and lock remain identical.",
+    "stable_guard_entries_per_epoch": 2349,
+    "baseline_pre_equals_post": true,
+    "green_pre_equals_post": true,
+    "test_bytes_fixed_baseline_to_green": {
+      "tests/forever.rs": "ab2453f34ffe7ff1e44793ff71928edbe371c8150ffb4009a2a90c28b3fd507f",
+      "tests/redis.rs": "2e042a61483d87a1e345764b78e31f442379878e563d8c2a9430bbbf1af52839"
+    },
+    "testfirst_qualification": "Initial eleven local controls authored before API; additional batch serialization/Redis and setup-only schema/typed-error refinements qualified in retained chronology. Final12+1 tests byte-identical across actual runnable baseline and green.",
+    "baseline": {
+      "local_pass": 4,
+      "local_real_fail": 8,
+      "redis_real_fail": 1,
+      "raw_exits": [
+        0,
+        0,
+        0,
+        0,
+        101,
+        101
+      ],
+      "wrong_values": "Actual finite memory expiry, SQL1second rather than315360000, RedisPTTL1000 rather than-1, discarded customfalse/defaultbatch callbacks."
+    },
+    "green": {
+      "local_pass": 12,
+      "redis_pass": 1,
+      "failed": 0,
+      "ignored": 0,
+      "raw_exits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_toolchain": "Rust1.99.0; offline locked build before actual native executables"
+    },
+    "transport": "Raw stdout/stderr digests rechecked; owned process sessions complete/no timeout/no live members; baseline and green Redis PID matches INFO and is reaped with returncode0. No existing Redis used.",
+    "excluded_attempts": "Initial canonical /tmp path transport failure ran zero native commands; schema borrow-consumption E0382 was setup-only. Neither counts as behavior red."
+  },
+  "source_semantics": [
+    "Store/Arc/erased blanket/lazy/repository/failover carry actual selected forever and forever_many implementations; custom single/batch false is retained. Default batch invokes every actual forever even after false and errors short circuit; failover retries Err only.",
+    "Repository retains application context, prefix, exact typed serialization, tracing and memo invalidation. Complete batch serializes before first write. Ok(false) still invalidates memo; pre-existing error memo policy remains unchanged.",
+    "Memory writes an actual expires_at=None entry and clears prior finite expiry; existing sweep behavior preserved.",
+    "Redis uses actual SET without PX; single/batch/overwritten values actually have PTTL-1 and correct readback.",
+    "Database reuses configured native SQL upsert with Duration315360000 and preserves configured connection/table/prefix. Actual SQLite expiration readback delta315360000 and subsequent expiry match PHP DatabaseStore finite ten-year forever, not mathematical infinity.",
+    "Finite-only custom Store remains source compatible but forever returns explicit unsupported error unless implemented. This default path is source-reviewed, not separately executed; DiscardStore deliberately implements successful no-op."
+  ],
+  "remaining_scope": [
+    "No Root SDK/cache/facade/Cargo adoption and no Jwallet Option<Duration> consumer integration in this packet. No rustfmt/Clippy check claimed; separate integration verification remains.",
+    "Database zero-TTL absent delete true versus native forget false remains a concrete gap. A successful absence check alone does not cover returned boolean.",
+    "Legacy finite put/put_many and flush return Result<()> and cannot retain a configured cache implementation false; do not describe custom cache bool parity as complete.",
+    "Only memory/custom/SQLite and owned Redis were exercised; not a full backend/cache/release matrix or additional original parity credit."
+  ],
+  "minimal_followup_proposal": {
+    "deletion": "Add result-bearing delete through Store/Arc/erasure/lazy/failover/repository. Default delegates actual forget; Database override executes real forget and returns true (including absent), preserving errors. Existing forget contract unchanged; no driver-name inference.",
+    "finite_writes": "Add put_with_result and put_many_with_result; compatibility defaults invoke existing put/put_many then true so old custom batch implementation remains authoritative. New boolean-capable custom stores explicitly override result methods. Repository retains actual result and memo/prefix/serialization behavior; Jwallet uses these APIs.",
+    "flush": "If full cache override boolean scope includes flush, an analogous additive flush_with_result forwarding actual configured operation avoids changing legacy flush. Do not fabricate a false result from void success.",
+    "required_before_claim": "Fresh authored controls and source/runtime review for DB absentdelete true; custom single/batch/flush false, exact errors, zero TTL deletion and legacy method preservation; new final candidate/provenance after any edits."
+  },
+  "blockers_for_this_13_control_forever_scope": []
+}

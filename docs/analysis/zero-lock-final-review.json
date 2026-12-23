@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "accepted_exact_isolated_54green_source_capability; root_adoption_and_consumer_integration_separate",
+  "bindings": {
+    "/private/tmp/jwallet-lock-zero/handoff.json": "33bcdcfce52a94180be5446c65b7a9cfd44c81eefdde3421034ecbe52bc0a3c8",
+    "/private/tmp/jwallet-lock-zero/final.patch": "4f4207769a266898f243982a0cd76a292fe56c4c7a38e89405581f2486c8b3dd",
+    "/private/tmp/jwallet-lock-zero/original-archive-files.json": "f009c6d800ef8e6e447c458ed0c6ce01b0ae8181dc48887e6da25273c6477261",
+    "/private/tmp/jwallet-lock-zero/implemented-source.json": "2e2a54dbc8e48b60bbc11f7cc0c46965871b6d56748fbce10c1039e791a86575",
+    "/private/tmp/jwallet-lock-zero/baseline-v1/qa-baseline-review.json": "484b6b51c7564ce365e79b546668880213b98ddc1f21a318f1cb42adcfe3a1f4",
+    "/private/tmp/jwallet-lock-zero/green-v1/qa-green-review.json": "01e541c969637cfd8bfc6289b2eaf27c67c24b59d4111cdc3cd2bab9fb36282d",
+    "/private/tmp/jwallet-lock-zero/green-v1.root-before.json": "aa64b9c16ec505a990065f16e2f6fa51730a905b33870df8c10d8d010184f87f",
+    "/private/tmp/jwallet-lock-zero/green-v1.root-after.json": "aa64b9c16ec505a990065f16e2f6fa51730a905b33870df8c10d8d010184f87f",
+    "docs/analysis/zero-lock-implementation-source-review.json": "6d83f7b8038cd87f34d9f656a80bdcbffa9eb152de215686aea4c38a053920ab",
+    "docs/analysis/native-lock-events-reference/review.json": "047a9e83441e872d03ee9d3a7fd22b1ccd5f71667b25a232984a108ca8c2d06b"
+  },
+  "verified": {
+    "packet_artifact_hashes": 97,
+    "named_source_pins": 22,
+    "all_match": true,
+    "candidate_files": 397,
+    "original_archive_plus_combined_patch_reconstructs_exact_full_candidate": true,
+    "modified_paths": 8,
+    "every_existing_original_source_line_retained": true,
+    "baseline_genuine_failures": 5,
+    "baseline_new_pass": 8,
+    "old_fixed_tests": 41,
+    "six_test_files_byte_identical_baseline_to_green": true,
+    "actual_green_native_tests": 54,
+    "distinct_actual_native_IDs": 54,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 0,
+    "all_nine_capture_exits": 0,
+    "stable_before_after_current_guard_entries": 2351,
+    "six_actual_native_executables_rehashed": true,
+    "raw_stream_hashes_and_transport_reap_timeout_checks": true,
+    "owned_redis_PID": 47290,
+    "owned_redis_reaped_exit": 0,
+    "current_Root_Cargo_lock_policies_before_after_equal": true
+  },
+  "semantics": [
+    "Carries earlier coherent lifetime/result capability plus explicit until-release lock acquisition through actual selected typed/Arc/erased/lazy/first-failover store. Default finite-only custom errors explicitly; no backend switch on lock failure.",
+    "Memory retains actual owner with expires_at=None; Redis actual SETNX has PTTL-1; database delegates existing atomic lock to characterized finite86400-second fallback; Discard remains actual no-lock.",
+    "Ownership exclusion, stale-owner release, selected error payload identity, callback error release, cancellation release and exact existing positive/legacyZERO rejection are actual controls. Redis cancellation checks actual no-expiry before dropping future.",
+    "The baseline Redis cancellation case stopped at wrong PTTL and did not prove later cancellation assertions; the fresh green actually reaches them. Independent memory long-clock control proves permanent retention, rather than relying on its2-second cancellation deadline alone."
+  ],
+  "limits": [
+    "Source/native acceptance is exact isolated candidate, not root installation. Root must update exact reviewed policy/provenance and verify actual Jwallet zeroTTL consumer/markers/native transaction cleanup. No root SDK or Cargo changes by BA.",
+    "Explicit new native API does not remove old lock(ZERO) rejection. It does not infer PHP source zero inner-marker reentrancy or manual-transaction release semantics. Source database fallback is finite, so do not describe every backend as infinite.",
+    "Only memory/custom/SQLite and owned Redis plus selected54 regressions; no full cache/SQL backend/release/100% parity claim or original/differential match credit. No SDK rustfmt/Clippy claim in this packet.",
+    "Historical Root lock before36731 differs from current5b414; QA qualification and actual current Root before/after record remain distinct. Existing404 registry subset compatibility was retained; no source epoch relabeling."
+  ],
+  "blockers": []
+}

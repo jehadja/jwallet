@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/atomic/test_block_iter3/replay/phpunit.xml" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.102318">
+    <testsuite name="Fixture replay" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.102318">
+      <testsuite name="Bavix\Wallet\Test\Units\Service\AtomicServiceTest" file="tools/fixture-tape/evidence/remaining-hosts/atomic/test_block_iter3/replay/AtomicServiceTest.php" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.102318">
+        <testcase name="test_block_iter3" file="tools/fixture-tape/evidence/remaining-hosts/atomic/test_block_iter3/replay/AtomicServiceTest.php" line="48" class="Bavix\Wallet\Test\Units\Service\AtomicServiceTest" classname="Bavix.Wallet.Test.Units.Service.AtomicServiceTest" assertions="2" time="0.102318"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

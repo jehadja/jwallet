@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/commerce/discount-tax/test_force_refund/replay/phpunit.xml" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="0.106936">
+    <testsuite name="Fixture replay" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="0.106936">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\DiscountTaxTest" file="tools/fixture-tape/evidence/commerce/discount-tax/test_force_refund/replay/DiscountTaxTest.php" tests="1" assertions="14" errors="0" failures="0" skipped="0" time="0.106936">
+        <testcase name="test_force_refund" file="tools/fixture-tape/evidence/commerce/discount-tax/test_force_refund/replay/DiscountTaxTest.php" line="133" class="Bavix\Wallet\Test\Units\Domain\DiscountTaxTest" classname="Bavix.Wallet.Test.Units.Domain.DiscountTaxTest" assertions="14" time="0.106936"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

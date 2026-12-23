@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/silently-discarding/test_transfer_silently_discarding/capture/phpunit.xml" tests="1" assertions="6" errors="0" failures="0" skipped="0" time="0.104429">
+    <testsuite name="Fixture replay" tests="1" assertions="6" errors="0" failures="0" skipped="0" time="0.104429">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\SilentlyDiscardingTest" file="tools/fixture-tape/evidence/remaining-hosts/silently-discarding/test_transfer_silently_discarding/capture/SilentlyDiscardingTest.php" tests="1" assertions="6" errors="0" failures="0" skipped="0" time="0.104429">
+        <testcase name="test_transfer_silently_discarding" file="tools/fixture-tape/evidence/remaining-hosts/silently-discarding/test_transfer_silently_discarding/capture/SilentlyDiscardingTest.php" line="49" class="Bavix\Wallet\Test\Units\Domain\SilentlyDiscardingTest" classname="Bavix.Wallet.Test.Units.Domain.SilentlyDiscardingTest" assertions="6" time="0.104429"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/commerce/merchant-fee/test_pay_with_exact_amount/capture/phpunit.xml" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.106403">
+    <testsuite name="Fixture replay" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.106403">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\MerchantFeeDeductibleTest" file="tools/fixture-tape/evidence/commerce/merchant-fee/test_pay_with_exact_amount/capture/MerchantFeeDeductibleTest.php" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.106403">
+        <testcase name="test_pay_with_exact_amount" file="tools/fixture-tape/evidence/commerce/merchant-fee/test_pay_with_exact_amount/capture/MerchantFeeDeductibleTest.php" line="159" class="Bavix\Wallet\Test\Units\Domain\MerchantFeeDeductibleTest" classname="Bavix.Wallet.Test.Units.Domain.MerchantFeeDeductibleTest" assertions="3" time="0.106403"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

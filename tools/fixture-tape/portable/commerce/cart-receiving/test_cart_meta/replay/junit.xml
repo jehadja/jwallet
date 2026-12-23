@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/commerce/cart-receiving/test_cart_meta/replay/phpunit.xml" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="0.096544">
+    <testsuite name="Fixture replay" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="0.096544">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\CartReceivingTest" file="tools/fixture-tape/evidence/commerce/cart-receiving/test_cart_meta/replay/CartReceivingTest.php" tests="1" assertions="13" errors="0" failures="0" skipped="0" time="0.096544">
+        <testcase name="test_cart_meta" file="tools/fixture-tape/evidence/commerce/cart-receiving/test_cart_meta/replay/CartReceivingTest.php" line="32" class="Bavix\Wallet\Test\Units\Domain\CartReceivingTest" classname="Bavix.Wallet.Test.Units.Domain.CartReceivingTest" assertions="13" time="0.096544"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "source_review_no_blocker_pending_unchanged54_native_run",
+  "implemented_manifest_sha256": "2e2a54dbc8e48b60bbc11f7cc0c46965871b6d56748fbce10c1039e791a86575",
+  "parent_all397_member_hashes_match": true,
+  "all397_final_files_match_manifest": true,
+  "exact8modified_paths": [
+    {
+      "path": "laravel-rust-0.2.0/src/cache/database.rs",
+      "parent_sha256": "7f6fa306cf54dea7b93467d791d04bdc2dc9c7c07ec17845725339c370a79210",
+      "final_sha256": "53bba965badb6157fc9d5cbac38adc8b53f4dce36a27f25f4ff83628b30c73c1",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/failover.rs",
+      "parent_sha256": "3d4b3719738ab42c64073f28bd49d38bfc7aa5e77771e053b974bd23c3119530",
+      "final_sha256": "aff073163baed2b55021659c07928151e144188ce415b0617370fea8fcb21160",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/lazy.rs",
+      "parent_sha256": "975086ca90d3c4df8a7f330daab41de8b6936e4827ed129ddd29bc55d070bc96",
+      "final_sha256": "a541e21e6fae114a527209524dc4323db4033097e2d1dc8dea0296848e41950b",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/lock.rs",
+      "parent_sha256": "7661f23c37901ba667b46cce55c5cce55ca3ebadeb28a9a57159ebd5139b64fa",
+      "final_sha256": "8e1f226c165bdf5e0edab0588a8838df715b198c52833485c7e81f2f25b8b124",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/memory.rs",
+      "parent_sha256": "776b7380b91ee6f8fcf628467cec6c2057ee65991be1431236849e19e1b11927",
+      "final_sha256": "ab44f35b2e91425d4c8f363868fa9dbee259a893cf53e3550e0d1151b952a5d9",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/redis.rs",
+      "parent_sha256": "bec4f89cb3c979619e64cc19bd2a5352bf4d75037ee70dfa44123dd780726a8d",
+      "final_sha256": "7e11fa70eaee715d1ae943c4440e04cf730c0db5b2e4aaffd053a9fb94f630df",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "parent_sha256": "551198d33f212ed8420355bc9cf2dd8c1a67a745bb994a0b71d09d8478de22ed",
+      "final_sha256": "36a70f240e77d4b5c99b9173edd5e5ce7d6ccb6df119ce12d4eb68b50d2603e3",
+      "all_original_lines_in_order": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/store.rs",
+      "parent_sha256": "138f6113fe8a68432a933589dd8ac759a2933029ba088506845600436107a021",
+      "final_sha256": "733e996aa8e883c9094228da78b1dc5bd294e90d1aaed853d4dc399c12e361b9",
+      "all_original_lines_in_order": true
+    }
+  ],
+  "unchanged_test_files": {
+    "lock_zero.rs": "fbeae7a9e1890a1b6a041daf0f6ca49f0e5d5222bf8a08220174324184260dbe",
+    "lock_zero_redis.rs": "a484234871cbb54343eb04cf4f34d965162c29e835f48128aac1b1c429766b4a",
+    "forever.rs": "ab2453f34ffe7ff1e44793ff71928edbe371c8150ffb4009a2a90c28b3fd507f",
+    "redis.rs": "2e042a61483d87a1e345764b78e31f442379878e563d8c2a9430bbbf1af52839",
+    "results.rs": "097b7b47ddbdf0dbc814fecae49a8d9af560168e751240f7db8d06f7d8113a18",
+    "results_redis.rs": "da52cc1399074bb19c27d55d3ad35325de7342257f027672f02f6bfe0edeb710"
+  },
+  "source_findings": [
+    "Typed and manual-erased defaults return explicit unsupported capability errors; no fallback finite lifetime is represented as until-release.",
+    "Memory adds actual Entry.expires_atNone under same lock mutex after held-owner check. Existing expiry lookup/owner release remains unchanged.",
+    "Redis uses actual configured lock_connection SETNX without EX/PX; existing owner-checked Lua release/cancel/get machinery unchanged.",
+    "Database reuses the legacy acquisition SQL/lottery/owner guard with actual86400seconds, source-compatible backend policy not mathematical infinity.",
+    "Discard until-release explicitly returns true, keeping no owner/exclusion as PHPNoLock.",
+    "Lock until flag defaultsfalse; explicit Repository API sets it; acquire only branches to selected until capability. Existing positive/zero methods and callback/cancellation/context/release machinery retained.",
+    "Arc/lazy/default ErasedStore and first selected Failover lockstore forward actual capability; no distributed-lock error fallback.",
+    "All54 test bodies unchanged. No new native outcome or Root adoption claim until coordinated runtime."
+  ],
+  "qualifications": [
+    "Memory cancellation alone2s cannot prove no expiry over former1s baseline; explicit clock/PTTL controls are independent.",
+    "Native outerTX/zero lock marker lifetime remains unexecuted in source characterization.",
+    "Public lock_until_release uses configured backend policy: DB86400s rather than indefinitely.",
+    "No root vendor, original registry source, DBSDK13, Root Cargo or production wallet edits by QA."
+  ]
+}

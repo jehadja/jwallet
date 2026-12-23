@@ -1,0 +1,48 @@
+{
+  "schema": "jwallet-php-gift-discount-tax-fixture-suite-v1",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "runtime_discovery_sha256": "271478ae227d44592a47061d4f5f22cd362c5c257dec69b5f6647dee4c863164",
+  "case_count": 2,
+  "case_set_matches_discovery": true,
+  "capture_assertions": 35,
+  "replay_assertions": 35,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTaxTest::test_gift",
+      "passed": true,
+      "evidence_sha256": "1e57752648bc9c8d5d4963b01a99c0243cf81b855a1a32814b9a86e3fbd39c8c",
+      "input_tape_path": "test_gift/capture.json",
+      "input_tape_sha256": "942357fd41a515faaf67d5615cd9bdc07483c889f53dbead793194d4f5ed9295"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTaxTest::test_refund",
+      "passed": true,
+      "evidence_sha256": "623e5a6a6fac3a166e0f577b35e41dce01196f9ac4e00dbbb0fd101e276003cf",
+      "input_tape_path": "test_refund/capture.json",
+      "input_tape_sha256": "68daece3c0f25ed304d8eb8778030a7759e2cdb16b0b189b449fe13fc3422796"
+    }
+  ],
+  "gate_passed": true,
+  "limitation": "PHP capture/replay input proof only; no Rust wallet execution or matched cases."
+}

@@ -1,0 +1,1610 @@
+{
+    "schema": "jwallet-host-fixture-tape-v1",
+    "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_bought_goods",
+    "profile": {
+        "app_timezone": "UTC",
+        "php_default_timezone": "UTC",
+        "php_version": "8.3.27",
+        "php_int_size": 8,
+        "precision": "14",
+        "serialize_precision": "-1"
+    },
+    "fixtures": [
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Buyer",
+            "logical_table": "users",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "email"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Adah Fadel"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "robb.murphy@example.net"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Adah Fadel"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "robb.murphy@example.net"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "1"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Adah Fadel"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "robb.murphy@example.net"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "runolfsson.info"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "60"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "runolfsson.info"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "60"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "1"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "runolfsson.info"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "60"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bruen.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "21"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bruen.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "21"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "2"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "2"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "2"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bruen.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "21"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "smitham.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "87"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "smitham.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "87"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "3"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "3"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "3"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "smitham.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "87"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "cronin.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "15"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "cronin.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "15"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "4"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "4"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "4"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "cronin.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "15"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bednar.info"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "70"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bednar.info"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "70"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "5"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "5"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "5"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bednar.info"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "70"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "sawayn.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "37"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "sawayn.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "37"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "6"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "6"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "6"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "sawayn.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "37"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "gleichner.org"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "41"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "gleichner.org"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "41"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "7"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "7"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "7"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "gleichner.org"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "41"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "runolfsson.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "38"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "runolfsson.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "38"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "8"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "runolfsson.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "38"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bogan.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "16"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bogan.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "16"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "9"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "9"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "9"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bogan.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "16"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "green.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "99"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "green.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "99"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "10"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "green.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "99"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:15"
+                    }
+                }
+            ]
+        }
+    ],
+    "entropy": [
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 60
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 9
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 21
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 6
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 87
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 0
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 15
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 4
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 70
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 6
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 37
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 6
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 41
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 7
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 38
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 8
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 16
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 5
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 99
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 7
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 2
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 4
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 4
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 5
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 2
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 2
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 3
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 1
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 3
+        },
+        {
+            "channel": "test",
+            "minimum": 1,
+            "maximum": 5,
+            "value": 5
+        }
+    ]
+}

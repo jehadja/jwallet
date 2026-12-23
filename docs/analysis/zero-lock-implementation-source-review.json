@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "approved_final_isolated_source_and_actual_five_baseline_failures; green_and_root_adoption_pending",
+  "bindings": {
+    "/private/tmp/jwallet-lock-zero/implemented-source.json": "2e2a54dbc8e48b60bbc11f7cc0c46965871b6d56748fbce10c1039e791a86575",
+    "/private/tmp/jwallet-lock-zero/implement_lock_until_release.py": "dc17926eb53dd5d31465dfdce813e5edeb6c6976203a0ce180786bd332c7c28b",
+    "/private/tmp/jwallet-lock-zero/operational-baseline.json": "22f3f0880082ba326c8a7333b9fdad26ccc4178218bdb417f99087ed2a040c15",
+    "/private/tmp/jwallet-lock-zero/baseline-v1/qa-baseline-review.json": "484b6b51c7564ce365e79b546668880213b98ddc1f21a318f1cb42adcfe3a1f4",
+    "/private/tmp/jwallet-lock-zero/baseline-v1/artifact-sha256.json": "bfca191a61769fb080e66d3ac25104d8d4c0ac4144ab930eb9cf925908cb8b3b",
+    "docs/analysis/zero-lock-baseline-source-review.json": "f1c23ce6524de439d36daed557314d5eb6d705c4721aa65aaa82c8d2c197a4ff",
+    "docs/analysis/native-lock-events-reference/review.json": "047a9e83441e872d03ee9d3a7fd22b1ccd5f71667b25a232984a108ca8c2d06b"
+  },
+  "source_verification": {
+    "candidate_files": 397,
+    "all_current_hashes_match": true,
+    "delta_from_reviewed_parent_cache_candidate": "Eight source paths, all insertion-only against exact parent; all existing original finite/forget/flush/positive-lock/zero-rejection bodies preserved. No database SDK13 delta.",
+    "final_changes_after_actual_baseline": [
+      "laravel-rust-0.2.0/src/cache/database.rs",
+      "laravel-rust-cache-0.2.0/src/cache/memory.rs",
+      "laravel-rust-cache-0.2.0/src/cache/redis.rs",
+      "laravel-rust-cache-0.2.0/src/cache/store.rs"
+    ],
+    "six_test_files_unchanged": true,
+    "final_test_sha256": {
+      "lock_zero.rs": "fbeae7a9e1890a1b6a041daf0f6ca49f0e5d5222bf8a08220174324184260dbe",
+      "lock_zero_redis.rs": "a484234871cbb54343eb04cf4f34d965162c29e835f48128aac1b1c429766b4a",
+      "forever.rs": "ab2453f34ffe7ff1e44793ff71928edbe371c8150ffb4009a2a90c28b3fd507f",
+      "redis.rs": "2e042a61483d87a1e345764b78e31f442379878e563d8c2a9430bbbf1af52839",
+      "results.rs": "097b7b47ddbdf0dbc814fecae49a8d9af560168e751240f7db8d06f7d8113a18",
+      "results_redis.rs": "da52cc1399074bb19c27d55d3ad35325de7342257f027672f02f6bfe0edeb710"
+    }
+  },
+  "actual_baseline_verified": {
+    "packet_files": 56,
+    "all_packet_hashes_match": true,
+    "guard_files": 2351,
+    "before_equals_after": true,
+    "capture_exits": [
+      0,
+      0,
+      0,
+      0,
+      101,
+      0,
+      0,
+      0,
+      0,
+      101
+    ],
+    "new_controls": {
+      "pass": 8,
+      "genuine_fail": 5,
+      "ignored": 0
+    },
+    "old_controls": {
+      "pass": 41,
+      "fail": 0,
+      "ignored": 0
+    },
+    "failures": [
+      "Actual SQL lock expiration delta1 versus86400 after successful acquisition/owner readiness.",
+      "Actual memory owner lost after315360001 controlled seconds.",
+      "Finite-only custom store returned actual successful acquisition instead of unsupported capability.",
+      "Redis actual owner present but PTTL999 instead of-1.",
+      "Redis cancellation callback entered/acquired, then PTTL999 instead of-1; subsequent cancellation checks UNREACHED in this baseline case."
+    ],
+    "transport": "Raw capture streams/hash/exit/direct-reap/not-timeout/no-live-group checks verified. OwnedRedisPID34152 reaped return0. No setup/compiler failures credited. Historical root-lockbefore36731 vs currentRoot5b414 comparison is explicitly qualified; selected registry404 identity/checksum subset remains independently exact."
+  },
+  "source_semantics": [
+    "Explicit new Lock flag selects acquire_lock_until_release; the normal constructor flagfalse and old positive_ttl guard preserve legacy lock(ZERO) error. Callback/get/owner/release/force-release/cancellation machinery is reused rather than bypassed.",
+    "Typed Store, Arc, erased, lazy and failover first lock_store forward the actual configured capability. Errors do not select another lock backend. Default finite-only Store/ErasedStore capability now explicitly errors instead of silently acquiring1s.",
+    "Memory acquires atomically under existing entry lock, rejects current live owner and inserts actual owner Entry{expires_at:None}. Existing release comparison and stale-owner protections remain unchanged.",
+    "Redis uses actual configured lock_connection SETNX with no expiration and existing lock_failed mapping; no PX/EX/SET unconditional overwrite.",
+    "Database delegates existing atomic owner/expiry acquisition to exact86400seconds fallback. This matches the characterized PHP DatabaseLock zero fallback and is deliberately finite.",
+    "Discard explicitly succeeds without recording global ownership, retaining its existing no-lock semantics.",
+    "Final policy refresh/lease-duration APIs are not widened or relabeled; old positive refresh remains separate from this acquisition capability."
+  ],
+  "limits": [
+    "No actual54-green result or Root adoption claimed in this source review; Root/QA must finish unchanged tests, then bind exact final source/provenance and application integration before adoption.",
+    "Outside-transaction source zero-lock behavior is characterized. Native marker/reentrancy/external-transaction cleanup policy remains a distinct library mapping and is not inferred from these SDK-only acquisition tests.",
+    "No registry/root vendor edits or native/PHP/Cargo reruns by BA. Existing parent cache/source policy remains historical until Root authorizes a new exact reviewed policy."
+  ],
+  "blockers": []
+}

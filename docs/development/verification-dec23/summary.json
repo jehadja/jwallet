@@ -1,0 +1,65 @@
+{
+  "kind": "native execution, separate from cross-runtime comparison",
+  "map_sha256": "5ee1483e8c61c3c53727c8a46aa6285e37122dc81623a4654c3c8457a40ec54c",
+  "native_log": "native-final.log",
+  "native_sha256": "a722833a7db00d71c741902b63e14b22559aed99523ef671393192cbdb9e117a",
+  "primary_once": 288,
+  "total": 1148,
+  "failed": 0,
+  "ignored": 0,
+  "backends": {
+    "postgres": {
+      "primary_once": 288,
+      "total": 462
+    },
+    "mysql": {
+      "primary_once": 288,
+      "total": 462
+    },
+    "mariadb": {
+      "primary_once": 288,
+      "total": 462
+    }
+  },
+  "sqlite_comparison": {
+    "report_sha256": "bf0642992c9c803cdb1d602da9a85f17e4118e92a61013cde0cdfb4a8401fe4f",
+    "candidate_matches": 285,
+    "unequal": [
+      "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_default_wallet_soft_delete",
+      "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_ether",
+      "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_bitcoin"
+    ]
+  },
+  "phpunit": {
+    "cases_each": 288,
+    "assertions": [
+      2662,
+      2673
+    ]
+  },
+  "php_parity_binary_sha256": "5e955466a2702b0ae6c4dfea3a104b27179dd02965bf09c510d084df84928ea8",
+  "checks": {
+    "fmt": "cargo fmt --all -- --check",
+    "redis": "cargo test --locked --offline --all-features --test wallet_redis_matrix",
+    "clippy": "cargo clippy --locked --offline --all-targets --all-features -- -D warnings",
+    "workspace-default": "cargo test --workspace --locked --offline --no-fail-fast",
+    "workspace-all": "cargo test --workspace --all-features --locked --offline --no-fail-fast",
+    "docs": "env RUSTDOCFLAGS=-D warnings cargo doc --locked --offline --all-features --no-deps",
+    "msrv": "cargo +1.99.0 check --lib --offline --locked --all-features",
+    "feature-postgres": "cargo check --lib --no-default-features --features postgres --offline --locked",
+    "feature-mysql": "cargo check --lib --no-default-features --features mysql --offline --locked",
+    "feature-sqlite,redis": "cargo check --lib --no-default-features --features sqlite,redis --offline --locked",
+    "sdk": "python3 tools/package-sdk.py --check",
+    "consumer": "python3 docs/development/verification-dec23/consumer.py"
+  },
+  "workspaces": {
+    "workspace-default": 2117,
+    "workspace-all": 2117
+  },
+  "redis_controls": 5,
+  "consumer": {
+    "tests": 3,
+    "sha256": "2001183429e3a5b150f59eea1adfe8ecab0f7470d08ff6c1ba0a29cca450001b"
+  },
+  "adapter_controls": 148
+}

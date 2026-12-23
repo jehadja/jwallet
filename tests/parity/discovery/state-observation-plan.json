@@ -1,0 +1,1583 @@
+{
+  "schema": "jwallet-state-observation-plan-v1",
+  "status": "plan_not_runtime_equality",
+  "reference_commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+  "case_manifest_path": "tests/parity/case-mapping.json",
+  "global_primary_cases": 288,
+  "scope": {
+    "original_cases": 14,
+    "service_calls": 66,
+    "source_checkpoints": 44,
+    "typed_stages": 176,
+    "source_method_counts": {
+      "has": 15,
+      "push": 21,
+      "before": 8,
+      "after": 7,
+      "snapshot": 9,
+      "rollback": 4,
+      "reset": 2
+    }
+  },
+  "profile": "Standalone local projection helper; no Testbench/application/bootstrap cache/database/events/ledger integration",
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_push_and_has",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "e3b1de7ff0f111808e8f00d71e24de10fd86fbb7d8d7f3ece5454c1aa8ab2380",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "has",
+          "php_expression": "$this->service->has('u1')"
+        },
+        {
+          "ordinal": 2,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 3,
+          "method": "has",
+          "php_expression": "$this->service->has('u1')"
+        }
+      ],
+      "source_checkpoint_count": 2,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_before_returns_state",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "a2ec0a5d8342499a7bd5bd5d252454172f89c378661499e706cbf254d11679af",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "before",
+          "php_expression": "$this->service->before('u1')"
+        }
+      ],
+      "source_checkpoint_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_after_returns_state",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "afd03331eb61b24305efa7c52e6259cee43abc89f498a69740f9e1d13f93c88c",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "after",
+          "php_expression": "$this->service->after('u1')"
+        }
+      ],
+      "source_checkpoint_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_before_throws_for_missing_uuid",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "b9f971c5d806ed85b83222207cb87950bfe54d9015a6e55fb400084c40cc9bf3",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "before",
+          "php_expression": "$this->service->before('nonexistent')"
+        }
+      ],
+      "source_checkpoint_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid::operation:1:outcome",
+          "kind": "exception",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid::checkpoint:1",
+          "kind": "exception",
+          "matcher": "expectException"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_after_throws_for_missing_uuid",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "0bf9591550b1b595476233621e554645f73f9c1717cefad26a775187f13292c7",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "after",
+          "php_expression": "$this->service->after('nonexistent')"
+        }
+      ],
+      "source_checkpoint_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid::operation:1:outcome",
+          "kind": "exception",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid::checkpoint:1",
+          "kind": "exception",
+          "matcher": "expectException"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_custom_state_fields",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "d4f35cde7b42089e526c2038dac4cc886cd36a22be6c23d6d86108293c3826c7",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n            'held_balance' => '5',\n            'frozen' => '3',\n        ], [\n            'balance' => '10',\n            'held_balance' => '5',\n            'frozen' => '0',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "before",
+          "php_expression": "$this->service->before('u1')"
+        },
+        {
+          "ordinal": 3,
+          "method": "after",
+          "php_expression": "$this->service->after('u1')"
+        }
+      ],
+      "source_checkpoint_count": 6,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::checkpoint:3",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::checkpoint:4",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::checkpoint:5",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields::checkpoint:6",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_multiple_entries",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "fb81458c8686b98c37410e9f3855ab503449c2022ceed91e7a4703912040d706",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "push",
+          "php_expression": "$this->service->push('u2', 1, [\n            'balance' => '10',\n        ], [\n            'balance' => '25',\n        ])"
+        },
+        {
+          "ordinal": 3,
+          "method": "push",
+          "php_expression": "$this->service->push('u3', 2, [\n            'balance' => '0',\n        ], [\n            'balance' => '50',\n        ])"
+        },
+        {
+          "ordinal": 4,
+          "method": "has",
+          "php_expression": "$this->service->has('u1')"
+        },
+        {
+          "ordinal": 5,
+          "method": "has",
+          "php_expression": "$this->service->has('u2')"
+        },
+        {
+          "ordinal": 6,
+          "method": "has",
+          "php_expression": "$this->service->has('u3')"
+        },
+        {
+          "ordinal": 7,
+          "method": "has",
+          "php_expression": "$this->service->has('u4')"
+        },
+        {
+          "ordinal": 8,
+          "method": "before",
+          "php_expression": "$this->service->before('u1')"
+        },
+        {
+          "ordinal": 9,
+          "method": "before",
+          "php_expression": "$this->service->before('u2')"
+        },
+        {
+          "ordinal": 10,
+          "method": "before",
+          "php_expression": "$this->service->before('u3')"
+        }
+      ],
+      "source_checkpoint_count": 7,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:4:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:4:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:5:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:5:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:6:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:6:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:3",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:7:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:7:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:4",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:8:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:8:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:5",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:9:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:9:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:6",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:10:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::operation:10:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries::checkpoint:7",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_snapshot_captures_all_entries",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "278952c35eca3b1f6f5c10e0bc12a77dfba4111950f633f8c3befac46adb298c",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "push",
+          "php_expression": "$this->service->push('u2', 2, [\n            'balance' => '0',\n        ], [\n            'balance' => '20',\n        ])"
+        },
+        {
+          "ordinal": 3,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        }
+      ],
+      "source_checkpoint_count": 5,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertCount"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::checkpoint:3",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::checkpoint:4",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries::checkpoint:5",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_rollback_restores_state",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "ed4bac533ff6bec01ed44b5f3fc5d1f94f943c9d389ed9a5f717dceaf10dfdb4",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        },
+        {
+          "ordinal": 3,
+          "method": "push",
+          "php_expression": "$this->service->push('u2', 2, [\n            'balance' => '0',\n        ], [\n            'balance' => '20',\n        ])"
+        },
+        {
+          "ordinal": 4,
+          "method": "push",
+          "php_expression": "$this->service->push('u3', 1, [\n            'balance' => '10',\n        ], [\n            'balance' => '15',\n        ])"
+        },
+        {
+          "ordinal": 5,
+          "method": "has",
+          "php_expression": "$this->service->has('u2')"
+        },
+        {
+          "ordinal": 6,
+          "method": "has",
+          "php_expression": "$this->service->has('u3')"
+        },
+        {
+          "ordinal": 7,
+          "method": "rollback",
+          "php_expression": "$this->service->rollback($snapshot)"
+        },
+        {
+          "ordinal": 8,
+          "method": "has",
+          "php_expression": "$this->service->has('u1')"
+        },
+        {
+          "ordinal": 9,
+          "method": "has",
+          "php_expression": "$this->service->has('u2')"
+        },
+        {
+          "ordinal": 10,
+          "method": "has",
+          "php_expression": "$this->service->has('u3')"
+        },
+        {
+          "ordinal": 11,
+          "method": "before",
+          "php_expression": "$this->service->before('u1')"
+        },
+        {
+          "ordinal": 12,
+          "method": "after",
+          "php_expression": "$this->service->after('u1')"
+        }
+      ],
+      "source_checkpoint_count": 7,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:4:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:4:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:5:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:5:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:6:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:6:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:7:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:7:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:8:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:8:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:3",
+          "kind": "assertion",
+          "matcher": "assertTrue"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:9:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:9:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:4",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:10:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:10:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:5",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:11:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:11:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:6",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:12:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::operation:12:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state::checkpoint:7",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_rollback_to_empty_snapshot",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "77757b40fcb83365152d21e50674811be1121d5a28015d4319c60ac457b8c709",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "rollback",
+          "php_expression": "$this->service->rollback($emptySnapshot)"
+        },
+        {
+          "ordinal": 3,
+          "method": "has",
+          "php_expression": "$this->service->has('u1')"
+        }
+      ],
+      "source_checkpoint_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_reset_clears_all",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "2f6026fb050fd8fd73625e88d7630a26c470df1e45d392080092e02425776cf0",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "push",
+          "php_expression": "$this->service->push('u2', 2, [\n            'balance' => '0',\n        ], [\n            'balance' => '20',\n        ])"
+        },
+        {
+          "ordinal": 3,
+          "method": "reset",
+          "php_expression": "$this->service->reset()"
+        },
+        {
+          "ordinal": 4,
+          "method": "has",
+          "php_expression": "$this->service->has('u1')"
+        },
+        {
+          "ordinal": 5,
+          "method": "has",
+          "php_expression": "$this->service->has('u2')"
+        },
+        {
+          "ordinal": 6,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        }
+      ],
+      "source_checkpoint_count": 3,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "reset"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "reset"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:4:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:4:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:5:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:5:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:6:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::operation:6:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all::checkpoint:3",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_snapshot_after_reset_is_empty",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "c2f1a700bbdf9796ec108717ef22aafdc50040bd5d2885d29125255917b8e62a",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "reset",
+          "php_expression": "$this->service->reset()"
+        },
+        {
+          "ordinal": 3,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        }
+      ],
+      "source_checkpoint_count": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "reset"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "reset"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_multiple_snapshots_with_rollback_chaining",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "5d55777223a7d3bef2d384219d6f8282843d491ebc232423d72cb9f03337dd3d",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        },
+        {
+          "ordinal": 3,
+          "method": "push",
+          "php_expression": "$this->service->push('u2', 1, [\n            'balance' => '10',\n        ], [\n            'balance' => '25',\n        ])"
+        },
+        {
+          "ordinal": 4,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        },
+        {
+          "ordinal": 5,
+          "method": "push",
+          "php_expression": "$this->service->push('u3', 1, [\n            'balance' => '25',\n        ], [\n            'balance' => '30',\n        ])"
+        },
+        {
+          "ordinal": 6,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        },
+        {
+          "ordinal": 7,
+          "method": "rollback",
+          "php_expression": "$this->service->rollback($snap2)"
+        },
+        {
+          "ordinal": 8,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        },
+        {
+          "ordinal": 9,
+          "method": "after",
+          "php_expression": "$this->service->after('u2')"
+        },
+        {
+          "ordinal": 10,
+          "method": "rollback",
+          "php_expression": "$this->service->rollback($snap1)"
+        },
+        {
+          "ordinal": 11,
+          "method": "snapshot",
+          "php_expression": "$this->service->snapshot()"
+        },
+        {
+          "ordinal": 12,
+          "method": "has",
+          "php_expression": "$this->service->has('u2')"
+        },
+        {
+          "ordinal": 13,
+          "method": "after",
+          "php_expression": "$this->service->after('u1')"
+        }
+      ],
+      "source_checkpoint_count": 6,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:4:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:4:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:5:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:5:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:6:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:6:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertCount"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:7:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:7:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:8:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:8:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertCount"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:9:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:9:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::checkpoint:3",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:10:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:10:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "rollback"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:11:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:11:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "snapshot"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::checkpoint:4",
+          "kind": "assertion",
+          "matcher": "assertCount"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:12:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:12:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "has"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::checkpoint:5",
+          "kind": "assertion",
+          "matcher": "assertFalse"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:13:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::operation:13:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining::checkpoint:6",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid",
+      "php_source_path": "laravel-wallet/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "php_source_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04",
+      "rust_test_id": "units::internal::service::transaction_state_service_test::test_push_overwrites_same_uuid",
+      "rust_test_path": "tests/php_parity/units/internal/service/transaction_state_service_test.rs",
+      "original_method_sha256": "c97c55b974d78e6fe2f2f382ebc91e743155af1532c408927c334c8939bb62e2",
+      "service_calls": [
+        {
+          "ordinal": 1,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '0',\n        ], [\n            'balance' => '10',\n        ])"
+        },
+        {
+          "ordinal": 2,
+          "method": "push",
+          "php_expression": "$this->service->push('u1', 1, [\n            'balance' => '5',\n        ], [\n            'balance' => '15',\n        ])"
+        },
+        {
+          "ordinal": 3,
+          "method": "before",
+          "php_expression": "$this->service->before('u1')"
+        },
+        {
+          "ordinal": 4,
+          "method": "after",
+          "php_expression": "$this->service->after('u1')"
+        }
+      ],
+      "source_checkpoint_count": 2,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:1:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:1:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:2:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:2:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "push"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:3:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:3:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "before"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::checkpoint:1",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:4:input",
+          "kind": "interaction",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::operation:4:outcome",
+          "kind": "return",
+          "service": "transaction_state",
+          "method": "after"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid::checkpoint:2",
+          "kind": "assertion",
+          "matcher": "assertSame"
+        }
+      ]
+    }
+  ],
+  "mapping_limits": [
+    "Exact owned UTF8 string fields and Integer/Text walletId values; arbitrary PHP bytes/mixed values/references not certified.",
+    "Canonical source-width numeric array keys and list detection are reviewed representation mappings, not blanket string normalization.",
+    "No extra SUT snapshot calls may be inserted to observe effects.",
+    "Native green summaries are insufficient; all176 typed stages and original native expectations must pass against the caller manifest."
+  ]
+}

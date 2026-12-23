@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/wallet-projection/test_update_balances_projects_extra_columns_for_batch/capture/phpunit.xml" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.102291">
+    <testsuite name="Fixture replay" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.102291">
+      <testsuite name="Bavix\Wallet\Test\Units\Service\WalletRepositoryProjectionTest" file="tools/fixture-tape/evidence/remaining-hosts/wallet-projection/test_update_balances_projects_extra_columns_for_batch/capture/WalletRepositoryProjectionTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.102291">
+        <testcase name="test_update_balances_projects_extra_columns_for_batch" file="tools/fixture-tape/evidence/remaining-hosts/wallet-projection/test_update_balances_projects_extra_columns_for_batch/capture/WalletRepositoryProjectionTest.php" line="17" class="Bavix\Wallet\Test\Units\Service\WalletRepositoryProjectionTest" classname="Bavix.Wallet.Test.Units.Service.WalletRepositoryProjectionTest" assertions="7" time="0.102291"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/state-context/test_multiple_rollbacks_chain/capture/phpunit.xml" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.085013">
+    <testsuite name="Fixture replay" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.085013">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\StateContextTest" file="tools/fixture-tape/evidence/remaining-hosts/state-context/test_multiple_rollbacks_chain/capture/StateContextTest.php" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.085013">
+        <testcase name="test_multiple_rollbacks_chain" file="tools/fixture-tape/evidence/remaining-hosts/state-context/test_multiple_rollbacks_chain/capture/StateContextTest.php" line="250" class="Bavix\Wallet\Test\Units\Domain\StateContextTest" classname="Bavix.Wallet.Test.Units.Domain.StateContextTest" assertions="5" time="0.085013"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

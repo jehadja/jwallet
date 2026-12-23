@@ -1,0 +1,90 @@
+{
+  "schema": "jwallet-php-discount-tax-fixture-suite-v1",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "runtime_discovery_sha256": "271478ae227d44592a47061d4f5f22cd362c5c257dec69b5f6647dee4c863164",
+  "case_count": 8,
+  "case_set_matches_discovery": true,
+  "capture_assertions": 82,
+  "replay_assertions": 82,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_force_pay",
+      "passed": true,
+      "evidence_sha256": "bede59fd7d320426fa0a71ae745615d52f4af1c23d754bdb8c8d9928aefd4227",
+      "input_tape_path": "test_force_pay/capture.json",
+      "input_tape_sha256": "50a205e54ded5bc48da4c69b3c2b7a1f066845142a7dd1b4cfbf73bf4357a7ce"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_force_refund",
+      "passed": true,
+      "evidence_sha256": "41f3066f7bbcf9afdab51cf24fbc05dfd64c185bf22f56a5e41a1c36a2cc3f21",
+      "input_tape_path": "test_force_refund/capture.json",
+      "input_tape_sha256": "d1218f03e1f97aceaffd2854151d1aaa5ad56d1643ba4c1aa6ebc9de1e5fde50"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_free_pay",
+      "passed": true,
+      "evidence_sha256": "7622d48bb9f653f4f2b953e51002a1c42d74caee3625143ab9006baaf5eb0344",
+      "input_tape_path": "test_free_pay/capture.json",
+      "input_tape_sha256": "fa845ca58d109797aecbc15b9437f36e7ba6a061d4639ea3d4e150c486afbcf1"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_out_of_stock",
+      "passed": true,
+      "evidence_sha256": "22b3043ffffee182b4cbb2d507e20dd2ed8e9393138ded42a356791d1dbab52e",
+      "input_tape_path": "test_out_of_stock/capture.json",
+      "input_tape_sha256": "1ed4830f014bff0ed8a3d7c01da522b64e64b724b5b84dd09ba42f649c299069"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay",
+      "passed": true,
+      "evidence_sha256": "972cf45d74777339237702c25ff66bb17c08d34e1df38742eae4a38ee51c642f",
+      "input_tape_path": "test_pay/capture.json",
+      "input_tape_sha256": "85c665425fd5261e80265c4336e75baf13544af813b86671046eeb89dd95a3f3"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay_free_and_refund",
+      "passed": true,
+      "evidence_sha256": "ebfcc8bbab339330bcd7bc2f43cd0c66e153a459953628c76d1f9462a73acb5f",
+      "input_tape_path": "test_pay_free_and_refund/capture.json",
+      "input_tape_sha256": "4820a3a24f0a12319b91b0e2877e4444c24a494c11c87c2c4159ac61324ff8cc"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay_free_out_of_stock",
+      "passed": true,
+      "evidence_sha256": "a40fc9c05578ab77fbbc2c40bf2ca4bc4b0ee46e1099b87af59594e6bec541be",
+      "input_tape_path": "test_pay_free_out_of_stock/capture.json",
+      "input_tape_sha256": "5fdab0c1f2d7e16a52d053d178356b546cef1370179ec89125136b84a1519df5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_refund_personal_discount_and_tax",
+      "passed": true,
+      "evidence_sha256": "0c3fc97007c605a76b288eb09955fff7b02c7e9ef47c786010c606b051202508",
+      "input_tape_path": "test_refund_personal_discount_and_tax/capture.json",
+      "input_tape_sha256": "e885bd698146c9e6a18ade4315c9a6a80d53f6a67fcd6f16487e28eec21a3a4b"
+    }
+  ],
+  "gate_passed": true,
+  "limitation": "PHP capture/replay input proof only; no Rust wallet execution or matched cases."
+}

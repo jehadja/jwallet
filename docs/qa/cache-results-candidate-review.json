@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "decision": "approved_bounded_isolated_combined_forever_and_boolean_result_candidate",
+  "candidate": {
+    "/private/tmp/jwallet-cache-results/handoff.json": "90e177475af3880109a7e9e6e8a28efdd66bec6c0955773ebf51ff980251e791",
+    "/private/tmp/jwallet-cache-results/final.patch": "db859dadf5662c21d2f1c73359f33812e98a0b165db3781144e73ae699f79cbd",
+    "/private/tmp/jwallet-cache-results/provenance.json": "2efe0b6ca7519c63cac509cb44630fad7aed3f7f4d67dc222dce53c1da29b15b",
+    "/private/tmp/jwallet-cache-results/parent-forever-pins.json": "dc87a1412df15a949bab51ae693fad09aa1ebf45e2bcae813865ed08f861d2e7",
+    "/private/tmp/jwallet-cache-results/tests/results.rs": "097b7b47ddbdf0dbc814fecae49a8d9af560168e751240f7db8d06f7d8113a18",
+    "/private/tmp/jwallet-cache-results/tests/results_redis.rs": "da52cc1399074bb19c27d55d3ad35325de7342257f027672f02f6bfe0edeb710",
+    "/private/tmp/jwallet-cache-results/tests/forever.rs": "ab2453f34ffe7ff1e44793ff71928edbe371c8150ffb4009a2a90c28b3fd507f",
+    "/private/tmp/jwallet-cache-results/tests/redis.rs": "2e042a61483d87a1e345764b78e31f442379878e563d8c2a9430bbbf1af52839",
+    "/private/tmp/jwallet-cache-results/builtin-empty-baseline/result.json": "6de4bfc72c7a4718077f5d47543617a3cce97de0421ef71ec0e29c08d5622332",
+    "/private/tmp/jwallet-cache-results/green-v1/result.json": "20caa2e7da3ddf255bdfc0e7048616ff6755076b23089731b8012c934c1a2915",
+    "/private/tmp/jwallet-cache-results/green-v1/executables.json": "2814de1c8b0a8b68ba148b822ca1b43fd1c102e69ee4689c6719bf928987f5d9",
+    "/private/tmp/jwallet-cache-results/green-v1/redis-owned/server.json": "34c1e695878d751ac34e2db5cd1b429ca9d0e0dad3daaafe8b8367bca6d954a6",
+    "/private/tmp/jwallet-cache-results/green-v1/redis-owned/cleanup.json": "ce1254455dbedc7839bf59fae9c7c5dee219d8266b9c27c5f616d84134390ed8"
+  },
+  "parent_review": {
+    "path": "docs/qa/cache-forever-candidate-review.json",
+    "sha256": "be683ac6705da66686a682c4f0f855770f3c4f624e3627afa6ec2afc4aec3e3d",
+    "unchanged": true
+  },
+  "independent_verification": {
+    "artifact_hashes": 167,
+    "source_pins": 21,
+    "pristine_and_current_members": 397,
+    "insertion_only_paths": 7,
+    "green_inputs": 2349,
+    "green_native_cases": 41,
+    "green_capture_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "registry_locked_subset": 404,
+    "redis_owned_pid": 73397,
+    "parent_immutable": true
+  },
+  "source_findings": [
+    "Reconstructed all seven insertion-only unified patches against pinned pristine files; all397 package members checked and every other package member remains identical. Same parent archives, MIT licenses and complete parent pins retained. No root vendor, Cargo, original registry source or SDK13 modification.",
+    "Store/Arc/ErasedStore blanket/LazyStore forward selected finite write, finite batch, delete and clear result capabilities. Legacy Store.put/put_many/forget/flush bodies remain exact. Finite legacy default batch invokes actual overridden put_many once, preserving extension behavior.",
+    "Repository retains false as a real successful backend result, invalidates memo after Ok(false), preserves actual errors/payload and telemetry/context/prefix. Zero TTL delegates selected delete for each key without short circuit after false; clear uses selected override and clears memo after Ok. Failover retries only Err, never false.",
+    "Database delete retains successful SQL absence as true while old forget still reports had-value false. Memory/Database/Redis finite empty batch result false; forever empty and zero TTL empty true. Custom explicit/legacy empty batch overrides remain authoritative.",
+    "DiscardStore is an explicit PHP NullStore mapping for the new result APIs: finite single and batch false including empty; forever single/nonempty batch false; forever empty true; delete/clear true and all reads miss. Legacy SDK forget remains false rather than silently changing it.",
+    "Default unsupported forever capability for finite-only custom stores remains a visible error; it is not converted to a long finite TTL. Database forever remains its source-backed ten-year duration; memory/Redis true forever unchanged from v1."
+  ],
+  "actual_evidence": {
+    "expanded_baseline": "builtin-empty-baseline: local27=7pass20actualwrong-result/callback/error-boundary failures plus ownedRedis1 real finite-empty true-vs-false failure; unchanged parent13 all pass. No compiler/setup failures credited.",
+    "green": "Same27 local and1 Redis-empty plus unchanged12 forever-local and1 Redis-forever pass:41 exact unique IDs,0failed/ignored. Seven actual captures exit0 including real Rust1.99 identity and compiler build.",
+    "test_first": "Initial13 controls precede APIs; clear-error authored before runtime; additive discard/empty/builtin cases each have retained test-first snapshots and separate actual baseline epochs. Expanded final baseline and green test file SHA identical.",
+    "guards": "Each runnable epoch2349 before/after entries identical. Green current files/binaries, all167 dictionary members,21 pins, parent pointers and locked404 registry subset verified. Native raw streams/header/target source inspected; no independent replay by QA.",
+    "redis": "Owned loopback Redis7.0.0 PID73397 matches complete INFO; reaped with return0. Existing capture_owned hard limits, direct child reaping and empty surviving process-group records retained. No existing server or flush of unrelated data."
+  },
+  "qualifications": [
+    "This approves the finite isolated SDK capability candidate, not root adoption, full cache-event/tag/serializer parity or all database implementations. Root must bind reviewed exact combined patch and run integration/package/feature gates.",
+    "Database behavior executed on SQLite; real Redis and memory/custom stores executed. No PostgreSQL/MySQL/MariaDB cache runtime or formatter/Clippy gate claimed for this isolated candidate.",
+    "Original compile/setup-only epoch remains preserved and excluded. Historical forever13 does not independently prove the later DiscardStore false mapping; v2 controls do.",
+    "Parent forever and failed epochs immutable. No new wallet primary passes or differential match credit."
+  ],
+  "blockers": [],
+  "qa_jobs": "Read-only stdlib source/hash/raw inspection only; no Cargo/PHP/Redis jobs or adoption."
+}

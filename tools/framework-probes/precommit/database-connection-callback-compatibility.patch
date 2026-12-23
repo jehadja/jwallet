@@ -1,0 +1,296 @@
+--- a/src/db.rs
++++ b/src/db.rs
+@@ -21,6 +21,8 @@
+ #[doc(hidden)]
+ pub mod seeders;
+ mod transaction;
++mod precommit;
++pub use precommit::TransactionScope;
+ 
+ use std::collections::BTreeMap;
+ use std::fmt;
+--- a/src/db/connection.rs
++++ b/src/db/connection.rs
+@@ -289,6 +289,56 @@
+         DB::begin_root(self).await
+     }
+ 
++    /// Root transaction identity and SQL outcome for the transaction this task joins.
++    /// Savepoints share their root; another task or an outside-transaction handle
++    /// returns None. Retaining the token does not keep its SQL connection open.
++    #[must_use]
++    pub fn transaction_scope(&self) -> Option<super::TransactionScope> {
++        self.joined(None).ok().flatten().map(|joined| joined.pinned.before_commit_work().scope())
++    }
++
++    /// Run work after the root commit on this connection, or now if this task
++    /// does not join a transaction on this handle. A different innermost
++    /// connection never owns this work. Child rollback discards its own work.
++    ///
++    /// # Errors
++    /// Returns routing or callback errors. Committed work follows the existing
++    /// after-commit error and context-restoration policy.
++    pub async fn after_commit<F, Fut>(&self, callback: F) -> Result<()>
++    where F: FnOnce() -> Fut + Send + 'static, Fut: Future<Output=Result<()>> + Send + 'static {
++        let frame = self.joined(None)?.map(|joined| joined.frame);
++        super::callbacks::register(frame, callback).await
++    }
++
++    /// Enlist keyed work before the root SQL commit on this connection.
++    ///
++    /// Duplicate keys retain the first registration and return false. A child rollback
++    /// discards its own registration; a released savepoint waits for the root commit.
++    /// Outside a transaction the work runs immediately. Hooks run on the caller task,
++    /// with queries joining the root transaction, before cancellation-safe commit begins.
++    /// Registering more work during hook execution returns an error.
++    ///
++    /// # Errors
++    /// Returns routing, callback, or registration errors. A callback error aborts the commit.
++    pub async fn before_commit_once<F, Fut>(&self, key: usize, callback: F) -> Result<bool>
++    where
++        F: FnOnce() -> Fut + Send + 'static,
++        Fut: Future<Output = Result<()>> + Send + 'static,
++    {
++        let Some(joined) = self.joined(None)? else {
++            callback().await?;
++            return Ok(true);
++        };
++        let Some(registration) = joined.pinned.before_commit_work().register(key, callback)? else {
++            return Ok(false);
++        };
++        super::callbacks::defer_sync(joined.frame, move || {
++            drop(registration);
++            Ok(())
++        })?;
++        Ok(true)
++    }
++
+     /// Begin a transaction, or a savepoint inside a joined one. [`Backend`]'s sealed `begin_root` calls it, so
+     /// it's compiled in this crate once per backend, like [`Transaction::begin_level`].
+     pub(super) async fn begin_transaction(&self) -> Result<Transaction<'static, DB>> {
+--- a/src/db/neutral.rs
++++ b/src/db/neutral.rs
+@@ -177,7 +177,7 @@
+     }
+ 
+     /// Whether this task's queries on this connection join an open transaction.
+-    pub(crate) fn in_transaction(&self) -> bool {
++    pub fn in_transaction(&self) -> bool {
+         dispatch!(self, AnyConnection, connection => connection.in_transaction())
+     }
+ 
+@@ -196,6 +196,36 @@
+     #[must_use]
+     pub fn name(&self) -> &str {
+         dispatch!(self, AnyConnection, connection => connection.name())
++    }
++
++    /// Root transaction identity and SQL outcome joined by this task.
++    /// Savepoints share the token; outside-transaction handles and other tasks return None.
++    #[must_use]
++    pub fn transaction_scope(&self) -> Option<super::TransactionScope> {
++        dispatch!(self, AnyConnection, connection => connection.transaction_scope())
++    }
++
++    /// Run work after the root commit on this specific connection.
++    /// A different innermost connection does not own or discard this callback.
++    ///
++    /// # Errors
++    /// Returns routing or callback errors; see [`Connection::after_commit`].
++    pub async fn after_commit<F, Fut>(&self, callback: F) -> Result<()>
++    where F: FnOnce() -> Fut + Send + 'static, Fut: Future<Output=Result<()>> + Send + 'static {
++        dispatch!(self, AnyConnection, connection => connection.after_commit(callback).await)
++    }
++
++    /// Enlist keyed work before the root commit on this connection.
++    /// See [`Connection::before_commit_once`] for key ownership and rollback semantics.
++    ///
++    /// # Errors
++    /// Returns routing, registration, or callback errors; hook failure rolls back the root.
++    pub async fn before_commit_once<F, Fut>(&self, key: usize, callback: F) -> Result<bool>
++    where
++        F: FnOnce() -> Fut + Send + 'static,
++        Fut: Future<Output = Result<()>> + Send + 'static,
++    {
++        dispatch!(self, AnyConnection, connection => connection.before_commit_once(key, callback).await)
+     }
+ 
+     /// Return the connection's SQL dialect, for SQL that differs between databases.
+--- /dev/null
++++ b/src/db/precommit.rs
+@@ -0,0 +1,120 @@
++//! Transaction-owned, keyed work executed on the caller before the root SQL commit.
++use crate::{Error, Result};
++use futures_util::future::BoxFuture;
++use std::sync::{
++    Arc, Mutex, PoisonError,
++    atomic::{AtomicBool, AtomicU64, Ordering},
++};
++
++/// Opaque process-local root transaction identity and its actual SQL commit outcome.
++/// Savepoints share this handle. False means SQL has not committed; it does not
++/// distinguish a pending transaction from an aborted one.
++#[derive(Clone, Debug)]
++pub struct TransactionScope {
++    id: u64,
++    committed: Arc<AtomicBool>,
++}
++impl TransactionScope {
++    /// Stable root identity for this process; not a database key or nesting depth.
++    #[must_use]
++    pub fn id(&self) -> u64 {
++        self.id
++    }
++    /// True only after the root SQL commit succeeded, even if later callbacks fail.
++    #[must_use]
++    pub fn is_committed(&self) -> bool {
++        self.committed.load(Ordering::Acquire)
++    }
++}
++
++type Callback = Box<dyn FnOnce() -> BoxFuture<'static, Result<()>> + Send>;
++struct Entry {
++    key: usize,
++    token: u64,
++    callback: Callback,
++}
++#[derive(Default)]
++struct State {
++    flushing: bool,
++    entries: Vec<Entry>,
++}
++static NEXT_SCOPE: AtomicU64 = AtomicU64::new(1);
++pub(super) struct Work {
++    scope: TransactionScope,
++    state: Mutex<State>,
++    sequence: AtomicU64,
++}
++impl Default for Work {
++    fn default() -> Self {
++        Self {
++            scope: TransactionScope {
++                id: NEXT_SCOPE.fetch_add(1, Ordering::Relaxed),
++                committed: Arc::default(),
++            },
++            state: Mutex::default(),
++            sequence: AtomicU64::default(),
++        }
++    }
++}
++pub(super) struct Registration {
++    work: Arc<Work>,
++    token: u64,
++}
++impl Drop for Registration {
++    fn drop(&mut self) {
++        self.work
++            .state
++            .lock()
++            .unwrap_or_else(PoisonError::into_inner)
++            .entries
++            .retain(|entry| entry.token != self.token);
++    }
++}
++impl Work {
++    pub(super) fn scope(&self) -> TransactionScope {
++        self.scope.clone()
++    }
++    pub(super) fn committed(&self) {
++        self.scope.committed.store(true, Ordering::Release);
++    }
++    pub(super) fn register<F, Fut>(
++        self: &Arc<Self>,
++        key: usize,
++        callback: F,
++    ) -> Result<Option<Registration>>
++    where
++        F: FnOnce() -> Fut + Send + 'static,
++        Fut: Future<Output = Result<()>> + Send + 'static,
++    {
++        let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
++        if state.flushing {
++            return Err(Error::msg(
++                "can't register before-commit work while root commit work is running",
++            ));
++        }
++        if state.entries.iter().any(|entry| entry.key == key) {
++            return Ok(None);
++        }
++        let token = self.sequence.fetch_add(1, Ordering::Relaxed);
++        state.entries.push(Entry {
++            key,
++            token,
++            callback: Box::new(move || Box::pin(callback())),
++        });
++        Ok(Some(Registration {
++            work: self.clone(),
++            token,
++        }))
++    }
++    pub(super) async fn flush(&self) -> Result<()> {
++        let entries = {
++            let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
++            state.flushing = true;
++            std::mem::take(&mut state.entries)
++        };
++        for entry in entries {
++            (entry.callback)().await?;
++        }
++        Ok(())
++    }
++}
+--- a/src/db/transaction.rs
++++ b/src/db/transaction.rs
+@@ -396,6 +396,15 @@
+             return self.finish_commit().await.map(drop);
+         }
+ 
++        // Validate the actual level before invoking user work, then release its physical lock.
++        drop(self.level.pinned.lock().await?);
++        let work = self.level.pinned.before_commit_work();
++        let frame = Arc::clone(&self.level.frame);
++        if let Err(error) = callbacks::scope(frame, work.flush()).await {
++            self.rollback_after_error(&error).await?;
++            return Err(error);
++        }
++
+         // A root commit and the hand-off of its after-commit work run in a task of their own, so a caller
+         // that stops waiting, such as a handler whose client disconnected, can't commit the data and drop
+         // the work that depends on it...
+@@ -451,6 +460,10 @@
+                 }
+                 return Err(error);
+             }
++        }
++
++        if self.level.pinned.depth == 1 {
++            self.level.pinned.before_commit_work().committed();
+         }
+ 
+         // Return the connection to its pool before after-commit work, which may need it...
+@@ -600,6 +613,7 @@
+     held: tokio::sync::watch::Sender<Option<Holder>>,
+     /// PostgreSQL cursors dropped before they finished, to close before the next cursor opens.
+     unclosed_cursors: std::sync::Mutex<Vec<String>>,
++    before_commit: Arc<super::precommit::Work>,
+ }
+ 
+ /// What holds a transaction's connection beyond one statement.
+@@ -652,6 +666,7 @@
+         abandoned,
+         held: tokio::sync::watch::Sender::new(None),
+         unclosed_cursors: std::sync::Mutex::default(),
++        before_commit: Arc::default(),
+     });
+     Pinned {
+         shared,
+@@ -680,6 +695,9 @@
+ }
+ 
+ impl<DB: Backend> Pinned<DB> {
++    pub(super) fn before_commit_work(&self) -> Arc<super::precommit::Work> {
++        Arc::clone(&self.shared.before_commit)
++    }
+     /// Lock the connection for a statement in this level. Fails instead of waiting on a
+     /// `Transaction::native` guard or a streaming cursor, when the transaction is unusable, and while a
+     /// savepoint inside this level is open, because the statement would run in that savepoint.

@@ -1,0 +1,81 @@
+{
+  "schema": "jwallet-php-fixture-replay-evidence-v1",
+  "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f24919471159ca607d339fedaae7d34fa53edfb91e1a8179cfb5315d8b352b69",
+    "runner_sha256": "7d4b33c79bc6c0e0f42bd5874f11d51288e36bb5bee95cf617c8af9aa03ae1b9"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "capture": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/commerce/cart-receiving/test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted/capture/phpunit.xml",
+      "--filter",
+      "::test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/commerce/cart-receiving/test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted/capture/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/commerce/cart-receiving/test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted/capture/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.136, Memory: 52.50 MB\n\nOK (1 test, 2 assertions)\n",
+    "stderr": "",
+    "assertions": 2,
+    "derived_sha256": "87846d116438b47769899280bda2bca25d73ce98de0c001b3df918cd33b4080a",
+    "junit_sha256": "082a1c637a8dcd744bd8bc48a56ffc2f087471c191df87698d3fe7ed99e1befd",
+    "tape_sha256": "ac778cb674814790084f71e6c738e603c8847c3ac3a1269d980c408ed8e03dd4"
+  },
+  "replay": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/commerce/cart-receiving/test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted/replay/phpunit.xml",
+      "--filter",
+      "::test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/commerce/cart-receiving/test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted/replay/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/commerce/cart-receiving/test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted/replay/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.137, Memory: 52.50 MB\n\nOK (1 test, 2 assertions)\n",
+    "stderr": "",
+    "assertions": 2,
+    "derived_sha256": "87846d116438b47769899280bda2bca25d73ce98de0c001b3df918cd33b4080a",
+    "junit_sha256": "d5311254d6dc9785551ef20732b33b03e570feb9a9b151b9284e1bd1517d4175",
+    "tape_sha256": "ac778cb674814790084f71e6c738e603c8847c3ac3a1269d980c408ed8e03dd4"
+  },
+  "input_tapes_equal": true,
+  "gate_passed": true,
+  "limitation": "One PHP-only original case, two host fixture models, SQLite. No Rust execution or wallet parity."
+}

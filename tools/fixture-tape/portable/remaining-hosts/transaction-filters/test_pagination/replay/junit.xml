@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/transaction-filters/test_pagination/replay/phpunit.xml" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.110232">
+    <testsuite name="Fixture replay" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.110232">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\TransactionsFilterTest" file="tools/fixture-tape/evidence/remaining-hosts/transaction-filters/test_pagination/replay/TransactionsFilterTest.php" tests="1" assertions="7" errors="0" failures="0" skipped="0" time="0.110232">
+        <testcase name="test_pagination" file="tools/fixture-tape/evidence/remaining-hosts/transaction-filters/test_pagination/replay/TransactionsFilterTest.php" line="99" class="Bavix\Wallet\Test\Units\Domain\TransactionsFilterTest" classname="Bavix.Wallet.Test.Units.Domain.TransactionsFilterTest" assertions="7" time="0.110232"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,1550 @@
+{
+    "schema": "jwallet-host-fixture-tape-v1",
+    "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_pay",
+    "profile": {
+        "app_timezone": "UTC",
+        "php_default_timezone": "UTC",
+        "php_version": "8.3.27",
+        "php_int_size": 8,
+        "precision": "14",
+        "serialize_precision": "-1"
+    },
+    "fixtures": [
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Buyer",
+            "logical_table": "users",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "email"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Danika Wunsch"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "babshire@example.net"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Danika Wunsch"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "babshire@example.net"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "1"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "Danika Wunsch"
+                    }
+                },
+                {
+                    "name": "email",
+                    "value": {
+                        "type": "string",
+                        "value": "babshire@example.net"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "jacobi.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "94"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "jacobi.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "94"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "1"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "jacobi.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "94"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "franecki.net"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "100"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "franecki.net"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "100"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "2"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "2"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "2"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "franecki.net"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "100"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "macejkovic.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "17"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "macejkovic.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "17"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "3"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "3"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "3"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "macejkovic.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "17"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "lebsack.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "lebsack.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "4"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "4"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "4"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "lebsack.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "schulist.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "39"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "schulist.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "39"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "5"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "5"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "5"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "schulist.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "39"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "buckridge.biz"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "70"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "buckridge.biz"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "70"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "6"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "6"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "6"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "buckridge.biz"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "70"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "kuhic.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "51"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "kuhic.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "51"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "7"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "7"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "7"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "kuhic.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "51"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "watsica.net"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "88"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "watsica.net"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "88"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "8"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "8"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "watsica.net"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "88"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "sanford.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "58"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "sanford.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "58"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "9"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "9"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "9"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "sanford.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "58"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        },
+        {
+            "class": "Bavix\\Wallet\\Test\\Infra\\Models\\Item",
+            "logical_table": "items",
+            "key_name": "id",
+            "date_format": "Y-m-d H:i:s",
+            "generated_attributes": [
+                "name",
+                "price"
+            ],
+            "creating_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bernhard.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "41"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                }
+            ],
+            "created_attributes": [
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bernhard.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "41"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                }
+            ],
+            "public_key": {
+                "type": "int",
+                "value": "10"
+            },
+            "stored_row": [
+                {
+                    "name": "id",
+                    "value": {
+                        "type": "int",
+                        "value": "10"
+                    }
+                },
+                {
+                    "name": "name",
+                    "value": {
+                        "type": "string",
+                        "value": "bernhard.com"
+                    }
+                },
+                {
+                    "name": "price",
+                    "value": {
+                        "type": "int",
+                        "value": "41"
+                    }
+                },
+                {
+                    "name": "prices",
+                    "value": {
+                        "type": "null"
+                    }
+                },
+                {
+                    "name": "quantity",
+                    "value": {
+                        "type": "int",
+                        "value": "1"
+                    }
+                },
+                {
+                    "name": "created_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                },
+                {
+                    "name": "updated_at",
+                    "value": {
+                        "type": "string",
+                        "value": "2026-12-06 00:16:21"
+                    }
+                }
+            ]
+        }
+    ],
+    "entropy": [
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 94
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 0
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 100
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 1
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 17
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 10
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 8
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 0
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 39
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 10
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 70
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 2
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 51
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 5
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 88
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 8
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 58
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 1
+        },
+        {
+            "channel": "factory",
+            "minimum": 1,
+            "maximum": 100,
+            "value": 41
+        },
+        {
+            "channel": "factory",
+            "minimum": 0,
+            "maximum": 10,
+            "value": 5
+        }
+    ]
+}

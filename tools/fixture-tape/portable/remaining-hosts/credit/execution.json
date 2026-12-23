@@ -1,0 +1,55 @@
+{
+  "schema": "jwallet-php-credit-fixture-suite-v1",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "runtime_discovery_sha256": "271478ae227d44592a47061d4f5f22cd362c5c257dec69b5f6647dee4c863164",
+  "case_count": 3,
+  "case_set_matches_discovery": true,
+  "capture_assertions": 14,
+  "replay_assertions": 14,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_credit_limit",
+      "passed": true,
+      "evidence_sha256": "fb0f6a8540d83a13a2094ffb4d9bf546c303f655e2692b21072512893b168101",
+      "input_tape_path": "test_credit_limit/capture.json",
+      "input_tape_sha256": "8bbed31a980373cb35314ba1132860bb013ae880968cfa8ad1948be56c0df3cf"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_credit_limit_balance_zero",
+      "passed": true,
+      "evidence_sha256": "f4736a4d07f240b3fa40d80279e341cf3078ae5da270888f04382c11a24c30bf",
+      "input_tape_path": "test_credit_limit_balance_zero/capture.json",
+      "input_tape_sha256": "59613f25001c89f4974d6003e728949f960edef934d4334505e4d7d2d5785385"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_frozen_balance",
+      "passed": true,
+      "evidence_sha256": "fe12d14799f501b4e9b682055c2f57dec0298d75cd9775486e3d589fd29ad9c0",
+      "input_tape_path": "test_frozen_balance/capture.json",
+      "input_tape_sha256": "6906281c0b072e357e8a3e73addf8878fa31dfdc762590a1e107961c51dc16ed"
+    }
+  ],
+  "gate_passed": true,
+  "limitation": "PHP capture/replay input proof only; no Rust wallet execution or matched cases."
+}

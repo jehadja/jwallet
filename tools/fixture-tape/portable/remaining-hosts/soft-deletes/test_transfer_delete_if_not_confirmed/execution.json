@@ -1,0 +1,81 @@
+{
+  "schema": "jwallet-php-fixture-replay-evidence-v1",
+  "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transfer_delete_if_not_confirmed",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "capture": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete_if_not_confirmed/capture/phpunit.xml",
+      "--filter",
+      "::test_transfer_delete_if_not_confirmed$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete_if_not_confirmed/capture/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete_if_not_confirmed/capture/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.129, Memory: 52.50 MB\n\nOK (1 test, 13 assertions)\n",
+    "stderr": "",
+    "assertions": 13,
+    "derived_sha256": "011ffbe4b1d2fe3d0a763d5e2a1337870804bad7e14460f5a0eeac6d98682e94",
+    "junit_sha256": "c4a3262ad82d4767a93659e1e4e5dbc40fc877513ebdc85d29ee2000374db397",
+    "tape_sha256": "aaf2d746cc80cd23726ff0f6d45c8056bc7bcd5a6a40cf310adcfe6692ba9067"
+  },
+  "replay": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete_if_not_confirmed/replay/phpunit.xml",
+      "--filter",
+      "::test_transfer_delete_if_not_confirmed$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete_if_not_confirmed/replay/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/remaining-hosts/soft-deletes/test_transfer_delete_if_not_confirmed/replay/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.123, Memory: 52.50 MB\n\nOK (1 test, 13 assertions)\n",
+    "stderr": "",
+    "assertions": 13,
+    "derived_sha256": "011ffbe4b1d2fe3d0a763d5e2a1337870804bad7e14460f5a0eeac6d98682e94",
+    "junit_sha256": "7253f30f691505958c75c3e20fbcc4bf2177f9428fb8a6644553933dade3b752",
+    "tape_sha256": "aaf2d746cc80cd23726ff0f6d45c8056bc7bcd5a6a40cf310adcfe6692ba9067"
+  },
+  "input_tapes_equal": true,
+  "gate_passed": true,
+  "limitation": "One PHP-only original case on SQLite; host fixture inputs only. No Rust execution or wallet parity."
+}

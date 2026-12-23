@@ -1,0 +1,55 @@
+{
+  "decision": "approved bounded connection-specific callback API for Root adoption review",
+  "candidate_combined_patch_sha256": "691c13a7e183cea01fafa748b85e2753b9e2924e601a6b3d75bc9c70cbc10e67",
+  "candidate_files": 64,
+  "reconstructed_original_archive_plus_exact_patch": true,
+  "candidate_changes_from_installed_sdk12": [
+    "src/db/connection.rs",
+    "src/db/neutral.rs"
+  ],
+  "independent_replay": {
+    "argv": [
+      "cargo",
+      "test",
+      "--manifest-path",
+      "tools/framework-probes/precommit/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--target-dir",
+      "target",
+      "--test",
+      "precommit"
+    ],
+    "exit_code": 0,
+    "explicit_env": {
+      "CARGO_INCREMENTAL": "0"
+    },
+    "effective_environment_sha256": "f0fe23aaff0c8192d9f671aa51cf679774f045bbdbc31362359d9bec367ed491",
+    "source_before_sha256": "73bc699673e3c607aad6add8390c7a6fd4b94da5ba4946cc3419ee831801609f",
+    "source_after_sha256": "73bc699673e3c607aad6add8390c7a6fd4b94da5ba4946cc3419ee831801609f",
+    "sources_unchanged": true,
+    "stdout_sha256": "adf1610c83bf6c0a6986a7c202991c55801635d02f37aeab417bb089d87d1e73",
+    "stderr_sha256": "420a13cba4e473abc9093d2e19cc4cf8357601d8b8c6ff9012664c5064220e17"
+  },
+  "actual_tests_passed": 13,
+  "scope": "SQLite keyed precommit/root-scope outcome plus connection-bound after_commit frame routing; prior12 regression controls green",
+  "source_findings": [
+    "Connection.after_commit resolves only self.joined(None) frame and delegates the existing callbacks::register implementation.",
+    "AnyConnection.after_commit dispatches to that concrete handle, without changing precommit or native commit algorithms.",
+    "Actual thirteenth control retains A callback across B rollback, discards A child callback on child rollback, and executes outside-A callback immediately."
+  ],
+  "qualifications": [
+    "Tenth control proves primary error after an externally ended SQLite transaction; it does not induce a secondary rollback failure.",
+    "No PostgreSQL/MySQL/MariaDB, MSRV or Clippy validation implied by this SQLite replay.",
+    "Installed SDK12 source and policy unchanged throughout this independent capture; adoption remains Root action."
+  ],
+  "inputs_sha256": {
+    "tools/framework-probes/precommit/connection-callback-provenance.json": "ddd363e9e127bebda8f20ba6bf9217f453d4a4fad9312c725d5f1fa74bb0b49b",
+    "tools/framework-probes/precommit/tests.rs": "67208b5d046ff72a47a0d92c6ed476081f20b69754973f5184126ef83a370324",
+    "tools/framework-probes/precommit/database-connection-callback-compatibility.patch": "691c13a7e183cea01fafa748b85e2753b9e2924e601a6b3d75bc9c70cbc10e67",
+    "docs/qa/sdk-connection-callback-source-before.json": "73bc699673e3c607aad6add8390c7a6fd4b94da5ba4946cc3419ee831801609f",
+    "docs/qa/sdk-connection-callback-source-after.json": "73bc699673e3c607aad6add8390c7a6fd4b94da5ba4946cc3419ee831801609f",
+    "docs/qa/sdk-connection-callback-patch.stdout.log": "8410bd78a1e1f91f2974384072f896cacb72ab075cd6404c55f8a4b92d631b6b",
+    "docs/qa/sdk-connection-callback-patch.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,1225 @@
+{
+    "scope": "Read-only pinned PHP powTen characterization, no Rust/primary/matched coverage",
+    "runtime": {
+        "php": "8.3.27",
+        "int_bytes": 8,
+        "precision": "14",
+        "serialize_precision": "-1",
+        "LC_NUMERIC": "C",
+        "calculator": "Brick\\Math\\Internal\\Calculator\\GmpCalculator"
+    },
+    "source_hashes": {
+        "src/Internal/Service/MathService.php": "daf03f41e70c0354b16538392cc1f700535535bfa6b0087a79c96de53db9312b",
+        "vendor/brick/math/src/BigDecimal.php": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c",
+        "vendor/brick/math/src/BigNumber.php": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049",
+        "vendor/brick/math/src/Internal/DecimalHelper.php": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016",
+        "vendor/brick/math/src/Internal/Calculator.php": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655",
+        "vendor/brick/math/src/Internal/Calculator/NativeCalculator.php": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a",
+        "vendor/brick/math/src/Internal/Calculator/GmpCalculator.php": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420",
+        "vendor/brick/math/src/Internal/CalculatorRegistry.php": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088",
+        "vendor/brick/math/src/RoundingMode.php": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d",
+        "vendor/brick/math/src/Internal/Safe.php": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf",
+        "vendor/brick/math/src/Exception/IntegerOverflowException.php": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b",
+        "vendor/brick/math/src/Exception/NumberFormatException.php": "9513693ceea593b6686ca7ef9253c595c6502145382f9da9872c791b37b5a258"
+    },
+    "source_files_verified_before_after": 432,
+    "brick_math_files_verified_before_after": 27,
+    "brick_math_source_manifest_sha256": "3f6f19f5799f7277736b92b26c0b81397b4c1d2a4656afbd5f2e5e75cab61da5",
+    "brick_math_reference": "2effe05d2177c451b86c6a073196a4034c02f211",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "case_count": 56,
+    "cases": [
+        {
+            "id": "native_zero",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_one",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "1"
+            },
+            "effective_exponent": 1,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "10.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_two",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_three",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "3"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "3"
+            },
+            "effective_exponent": 3,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_ten",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "10"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "10"
+            },
+            "effective_exponent": 10,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "10000000000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_32",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "32"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "32"
+            },
+            "effective_exponent": 32,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_1001",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "1001"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "1001"
+            },
+            "effective_exponent": 1001,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_negative",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-3"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-3"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "native_min_clamped",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-9223372036854775808"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-9223372036854775808"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "scale2_zero",
+            "method": "powTen",
+            "constructor_scale": 2,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 2,
+            "returned": {
+                "type": "string",
+                "value": "1.00"
+            }
+        },
+        {
+            "id": "scale0",
+            "method": "powTen",
+            "constructor_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 0,
+            "returned": {
+                "type": "string",
+                "value": "100"
+            }
+        },
+        {
+            "id": "scale2",
+            "method": "powTen",
+            "constructor_scale": 2,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 2,
+            "returned": {
+                "type": "string",
+                "value": "100.00"
+            }
+        },
+        {
+            "id": "scale3",
+            "method": "powTen",
+            "constructor_scale": 3,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 3,
+            "returned": {
+                "type": "string",
+                "value": "100.000"
+            }
+        },
+        {
+            "id": "scale1001",
+            "method": "powTen",
+            "constructor_scale": 1001,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 1001,
+            "returned": {
+                "type": "string",
+                "value": "100.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "negative_constructor_clamped",
+            "method": "powTen",
+            "constructor_scale": -7,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 0,
+            "returned": {
+                "type": "string",
+                "value": "100"
+            }
+        },
+        {
+            "id": "min_constructor_clamped",
+            "method": "powTen",
+            "constructor_scale": -9223372036854775808,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 0,
+            "returned": {
+                "type": "string",
+                "value": "100"
+            }
+        },
+        {
+            "id": "scale0_zero",
+            "method": "powTen",
+            "constructor_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 0,
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "float_fraction_truncates",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4007333333333333",
+                    "php_string_cast": "2.9"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_below3_not_p14",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4007ffffffffffe9",
+                    "php_string_cast": "3"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_below1_not_p14",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3feffffffffffff7",
+                    "php_string_cast": "1"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_negative_fraction_clamped",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c00f333333333333",
+                    "php_string_cast": "-3.9"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-3"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_negative_zero",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "php_string_cast": "-0"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_subnormal",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000001",
+                    "php_string_cast": "4.9406564584125E-324"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_long_truncates",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff3c0ca428c59fb",
+                    "php_string_cast": "1.2345678901235"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "1"
+            },
+            "effective_exponent": 1,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "10.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_nan_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000000",
+                    "php_string_cast": "NAN"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_inf_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_minus_inf_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "fff0000000000000",
+                    "php_string_cast": "-INF"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_2pow63_wraps_min",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "43e0000000000000",
+                    "php_string_cast": "9.2233720368548E+18"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-9223372036854775808"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_2pow63plus2048_negative",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "43e0000000000001",
+                    "php_string_cast": "9.2233720368548E+18"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-9223372036854773760"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_negative_min",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c3e0000000000000",
+                    "php_string_cast": "-9.2233720368548E+18"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-9223372036854775808"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_2pow64_wrap0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "43f0000000000000",
+                    "php_string_cast": "1.844674407371E+19"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_max_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7fefffffffffffff",
+                    "php_string_cast": "1.7976931348623E+308"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_negative_max_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "ffefffffffffffff",
+                    "php_string_cast": "-1.7976931348623E+308"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_integer",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_decimal_truncates",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2.9"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_decimal_rounds3",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2.9999999999999999999"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "3"
+            },
+            "effective_exponent": 3,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_scientific300",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "3e2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "300"
+            },
+            "effective_exponent": 300,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_broken_exponent_prefix3",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "3e+"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "3"
+            },
+            "effective_exponent": 3,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_ascii_whitespace_prefix",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": " \t\n3junk"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "3"
+            },
+            "effective_exponent": 3,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_null_terminates_prefix",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "3\u0000junk"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "3"
+            },
+            "effective_exponent": 3,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1000.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_rational_prefix1",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "1"
+            },
+            "effective_exponent": 1,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "10.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_bad_denominator_still_prefix1",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/-2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "1"
+            },
+            "effective_exponent": 1,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "10.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_leading_zeros",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "+0002.00"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "2"
+            },
+            "effective_exponent": 2,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "100.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_negative_huge_clamps",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-9223372036854775809"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "-9223372036854775808"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_negative_scientific_overflow_clamps",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1e309"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_zero_huge_scientific_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e9223372036854775807"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_empty_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_word_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "hello"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_dot_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_nan_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "NAN"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_inf_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "INF"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_unicode_cast0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "\u00e93"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_nbsp_is_not_trimmed",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "\u00a03"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_hex_prefix0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0x10"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_underscore_prefix1",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1_000"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "1"
+            },
+            "effective_exponent": 1,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "10.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "text_double_minus0",
+            "method": "powTen",
+            "constructor_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "--2"
+                }
+            ],
+            "php_native_exponent_cast": {
+                "type": "int",
+                "value": "0"
+            },
+            "effective_exponent": 0,
+            "effective_target_scale": 64,
+            "returned": {
+                "type": "string",
+                "value": "1.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        }
+    ]
+}

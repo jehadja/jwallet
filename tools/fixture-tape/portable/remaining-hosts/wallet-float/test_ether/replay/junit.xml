@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/wallet-float/test_ether/replay/phpunit.xml" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.098825">
+    <testsuite name="Fixture replay" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.098825">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\WalletFloatTest" file="tools/fixture-tape/evidence/remaining-hosts/wallet-float/test_ether/replay/WalletFloatTest.php" tests="1" assertions="3" errors="0" failures="0" skipped="0" time="0.098825">
+        <testcase name="test_ether" file="tools/fixture-tape/evidence/remaining-hosts/wallet-float/test_ether/replay/WalletFloatTest.php" line="270" class="Bavix\Wallet\Test\Units\Domain\WalletFloatTest" classname="Bavix.Wallet.Test.Units.Domain.WalletFloatTest" assertions="3" time="0.098825"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

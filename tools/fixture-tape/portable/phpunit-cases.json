@@ -1,0 +1,2035 @@
+{
+  "schema_version": 1,
+  "reference_commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+  "phpunit_version": "12.5.47",
+  "discovery_exit_code": 0,
+  "discovery_is_execution": false,
+  "runtime_case_count": 288,
+  "runtime_method_count": 285,
+  "runtime_class_file_count": 51,
+  "list_xml_sha256": "815979f7a45206f41e6c4deb93ad3d6d80215be4a06af51c4513bfe158d7833c",
+  "dependency_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+  "reconciliation": {
+    "matches_static_inventory": true,
+    "missing": [],
+    "extra": []
+  },
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Api\\TransactionHandlerTest::test_wallet_not_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Api\\TransactionHandlerTest::test_wallet_not_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Api/TransactionHandlerTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Api/TransactionHandlerTest.php",
+      "source_file_sha256": "e92a8d9a2cc36c05a821667f00d7b3e3db25fc8c6107a491a9bfc39171c65fe9"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Api\\TransferHandlerTest::test_wallet_not_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Api\\TransferHandlerTest::test_wallet_not_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Api/TransferHandlerTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Api/TransferHandlerTest.php",
+      "source_file_sha256": "8f730f2224ab0236ed04065d749188fecd8be3cee49acff8247b11ad273e62f2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_balance_wallet_not_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_balance_wallet_not_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_deposit_wallet_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_deposit_wallet_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_set_name_attribute",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_set_name_attribute",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_decimal_places",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_decimal_places",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_meta_modify",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_meta_modify",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_check_type",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_check_type",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_can_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_can_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_withdraw_wallet_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_withdraw_wallet_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_simple",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_simple",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_get_balance",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_get_balance",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_throw_update",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_throw_update",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_equal_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BalanceTest::test_equal_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BalanceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BalanceTest.php",
+      "source_file_sha256": "221d8c7eccde970dedf0bcc26bc11c41b0c34290fba83f81e47289b2312af0c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_count",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_count",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BasketTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BasketTest.php",
+      "source_file_sha256": "5f81168a50035dfe9bee8dc034088591a76a757f6cc61c445249a0bab5a6ce02"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_meta",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_meta",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BasketTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BasketTest.php",
+      "source_file_sha256": "5f81168a50035dfe9bee8dc034088591a76a757f6cc61c445249a0bab5a6ce02"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_extra",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_extra",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BasketTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BasketTest.php",
+      "source_file_sha256": "5f81168a50035dfe9bee8dc034088591a76a757f6cc61c445249a0bab5a6ce02"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BasketTest::test_empty",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BasketTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BasketTest.php",
+      "source_file_sha256": "5f81168a50035dfe9bee8dc034088591a76a757f6cc61c445249a0bab5a6ce02"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BlockTest::test_block_transfer",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\BlockTest::test_block_transfer",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/BlockTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/BlockTest.php",
+      "source_file_sha256": "95116a7366ab815de17c4117ebf0cdb6dbfc3964c4c3ac340807d8b5ac4a9069"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_cart_meta",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_cart_meta",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_purchase_query_with_receiving_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_purchase_query_with_receiving_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_legacy_purchase_service_with_receiving_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_legacy_purchase_service_with_receiving_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_issue1000_legacy_purchase_service_skips_when_wallet_transfers_exhausted",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_purchase_query_fallback_to_transfers_when_ledger_missing",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_purchase_query_fallback_to_transfers_when_ledger_missing",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_refund_succeeds_when_purchase_ledger_record_missing",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartReceivingTest::test_refund_succeeds_when_purchase_ledger_record_missing",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartReceivingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartReceivingTest.php",
+      "source_file_sha256": "cc111fc51bd9c9844205bc75d14ed87cd11de1c27aa0b8cda54769ff5f5fac6b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_clone",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_clone",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_meta",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_meta",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_get_basket_dto_cart_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_get_basket_dto_cart_empty",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_meta_item_no_meta",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_meta_item_no_meta",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_quantity",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_cart_quantity",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_model_not_found_exception",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_model_not_found_exception",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_bought_goods",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_bought_goods",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_withdrawal",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_withdrawal",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CartTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CartTest.php",
+      "source_file_sha256": "041fbd49f3d446a6b93ea0823aca179a1a3e514cba93f9bbb552092f7d9b8e93"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_simple",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_simple",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_confirmed_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_confirmed_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_reset_confirm",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_reset_confirm",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_force",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_force",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_force_confirmed_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_force_confirmed_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_unconfirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_unconfirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_confirmed_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_confirmed_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_unconfirmed_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_unconfirmed_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_unconfirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_unconfirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_unconfirmed_wallet_owner_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_safe_unconfirmed_wallet_owner_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_wallet_owner_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_wallet_owner_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_force_wallet_owner_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_force_wallet_owner_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_user_confirm",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_user_confirm",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_confirm_without_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_confirm_without_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_user_confirm_by_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_user_confirm_by_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_transaction_reset_confirm_wallet_owner_invalid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_transaction_reset_confirm_wallet_owner_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_transaction_reset_confirm_success",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_transaction_reset_confirm_success",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ConfirmTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ConfirmTest.php",
+      "source_file_sha256": "c3a5f7594f72bf13432adfcd357c52d8c498c89f92e1f3b114dfcdff1d71684b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_credit_limit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_credit_limit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CreditWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CreditWalletTest.php",
+      "source_file_sha256": "e7cfdac29e60bdd4623034d63d6b1e2478d40f2e88c8f3444955cf2bfb1b5bcb"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_credit_limit_balance_zero",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_credit_limit_balance_zero",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CreditWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CreditWalletTest.php",
+      "source_file_sha256": "e7cfdac29e60bdd4623034d63d6b1e2478d40f2e88c8f3444955cf2bfb1b5bcb"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_frozen_balance",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CreditWalletTest::test_frozen_balance",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/CreditWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/CreditWalletTest.php",
+      "source_file_sha256": "e7cfdac29e60bdd4623034d63d6b1e2478d40f2e88c8f3444955cf2bfb1b5bcb"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_refund_personal_discount_and_tax",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_refund_personal_discount_and_tax",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_force_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_force_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_out_of_stock",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_out_of_stock",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_force_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_force_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay_free_and_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay_free_and_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_free_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_free_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay_free_out_of_stock",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTaxTest::test_pay_free_out_of_stock",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTaxTest.php",
+      "source_file_sha256": "3852aa335cf74fd5a91e0cace9a646cbcb1f715995f923950325613907ef9974"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_item_transactions",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_item_transactions",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_force_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_force_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_out_of_stock",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_out_of_stock",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_force_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_force_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_pay_free",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_pay_free",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_free_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_free_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_pay_free_out_of_stock",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\DiscountTest::test_pay_free_out_of_stock",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/DiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/DiscountTest.php",
+      "source_file_sha256": "4e3e2c56d403c5b4bfc6ed92ed60125978349e8e6f727f23a4a5ef199226639d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_uuid_duplicate",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_uuid_duplicate",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EagerLoadingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EagerLoadingTest.php",
+      "source_file_sha256": "e3b7c38b9a431e8cee88c813142a28e342eada3949ab03f0fbce726bc057c9f0"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_transfer_transactions",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_transfer_transactions",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EagerLoadingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EagerLoadingTest.php",
+      "source_file_sha256": "e3b7c38b9a431e8cee88c813142a28e342eada3949ab03f0fbce726bc057c9f0"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_multi_wallets",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_multi_wallets",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EagerLoadingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EagerLoadingTest.php",
+      "source_file_sha256": "e3b7c38b9a431e8cee88c813142a28e342eada3949ab03f0fbce726bc057c9f0"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_eager_loader_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EagerLoadingTest::test_eager_loader_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EagerLoadingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EagerLoadingTest.php",
+      "source_file_sha256": "e3b7c38b9a431e8cee88c813142a28e342eada3949ab03f0fbce726bc057c9f0"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_updated_throw_uuid_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_updated_throw_uuid_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_updated_throw_id_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_updated_throw_id_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_updated_throw_date_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_updated_throw_date_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_wallet_created_throw_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_wallet_created_throw_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_multi_wallet_created_throw_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_multi_wallet_created_throw_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_not_changed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_balance_not_changed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_transaction_created_throw_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_transaction_created_throw_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_transaction_created_multi_listener",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\EventTest::test_transaction_created_multi_listener",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/EventTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/EventTest.php",
+      "source_file_sha256": "7665e1e97b51be950f10b9fa21284ca4005b4bac2683c63e5571ec8822ddd90a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_simple",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_simple",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExchangeTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExchangeTest.php",
+      "source_file_sha256": "3da75eb57bb179494ffbf44931ac20229f3d897ea93845acdb22a74fa99c00fe"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_safe",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_safe",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExchangeTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExchangeTest.php",
+      "source_file_sha256": "3da75eb57bb179494ffbf44931ac20229f3d897ea93845acdb22a74fa99c00fe"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_exchange_class",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_exchange_class",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExchangeTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExchangeTest.php",
+      "source_file_sha256": "3da75eb57bb179494ffbf44931ac20229f3d897ea93845acdb22a74fa99c00fe"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_rate",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_rate",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExchangeTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExchangeTest.php",
+      "source_file_sha256": "3da75eb57bb179494ffbf44931ac20229f3d897ea93845acdb22a74fa99c00fe"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_exchange",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_exchange",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExchangeTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExchangeTest.php",
+      "source_file_sha256": "3da75eb57bb179494ffbf44931ac20229f3d897ea93845acdb22a74fa99c00fe"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_exchange_usd_to_btc",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExchangeTest::test_exchange_usd_to_btc",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExchangeTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExchangeTest.php",
+      "source_file_sha256": "3da75eb57bb179494ffbf44931ac20229f3d897ea93845acdb22a74fa99c00fe"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_transfer_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_transfer_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_transfer_uuid_fixed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_transfer_uuid_fixed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_transfer_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_transfer_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_exchange_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_exchange_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_exchange_uuid_fixed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_exchange_uuid_fixed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_exchange_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_extra_exchange_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_pending_balances",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ExtraTest::test_pending_balances",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ExtraTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ExtraTest.php",
+      "source_file_sha256": "ba27e31580c81f1dbe9eac5c6b47927ad120bcd0a4d4483ee410ea01a15b5e5f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTaxTest::test_gift",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTaxTest::test_gift",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftDiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftDiscountTaxTest.php",
+      "source_file_sha256": "ecc91b6bbc805406b6c6bfbd4716ae7d322c7d580de9f28fb0612b4eae9af27e"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTaxTest::test_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTaxTest::test_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftDiscountTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftDiscountTaxTest.php",
+      "source_file_sha256": "ecc91b6bbc805406b6c6bfbd4716ae7d322c7d580de9f28fb0612b4eae9af27e"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTest::test_gift",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTest::test_gift",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftDiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftDiscountTest.php",
+      "source_file_sha256": "9141df5d7b4db3805a76fbc7303f87038fa315fdb3b77a4f129da334851b04cd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTest::test_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftDiscountTest::test_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftDiscountTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftDiscountTest.php",
+      "source_file_sha256": "9141df5d7b4db3805a76fbc7303f87038fa315fdb3b77a4f129da334851b04cd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftTest::test_gift",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftTest::test_gift",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftTest.php",
+      "source_file_sha256": "a6ed014c42805929c6d6f9446fababb87b5129846a81dd928a3935177ba01923"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftTest::test_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftTest::test_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftTest.php",
+      "source_file_sha256": "a6ed014c42805929c6d6f9446fababb87b5129846a81dd928a3935177ba01923"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftTest::test_gift_fallback_to_transfers_when_ledger_missing",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\GiftTest::test_gift_fallback_to_transfers_when_ledger_missing",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/GiftTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/GiftTest.php",
+      "source_file_sha256": "a6ed014c42805929c6d6f9446fababb87b5129846a81dd928a3935177ba01923"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\Issue1000StressTest::test_issue1000_on_multiple_wallets_and_products",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\Issue1000StressTest::test_issue1000_on_multiple_wallets_and_products",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/Issue1000StressTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/Issue1000StressTest.php",
+      "source_file_sha256": "d645e04000893f005167186e082f05a3d49f4c10a4c8a103004b665a0b31659f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_file_sha256": "95f86270591d1e01b717dbd07c7400e6a7474dab850c7614d5a821a554203824"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_gift",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_gift",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_file_sha256": "95f86270591d1e01b717dbd07c7400e6a7474dab850c7614d5a821a554203824"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_gift_fail",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_gift_fail",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_file_sha256": "95f86270591d1e01b717dbd07c7400e6a7474dab850c7614d5a821a554203824"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay_with_exact_amount",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay_with_exact_amount",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_file_sha256": "95f86270591d1e01b717dbd07c7400e6a7474dab850c7614d5a821a554203824"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay_multi_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_pay_multi_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_file_sha256": "95f86270591d1e01b717dbd07c7400e6a7474dab850c7614d5a821a554203824"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_transfer",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MerchantFeeDeductibleTest::test_transfer",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MerchantFeeDeductibleTest.php",
+      "source_file_sha256": "95f86270591d1e01b717dbd07c7400e6a7474dab850c7614d5a821a554203824"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MinTaxTest::test_pay_minimal_tax",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MinTaxTest::test_pay_minimal_tax",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MinTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MinTaxTest.php",
+      "source_file_sha256": "8a47c942720d02599df9e6692fd1644f3a5f58e66e6a3cdaf6a28e43ec58ce9f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MinTaxTest::test_pay_maximal_tax",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MinTaxTest::test_pay_maximal_tax",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MinTaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MinTaxTest.php",
+      "source_file_sha256": "8a47c942720d02599df9e6692fd1644f3a5f58e66e6a3cdaf6a28e43ec58ce9f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_wallet_table_name",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_wallet_table_name",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ModelTableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ModelTableTest.php",
+      "source_file_sha256": "291a7e92e236e24b87cc15c4b28c414e54dbb48545cc269b1874a8bd4fca2c12"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_transaction_table_name",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_transaction_table_name",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ModelTableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ModelTableTest.php",
+      "source_file_sha256": "291a7e92e236e24b87cc15c4b28c414e54dbb48545cc269b1874a8bd4fca2c12"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_transfer_table_name",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_transfer_table_name",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ModelTableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ModelTableTest.php",
+      "source_file_sha256": "291a7e92e236e24b87cc15c4b28c414e54dbb48545cc269b1874a8bd4fca2c12"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_purchase_table_name",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_purchase_table_name",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ModelTableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ModelTableTest.php",
+      "source_file_sha256": "291a7e92e236e24b87cc15c4b28c414e54dbb48545cc269b1874a8bd4fca2c12"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_regular_transfer_does_not_write_purchase_ledger",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_regular_transfer_does_not_write_purchase_ledger",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ModelTableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ModelTableTest.php",
+      "source_file_sha256": "291a7e92e236e24b87cc15c4b28c414e54dbb48545cc269b1874a8bd4fca2c12"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_purchase_model_casts_and_relations",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ModelTableTest::test_purchase_model_casts_and_relations",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ModelTableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ModelTableTest.php",
+      "source_file_sha256": "291a7e92e236e24b87cc15c4b28c414e54dbb48545cc269b1874a8bd4fca2c12"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletGiftTest::test_gift_wallet_to_user",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletGiftTest::test_gift_wallet_to_user",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletGiftTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletGiftTest.php",
+      "source_file_sha256": "dff5415c7901c54ab92de103b8ffd3c3f1f8d38810461f7a605f431b7030586f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_create_default",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_create_default",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_only_created_wallets",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_only_created_wallets",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_deposit_float",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_deposit_float",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet_or_fail_error",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet_or_fail_error",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet_or_fail_success",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet_or_fail_success",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_transfer_wallet_not_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_transfer_wallet_not_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_invalid_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_invalid_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_wallet_transactions",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_wallet_transactions",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_invalid_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_invalid_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_transfer",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_transfer",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_transfer_yourself",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_transfer_yourself",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_balance_is_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_balance_is_empty",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_confirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_confirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_wallet_unique",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_wallet_unique",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet_optimize",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_get_wallet_optimize",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_pay_item_multi_price",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_pay_item_multi_price",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_pay_item_multi_price_price_not_set_exception",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_pay_item_multi_price_price_not_set_exception",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_user_cashier",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_user_cashier",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_decimal_places",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_decimal_places",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_multi_wallet_transaction_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\MultiWalletTest::test_multi_wallet_transaction_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/MultiWalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/MultiWalletTest.php",
+      "source_file_sha256": "69c202d4d111969e6fc624708ed1831a68c79ac3475d96226e7decbf8d9a20c2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_force_refund",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_force_refund",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_out_of_stock",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_out_of_stock",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_force_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_force_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay_free",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay_free",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_free_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_free_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay_free_out_of_stock",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay_free_out_of_stock",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay_custom_price",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_pay_custom_price",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_product_multi_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ProductTest::test_product_multi_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/ProductTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/ProductTest.php",
+      "source_file_sha256": "8b816ef0c5d537d6bb89c61231a136243fb0641bf42875399caa83e59e62f802"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SilentlyDiscardingTest::test_deposit_silently_discarding",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SilentlyDiscardingTest::test_deposit_silently_discarding",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SilentlyDiscardingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SilentlyDiscardingTest.php",
+      "source_file_sha256": "9fe4f8199d97c48273a322064184b12206d53ef1ed7cc0987f0aed4807cf3222"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SilentlyDiscardingTest::test_transfer_silently_discarding",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SilentlyDiscardingTest::test_transfer_silently_discarding",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SilentlyDiscardingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SilentlyDiscardingTest.php",
+      "source_file_sha256": "9fe4f8199d97c48273a322064184b12206d53ef1ed7cc0987f0aed4807cf3222"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SilentlyDiscardingTest::test_multi_wallet_silently_discarding",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SilentlyDiscardingTest::test_multi_wallet_silently_discarding",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SilentlyDiscardingTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SilentlyDiscardingTest.php",
+      "source_file_sha256": "9fe4f8199d97c48273a322064184b12206d53ef1ed7cc0987f0aed4807cf3222"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_default_wallet_soft_delete",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_default_wallet_soft_delete",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SoftDeletesTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SoftDeletesTest.php",
+      "source_file_sha256": "fccbd6eb3a605749f5febf3b775492298978527e0accf1d27914a29561d65def"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_default_wallet_force_delete",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_default_wallet_force_delete",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SoftDeletesTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SoftDeletesTest.php",
+      "source_file_sha256": "fccbd6eb3a605749f5febf3b775492298978527e0accf1d27914a29561d65def"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transaction_delete",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transaction_delete",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SoftDeletesTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SoftDeletesTest.php",
+      "source_file_sha256": "fccbd6eb3a605749f5febf3b775492298978527e0accf1d27914a29561d65def"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transaction_delete_if_not_confirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transaction_delete_if_not_confirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SoftDeletesTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SoftDeletesTest.php",
+      "source_file_sha256": "fccbd6eb3a605749f5febf3b775492298978527e0accf1d27914a29561d65def"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transfer_delete",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transfer_delete",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SoftDeletesTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SoftDeletesTest.php",
+      "source_file_sha256": "fccbd6eb3a605749f5febf3b775492298978527e0accf1d27914a29561d65def"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transfer_delete_if_not_confirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\SoftDeletesTest::test_transfer_delete_if_not_confirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/SoftDeletesTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/SoftDeletesTest.php",
+      "source_file_sha256": "fccbd6eb3a605749f5febf3b775492298978527e0accf1d27914a29561d65def"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_basic_state_tracking",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_basic_state_tracking",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_state_tracking_sequence",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_state_tracking_sequence",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_rollback_clears_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_rollback_clears_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_reset_clears_all_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_reset_clears_all_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_no_state_leakage_between_separate_wallets",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_no_state_leakage_between_separate_wallets",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_snapshot_preserves_original_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_snapshot_preserves_original_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_custom_fields_supported",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_custom_fields_supported",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_empty_state_throws_on_missing_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_empty_state_throws_on_missing_uuid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_multiple_rollbacks_chain",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_multiple_rollbacks_chain",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateContextTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateContextTest.php",
+      "source_file_sha256": "d11fc0ad167a104cc1c06ca3f6ed776b8e130365a9265f528703370ca51a7036"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateTest::test_force_update",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateTest::test_force_update",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateTest.php",
+      "source_file_sha256": "aeb8f64507fdd34729bdfcb505f219b4c88cb4e399ed0a1350756dddf3c99de7"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateTest::test_transaction_rollback",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateTest::test_transaction_rollback",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateTest.php",
+      "source_file_sha256": "aeb8f64507fdd34729bdfcb505f219b4c88cb4e399ed0a1350756dddf3c99de7"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateTest::test_refresh_in_transaction",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateTest::test_refresh_in_transaction",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/StateTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/StateTest.php",
+      "source_file_sha256": "aeb8f64507fdd34729bdfcb505f219b4c88cb4e399ed0a1350756dddf3c99de7"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TaxTest::test_pay",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TaxTest::test_pay",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TaxTest.php",
+      "source_file_sha256": "5cd6aaf752102356a13f9f75e47709be5abc48f49665d7eb8cc7f1ad33e2ba85"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TaxTest::test_gift",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TaxTest::test_gift",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TaxTest.php",
+      "source_file_sha256": "5cd6aaf752102356a13f9f75e47709be5abc48f49665d7eb8cc7f1ad33e2ba85"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TaxTest::test_gift_fail",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TaxTest::test_gift_fail",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TaxTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TaxTest.php",
+      "source_file_sha256": "5cd6aaf752102356a13f9f75e47709be5abc48f49665d7eb8cc7f1ad33e2ba85"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionAmountFloatAccessorTest::test_transaction_amount_float_accessor",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionAmountFloatAccessorTest::test_transaction_amount_float_accessor",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TransactionAmountFloatAccessorTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TransactionAmountFloatAccessorTest.php",
+      "source_file_sha256": "d65ab3205c4b82535ab494148700636d05349e420309303787ae410f2e12a78b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_meta_account",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_meta_account",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_file_sha256": "10a996efd796b29562c242e117f23f8e82ad83c0c0e948db008fba9dc0fa1cc2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_transfer_meta",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_transfer_meta",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_file_sha256": "10a996efd796b29562c242e117f23f8e82ad83c0c0e948db008fba9dc0fa1cc2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_pagination",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_pagination",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_file_sha256": "10a996efd796b29562c242e117f23f8e82ad83c0c0e948db008fba9dc0fa1cc2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_pagination2",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\TransactionsFilterTest::test_pagination2",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/TransactionsFilterTest.php",
+      "source_file_sha256": "10a996efd796b29562c242e117f23f8e82ad83c0c0e948db008fba9dc0fa1cc2"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletExtensionTest::test_custom_attribute",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletExtensionTest::test_custom_attribute",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletExtensionTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletExtensionTest.php",
+      "source_file_sha256": "5e8646a1b2f25cda5aa1fd1fb39ecca6aad4d06c0afbf55011315b7966de9dd6"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletExtensionTest::test_transaction_money_attribute",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletExtensionTest::test_transaction_money_attribute",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletExtensionTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletExtensionTest.php",
+      "source_file_sha256": "5e8646a1b2f25cda5aa1fd1fb39ecca6aad4d06c0afbf55011315b7966de9dd6"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletExtensionTest::test_no_custom_attribute",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletExtensionTest::test_no_custom_attribute",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletExtensionTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletExtensionTest.php",
+      "source_file_sha256": "5e8646a1b2f25cda5aa1fd1fb39ecca6aad4d06c0afbf55011315b7966de9dd6"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_invalid_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_invalid_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_invalid_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_invalid_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_transfer",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_transfer",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_transfer_yourself",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_transfer_yourself",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_balance_is_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_balance_is_empty",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_confirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_confirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_mantissa",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_mantissa",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_update_transaction",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_update_transaction",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_math_rounding",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_math_rounding",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_ether",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_ether",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_bitcoin",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_bitcoin",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_big_float",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_big_float",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_bitcoin2",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletFloatTest::test_bitcoin2",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletFloatTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletFloatTest.php",
+      "source_file_sha256": "dc5f9481720c467a2e03f477f05361c1d1c8a9f1ae90dee2d14a4cd9d4459cfd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_invalid_deposit",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_invalid_deposit",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_invalid_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_invalid_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_find_user_by_exists_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_find_user_by_exists_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_is_empty_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_is_empty_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_insufficient_funds_withdraw",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_insufficient_funds_withdraw",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_transfer",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_transfer",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_transfer_wallet_not_exists",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_transfer_wallet_not_exists",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_transfer_yourself",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_transfer_yourself",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_is_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_is_empty",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_confirmed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_confirmed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_recalculate",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_recalculate",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_default_wallet_customize",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_default_wallet_customize",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_get_dynamic_default_slug",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_get_dynamic_default_slug",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_crash",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_crash",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_change_not_persisted",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_change_not_persisted",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_stored_balance_after_the_same_steps",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_stored_balance_after_the_same_steps",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_int_once_the_pending_state_is_cleared",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Domain\\WalletTest::test_balance_int_once_the_pending_state_is_cleared",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Domain/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Domain/WalletTest.php",
+      "source_file_sha256": "ed7a616af0cc9e52d1c13311227e6fdd1ac85caf3f758edf495321ef23971c69"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Expand\\WalletTest::test_add_method",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Expand\\WalletTest::test_add_method",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Expand/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Expand/WalletTest.php",
+      "source_file_sha256": "955f316a33706e6051f9df459dabff2c02e0134ca436537de654ac7c29aece5e"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_and_has",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_returns_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_returns_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_before_throws_for_missing_uuid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_after_throws_for_missing_uuid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_custom_state_fields",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_entries",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_captures_all_entries",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_restores_state",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_rollback_to_empty_snapshot",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_reset_clears_all",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_snapshot_after_reset_is_empty",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_multiple_snapshots_with_rollback_chaining",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Internal\\Service\\TransactionStateServiceTest::test_push_overwrites_same_uuid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Internal/Service/TransactionStateServiceTest.php",
+      "source_file_sha256": "555484d8c722a3ec394bec4fe3cefe84b5493d27ffa035499dca983131e21a04"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\AtomicServiceTest::test_block",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\AtomicServiceTest::test_block",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/AtomicServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/AtomicServiceTest.php",
+      "source_file_sha256": "62c000198d4936c07a495d2b1999ee0ea027294276d9fa5f78d9ca24c6d904c4"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\AtomicServiceTest::test_block_iter3",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\AtomicServiceTest::test_block_iter3",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/AtomicServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/AtomicServiceTest.php",
+      "source_file_sha256": "62c000198d4936c07a495d2b1999ee0ea027294276d9fa5f78d9ca24c6d904c4"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\AtomicServiceTest::test_rollback",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\AtomicServiceTest::test_rollback",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/AtomicServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/AtomicServiceTest.php",
+      "source_file_sha256": "62c000198d4936c07a495d2b1999ee0ea027294276d9fa5f78d9ca24c6d904c4"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_sync",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_sync",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/BookkeeperTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/BookkeeperTest.php",
+      "source_file_sha256": "471b18e1904046e8ea4d39b4245d5cc626ed4727e3717c21094654bf99907ff5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_amount",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_amount",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/BookkeeperTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/BookkeeperTest.php",
+      "source_file_sha256": "471b18e1904046e8ea4d39b4245d5cc626ed4727e3717c21094654bf99907ff5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_increase",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_increase",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/BookkeeperTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/BookkeeperTest.php",
+      "source_file_sha256": "471b18e1904046e8ea4d39b4245d5cc626ed4727e3717c21094654bf99907ff5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_multi_increase",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\BookkeeperTest::test_multi_increase",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/BookkeeperTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/BookkeeperTest.php",
+      "source_file_sha256": "471b18e1904046e8ea4d39b4245d5cc626ed4727e3717c21094654bf99907ff5"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\DatabaseTest::test_check_code",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\DatabaseTest::test_check_code",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/DatabaseTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/DatabaseTest.php",
+      "source_file_sha256": "0fce25090e1b5802ea7cb039f154052118356e5515176cf81566fa3687afcfcd"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\DeferrableTest::test_check_deferrable_provider",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\DeferrableTest::test_check_deferrable_provider",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/DeferrableTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/DeferrableTest.php",
+      "source_file_sha256": "49dfa1d56c08d4b18e8ab07950e83cd248e6cf12c460161696f88dce53cc4c6d"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p3",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/FormatterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/FormatterTest.php",
+      "source_file_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_float_value_d_p2",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/FormatterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/FormatterTest.php",
+      "source_file_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p3",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/FormatterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/FormatterTest.php",
+      "source_file_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\FormatterTest::test_int_value_d_p2",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/FormatterTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/FormatterTest.php",
+      "source_file_sha256": "f9dbbd35d2a02736a78a1ea95aea5776684c1dfaa921140cf05b9a17f137f287"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/JsonServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/JsonServiceTest.php",
+      "source_file_sha256": "5b8f55148b407d943befa52a34131a057347cba23bfde498bfe683ae9379f907"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/JsonServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/JsonServiceTest.php",
+      "source_file_sha256": "5b8f55148b407d943befa52a34131a057347cba23bfde498bfe683ae9379f907"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_block",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_block",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/LockServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/LockServiceTest.php",
+      "source_file_sha256": "72b80cf759e1ad7f246bc2532149ca0184d2fa2f2abb82286685c57f4b168dbf"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_lock_failed",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_lock_failed",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/LockServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/LockServiceTest.php",
+      "source_file_sha256": "72b80cf759e1ad7f246bc2532149ca0184d2fa2f2abb82286685c57f4b168dbf"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_lock_deep",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_lock_deep",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/LockServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/LockServiceTest.php",
+      "source_file_sha256": "72b80cf759e1ad7f246bc2532149ca0184d2fa2f2abb82286685c57f4b168dbf"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_in_transaction_lockable",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\LockServiceTest::test_in_transaction_lockable",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/LockServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/LockServiceTest.php",
+      "source_file_sha256": "72b80cf759e1ad7f246bc2532149ca0184d2fa2f2abb82286685c57f4b168dbf"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#0",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#1",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#2",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid#3",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs_invalid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_abs",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_compare",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_add",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_sub",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_div",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_mul",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_pow",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_ceil",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_floor",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\MathTest::test_round",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/MathTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/MathTest.php",
+      "source_file_sha256": "a6d425bf5b3c14ea1bc5624205bf6217ef59fbf22a175d4ed6d81a4baadbec3a"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/SingletonTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/SingletonTest.php",
+      "source_file_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/SingletonTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/SingletonTest.php",
+      "source_file_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/SingletonTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/SingletonTest.php",
+      "source_file_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/SingletonTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/SingletonTest.php",
+      "source_file_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/SingletonTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/SingletonTest.php",
+      "source_file_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/SingletonTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/SingletonTest.php",
+      "source_file_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\StorageTest::test_flush",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\StorageTest::test_flush",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/StorageTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/StorageTest.php",
+      "source_file_sha256": "e2a078e43278df29194c3d40188d773b9775d7039460ee8750fe538d634bff37"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\StorageTest::test_decorator",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\StorageTest::test_decorator",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/StorageTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/StorageTest.php",
+      "source_file_sha256": "e2a078e43278df29194c3d40188d773b9775d7039460ee8750fe538d634bff37"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\StorageTest::test_increase_decorator",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\StorageTest::test_increase_decorator",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/StorageTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/StorageTest.php",
+      "source_file_sha256": "e2a078e43278df29194c3d40188d773b9775d7039460ee8750fe538d634bff37"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\TransferServiceTest::test_update_status_by_ids_returns_false_for_empty_ids",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\TransferServiceTest::test_update_status_by_ids_returns_false_for_empty_ids",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/TransferServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/TransferServiceTest.php",
+      "source_file_sha256": "1a358b82716a1ee7195df0db4ac1abe6049561a73cfc9a1b270781bc27c86529"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\TransferServiceTest::test_update_status_by_ids_returns_false_when_transfer_count_mismatch",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\TransferServiceTest::test_update_status_by_ids_returns_false_when_transfer_count_mismatch",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/TransferServiceTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/TransferServiceTest.php",
+      "source_file_sha256": "1a358b82716a1ee7195df0db4ac1abe6049561a73cfc9a1b270781bc27c86529"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletConfigureTest::test_ignore_migrations",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletConfigureTest::test_ignore_migrations",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletConfigureTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletConfigureTest.php",
+      "source_file_sha256": "ce9c35eda934d2acca1c707300da5142ba2517c8bb001c25c2e8cffbf9bdabd6"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletRepositoryProjectionTest::test_update_balances_projects_extra_columns_for_batch",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletRepositoryProjectionTest::test_update_balances_projects_extra_columns_for_batch",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletRepositoryProjectionTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletRepositoryProjectionTest.php",
+      "source_file_sha256": "da82b51df56228b10ece0009019fa7c11ad67c8b78705133a1173e309ee8242b"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_find_by",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_find_by",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletTest.php",
+      "source_file_sha256": "7f718753b8557b4a7b5937a2e396f610bbed3ba2f52260cd0ed58c5ed3be8080"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_get_by_slug",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_get_by_slug",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletTest.php",
+      "source_file_sha256": "7f718753b8557b4a7b5937a2e396f610bbed3ba2f52260cd0ed58c5ed3be8080"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_get_by_id",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_get_by_id",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletTest.php",
+      "source_file_sha256": "7f718753b8557b4a7b5937a2e396f610bbed3ba2f52260cd0ed58c5ed3be8080"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_create_wallet_with_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_create_wallet_with_uuid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletTest.php",
+      "source_file_sha256": "7f718753b8557b4a7b5937a2e396f610bbed3ba2f52260cd0ed58c5ed3be8080"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_get_by_uuid",
+      "php_method_id": "Bavix\\Wallet\\Test\\Units\\Service\\WalletTest::test_get_by_uuid",
+      "source_file": "tools/php-oracle/.work/reference/tests/Units/Service/WalletTest.php",
+      "source_path": "tools/fixture-tape/portable/upstream/tests/Units/Service/WalletTest.php",
+      "source_file_sha256": "7f718753b8557b4a7b5937a2e396f610bbed3ba2f52260cd0ed58c5ed3be8080"
+    }
+  ]
+}

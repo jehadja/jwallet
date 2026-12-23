@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "status": "isolated_candidate54_actual_green_source_review_ready_not_adopted",
+  "summary": {
+    "native-lock-zero": {
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "actual_ids": [
+        "callback_failure_preserves_identity_and_releases_actual_until_lock",
+        "cancelled_callback_releases_without_waiting_for_lease_expiry",
+        "configured_capability_and_error_identity_cross_lazy_erasure_and_arc",
+        "database_until_release_uses_actual_default_day_expiration",
+        "discard_until_release_is_real_nolock_not_global_exclusion",
+        "failover_lock_keeps_the_selected_store_and_never_falls_back_to_another_lock",
+        "finite_only_custom_store_does_not_silently_fake_forever_capability",
+        "memory_until_release_retains_actual_owner_after_large_clock_advance",
+        "owner_exclusion_and_stale_release_preserve_successor",
+        "positive_lease_and_old_zero_rejection_remain_independent"
+      ]
+    },
+    "native-results": {
+      "passed": 27,
+      "failed": 0,
+      "ignored": 0,
+      "actual_ids": [
+        "actual_database_empty_batches_preserve_each_operation_result",
+        "actual_memory_empty_batches_preserve_each_operation_result",
+        "configured_batch_result_error_keeps_actual_payload_and_no_partial_write",
+        "configured_clear_error_retains_actual_payload",
+        "configured_finite_result_errors_keep_actual_payload_and_do_not_write",
+        "custom_clear_false_is_retained_and_legacy_flush_remains_usable",
+        "custom_delete_false_and_error_are_not_replaced_by_had_value_semantics",
+        "custom_finite_batch_result_false_and_actual_bulk_override_are_retained",
+        "custom_finite_single_result_false_and_actual_write_reach_repository",
+        "custom_legacy_empty_batch_override_remains_authoritative",
+        "custom_result_empty_batch_override_can_authoritatively_accept",
+        "database_absent_delete_is_success_but_old_forget_still_reports_absence",
+        "database_existing_delete_removes_actual_sql_value",
+        "database_zero_single_and_mixed_batch_return_success_for_absent_keys",
+        "declined_writes_and_clear_invalidate_actual_memoized_values",
+        "default_result_batch_delegates_legacy_batch_override_once",
+        "discard_batch_finite_write_returns_false_without_storing",
+        "discard_batch_forever_write_returns_false_without_storing",
+        "discard_clear_succeeds_and_legacy_flush_keeps_its_unit_contract",
+        "discard_delete_succeeds_while_legacy_forget_still_reports_absence",
+        "discard_empty_finite_batch_returns_false",
+        "discard_empty_forever_batch_returns_true",
+        "discard_empty_zero_batch_returns_true",
+        "discard_single_finite_write_returns_false_without_storing",
+        "discard_single_forever_write_returns_false_without_storing",
+        "failover_preserves_false_and_only_retries_actual_result_errors",
+        "zero_batch_visits_all_keys_after_false_and_honors_selected_delete_override"
+      ]
+    },
+    "native-memory-sqlite-custom": {
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "actual_ids": [
+        "actual_custom_batch_override_is_used_once_and_retains_false",
+        "batch_serialization_finishes_before_any_store_write",
+        "configured_error_retains_actual_error_payload",
+        "configured_single_forever_retains_false_prefix_and_encoded_value",
+        "database_forever_single_and_batch_use_actual_ten_year_sql_expiration",
+        "default_batch_forwards_every_key_to_actual_forever_even_after_false",
+        "failover_retries_errors_and_memory_has_no_expiry",
+        "finite_and_zero_ttl_apis_remain_unchanged",
+        "forever_invalidates_actual_memoized_miss_and_cached_value",
+        "memory_batch_forever_retains_values_and_finite_replacement_expiry_is_removed",
+        "memory_forever_retains_value_after_controlled_ten_year_advance",
+        "ordinary_false_is_not_an_error_and_does_not_fail_over"
+      ]
+    },
+    "native-redis": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "actual_ids": [
+        "actual_redis_forever_single_batch_and_overwrite_remove_px"
+      ]
+    },
+    "native-results-redis": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "actual_ids": [
+        "actual_redis_empty_batches_preserve_each_operation_result"
+      ]
+    },
+    "native-lock-zero-redis": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "actual_ids": [
+        "actual_redis_cancelled_callback_releases_verified_nonexpiring_lease",
+        "actual_redis_owner_exclusion_and_stale_release_keep_successor",
+        "actual_redis_until_lock_has_no_px_and_matches_actual_owner"
+      ]
+    }
+  },
+  "new13": {
+    "passed": 13,
+    "failed": 0,
+    "ignored": 0
+  },
+  "old41": {
+    "passed": 41,
+    "failed": 0,
+    "ignored": 0
+  },
+  "source_guard_entries": 2351,
+  "before_after_and_current_exact": true,
+  "current_Root_before_after_equal": true,
+  "archive_reconstruction": {
+    "packages": {
+      "laravel-rust": {
+        "path": "/private/tmp/jwallet-lock-zero/archives/laravel-rust-0.2.0.crate",
+        "sha256": "b0055cdf3fe891b3b74e60b7c5aad4964dbe264320c6a6bf88e248718f42d33f"
+      },
+      "laravel-rust-cache": {
+        "path": "/private/tmp/jwallet-lock-zero/archives/laravel-rust-cache-0.2.0.crate",
+        "sha256": "b798ef2f522849597d97cd1e9a981fa8de61f35bcce22aaa191f8b5a687b58de"
+      }
+    },
+    "original_members": 397,
+    "final_members": 397,
+    "modified_paths": [
+      "laravel-rust-0.2.0/src/cache/database.rs",
+      "laravel-rust-cache-0.2.0/src/cache/failover.rs",
+      "laravel-rust-cache-0.2.0/src/cache/lazy.rs",
+      "laravel-rust-cache-0.2.0/src/cache/lock.rs",
+      "laravel-rust-cache-0.2.0/src/cache/memory.rs",
+      "laravel-rust-cache-0.2.0/src/cache/redis.rs",
+      "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "laravel-rust-cache-0.2.0/src/cache/store.rs"
+    ],
+    "all_original_lines_preserved": true,
+    "final_patch_sha256": "4f4207769a266898f243982a0cd76a292fe56c4c7a38e89405581f2486c8b3dd",
+    "reconstructs_all397_files_exact": true,
+    "predecessor7file_policy_sha256": "702268848f65c84ec0fd29b7dcbc636b9e71d466337c2d9ef215fa9f14a5284e"
+  },
+  "baseline": {
+    "review_sha256": "484b6b51c7564ce365e79b546668880213b98ddc1f21a318f1cb42adcfe3a1f4",
+    "dictionary_sha256": "bfca191a61769fb080e66d3ac25104d8d4c0ac4144ab930eb9cf925908cb8b3b",
+    "new13": {
+      "passed": 8,
+      "failed": 5
+    },
+    "old41_passed": 41,
+    "actual_failures": [
+      "DBdelta1vs86400",
+      "memoryownerexpires",
+      "finiteonlycustomwrongOk",
+      "RedisPTTL999vs-1 twice"
+    ],
+    "unchanged_tests": true
+  },
+  "guard_and_runtime": {
+    "actual_Rust": "1.99.0 -vV retained",
+    "captures": [
+      {
+        "label": "rustc",
+        "argv": [
+          "rustc",
+          "+1.99.0",
+          "-vV"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "237cb101f5034c19820e6c27e6194863f201372390a2834b4d8b6c3a7b1b1e94",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 120,
+        "term_grace_seconds": 0.5,
+        "pid": 46148,
+        "owned_pgid": 46148,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "352d6857968e80a6357a926ac685b9b07f77c479aaafde33e73a53945e802909",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "cargo",
+        "argv": [
+          "cargo",
+          "+1.99.0",
+          "-vV"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "237cb101f5034c19820e6c27e6194863f201372390a2834b4d8b6c3a7b1b1e94",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 120,
+        "term_grace_seconds": 0.5,
+        "pid": 46157,
+        "owned_pgid": 46157,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "f03e92330ed4c5712317026900bc9c9736367c977d662c198223e01bcdd82850",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "build",
+        "argv": [
+          "cargo",
+          "+1.99.0",
+          "test",
+          "--offline",
+          "--locked",
+          "--manifest-path",
+          "/private/tmp/jwallet-lock-zero/Cargo.toml",
+          "--tests",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "237cb101f5034c19820e6c27e6194863f201372390a2834b4d8b6c3a7b1b1e94",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 900,
+        "term_grace_seconds": 0.5,
+        "pid": 46164,
+        "owned_pgid": 46164,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "347419a7ff0c18f8a0ac120441605307b38277cafda1fa00990bb53897dce28d",
+        "stderr_sha256": "7e440cbc832c928f720a862d2abe538841f5f7c60e75c0adb53ef5a7612c9f21"
+      },
+      {
+        "label": "native-lock-zero",
+        "argv": [
+          "/private/tmp/jwallet-lock-zero/target/debug/deps/lock_zero-e2ef9df4d0c39ca0",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "237cb101f5034c19820e6c27e6194863f201372390a2834b4d8b6c3a7b1b1e94",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 45,
+        "term_grace_seconds": 0.5,
+        "pid": 47190,
+        "owned_pgid": 47190,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "47496d1419abad201b05848b941d6afa0183d347fcd30e6a4bc6b8408f8c496d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "native-results",
+        "argv": [
+          "/private/tmp/jwallet-lock-zero/target/debug/deps/results-ed50673f6ecae7e6",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "237cb101f5034c19820e6c27e6194863f201372390a2834b4d8b6c3a7b1b1e94",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 45,
+        "term_grace_seconds": 0.5,
+        "pid": 47203,
+        "owned_pgid": 47203,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "c85ec2dc940208aa2f9066c883b4175b5daabca503cf21ea5216f6174b04a3b2",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "native-memory-sqlite-custom",
+        "argv": [
+          "/private/tmp/jwallet-lock-zero/target/debug/deps/forever-89869dbfa5642757",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "237cb101f5034c19820e6c27e6194863f201372390a2834b4d8b6c3a7b1b1e94",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 45,
+        "term_grace_seconds": 0.5,
+        "pid": 47248,
+        "owned_pgid": 47248,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "53d13a653ca63970f778bedfe3580ca3f313e0ecc1c5d1015d0040f745d6a253",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "native-redis",
+        "argv": [
+          "/private/tmp/jwallet-lock-zero/target/debug/deps/redis-0fc59080e5a3b2db",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "702f7703519dd3cc5c8d83a69f215508b717661b079aad0cf6114339cbc5d6cd",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 45,
+        "term_grace_seconds": 0.5,
+        "pid": 47291,
+        "owned_pgid": 47291,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "253d6e02bdbd132973d03503e60f087587d9d1e8459d37f0e0343436e1138dfe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "native-results-redis",
+        "argv": [
+          "/private/tmp/jwallet-lock-zero/target/debug/deps/results_redis-9b749b72f3ae27bb",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "702f7703519dd3cc5c8d83a69f215508b717661b079aad0cf6114339cbc5d6cd",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 45,
+        "term_grace_seconds": 0.5,
+        "pid": 47333,
+        "owned_pgid": 47333,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "545b1c090b01e4051a937d057094f0aa4aa3d903ae6e578e09790e9677ce44d6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "native-lock-zero-redis",
+        "argv": [
+          "/private/tmp/jwallet-lock-zero/target/debug/deps/lock_zero_redis-144fa163182734d4",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "cwd": "/private/tmp/jwallet-lock-zero",
+        "effective_env_sha256": "702f7703519dd3cc5c8d83a69f215508b717661b079aad0cf6114339cbc5d6cd",
+        "spawned": true,
+        "timed_out": false,
+        "exit_code": 0,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "timeout_seconds": 45,
+        "term_grace_seconds": 0.5,
+        "pid": 47437,
+        "owned_pgid": 47437,
+        "start_new_session": true,
+        "owned_group_members_after": [],
+        "surviving_live_members": [],
+        "descendant_reaping_qualification": "Only direct Popen child waited/reaped; non-child statuses observed, not waitpid-reaped.",
+        "stdout_sha256": "727091225e5910aeb1824014cd4c84a798abee7cbdabbfec26dd646179d49f7c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "binary_bindings": {
+      "lock_zero_redis": {
+        "path": "/private/tmp/jwallet-lock-zero/target/debug/deps/lock_zero_redis-144fa163182734d4",
+        "sha256": "bb9b9f436bdc63874b7ca61a8bc108d6943b56fa873167c91579407b913e57fe"
+      },
+      "redis": {
+        "path": "/private/tmp/jwallet-lock-zero/target/debug/deps/redis-0fc59080e5a3b2db",
+        "sha256": "ebecf95d6fb7aaab8496c79936d0274c1ea2cce24e6233077c7d47b8ccbe49be"
+      },
+      "forever": {
+        "path": "/private/tmp/jwallet-lock-zero/target/debug/deps/forever-89869dbfa5642757",
+        "sha256": "5207c058302f7096f9daedf35e60f47d2b151737cb16b9d272ee701af2150cdf"
+      },
+      "results": {
+        "path": "/private/tmp/jwallet-lock-zero/target/debug/deps/results-ed50673f6ecae7e6",
+        "sha256": "127f00ab270371ce4fd0090bea17c5fc0fc89ff148b0376d20dba001b4eb01ca"
+      },
+      "results_redis": {
+        "path": "/private/tmp/jwallet-lock-zero/target/debug/deps/results_redis-9b749b72f3ae27bb",
+        "sha256": "6ca6a5904c82f44cde0d7a16b10b3c972dd588ff1a5c4ca45796d885707cac60"
+      },
+      "lock_zero": {
+        "path": "/private/tmp/jwallet-lock-zero/target/debug/deps/lock_zero-e2ef9df4d0c39ca0",
+        "sha256": "fe20187fa5174f79d11b9a6bb12c42324aceaac825c231b390f0d2ad72db0b6c"
+      }
+    },
+    "owned_registry_subset_matches_currentRoot": 404,
+    "redis_owned": {
+      "argv": [
+        "/Users/Shared/DBngin/redis/7.0.0/bin/redis-server",
+        "--bind",
+        "127.0.0.1",
+        "--port",
+        "51809",
+        "--protected-mode",
+        "yes",
+        "--daemonize",
+        "no",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+        "--dir",
+        "/private/tmp/jwallet-lock-zero/green-v1/redis-owned"
+      ],
+      "pid": 47290,
+      "binary_sha256": "309230921c93e18ec9f37d5646cef5a320c64d1a113cd13eb043f1ddb2ae40ca",
+      "actual_info": "# Server\r\nredis_version:7.0.0\r\nredis_git_sha1:00000000\r\nredis_git_dirty:0\r\nredis_build_id:fa9ffba7836907da\r\nredis_mode:standalone\r\nos:Darwin 25.5.0 arm64\r\narch_bits:64\r\nmonotonic_clock:POSIX clock_gettime\r\nmultiplexing_api:kqueue\r\natomicvar_api:c11-builtin\r\ngcc_version:4.2.1\r\nprocess_id:47290\r\nprocess_supervised:no\r\nrun_id:47f113a5b1ced820b73a7143eefa91e28af68314\r\ntcp_port:51809\r\nserver_time_usec:1796699801157225\r\nuptime_in_seconds:0\r\nuptime_in_days:0\r\nhz:10\r\nconfigured_hz:10\r\nlru_clock:1537689\r\nexecutable:/Users/Shared/DBngin/redis/7.0.0/bin/redis-server\r\nconfig_file:\r\nio_threads_active:0\r\n"
+    },
+    "redis_cleanup": {
+      "owned_pid": 47290,
+      "returncode": 0,
+      "reaped": true
+    }
+  },
+  "qualifications": [
+    "New native cache/lock compatibility capability only; no Root vendor adoption, wallet primary/parity credit, formatter/Clippy or broader backend claim.",
+    "Memory cancellation alone2s cannot establish perpetual lease; separate actual clockadvance and RedisPTTL-1 prove no-expiry. Successful green Redis cancellation verifies original nonexpiringlease before drop and actual successorowner after release.",
+    "DB until-release policy uses86400seconds, not mathematical infinity. Native outerTX/zero marker/reentrancy behavior remains outside these direct controls.",
+    "Historical root.lock.before36731\u2026 is a prior graph receipt; current Root5b414\u2026 was separately observed identical before/after green. All selected404 registry IDs/checksums match actual currentRoot.",
+    "Only original-archive8path additivepatch; original SDKDB13 unchanged. Parentcache-v2 and baseline packets retained, Root source change/release boundaries explicit."
+  ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/commerce/min-max-tax/test_pay_maximal_tax/capture/phpunit.xml" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.124704">
+    <testsuite name="Fixture replay" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.124704">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\MinTaxTest" file="tools/fixture-tape/evidence/commerce/min-max-tax/test_pay_maximal_tax/capture/MinTaxTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.124704">
+        <testcase name="test_pay_maximal_tax" file="tools/fixture-tape/evidence/commerce/min-max-tax/test_pay_maximal_tax/capture/MinTaxTest.php" line="59" class="Bavix\Wallet\Test\Units\Domain\MinTaxTest" classname="Bavix.Wallet.Test.Units.Domain.MinTaxTest" assertions="10" time="0.124704"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

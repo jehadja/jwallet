@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "approved_bounded_combined_cache_forever_and_result_capabilities; no_root_adoption_or_full_cache_matrix_claim",
+  "bindings": {
+    "/private/tmp/jwallet-cache-results/handoff.json": "90e177475af3880109a7e9e6e8a28efdd66bec6c0955773ebf51ff980251e791",
+    "/private/tmp/jwallet-cache-results/final.patch": "db859dadf5662c21d2f1c73359f33812e98a0b165db3781144e73ae699f79cbd",
+    "/private/tmp/jwallet-cache-results/parent-forever-pins.json": "dc87a1412df15a949bab51ae693fad09aa1ebf45e2bcae813865ed08f861d2e7",
+    "/private/tmp/jwallet-cache-results/provenance.json": "2efe0b6ca7519c63cac509cb44630fad7aed3f7f4d67dc222dce53c1da29b15b",
+    "/private/tmp/jwallet-cache-results/builtin-empty-baseline/result.json": "6de4bfc72c7a4718077f5d47543617a3cce97de0421ef71ec0e29c08d5622332",
+    "/private/tmp/jwallet-cache-results/green-v1/result.json": "20caa2e7da3ddf255bdfc0e7048616ff6755076b23089731b8012c934c1a2915",
+    "docs/analysis/storage-ttl-reference/review-v2.json": "ef6787f7626eff77ba5572c18c2faf168da92e18eddcb5843f574be5fb594f1f",
+    "docs/analysis/cache-results-baseline-source-review.json": "ef34733cf540ecf8e36e218df6569c9f900c8fa58902e99ad047ca8c6b05d6e8"
+  },
+  "final_source_files": [
+    {
+      "path": "laravel-rust-0.2.0/src/cache/database.rs",
+      "before_sha256": "b54308ad8f452415342cf2dbb991fd3d6f83871e97d0dd363c48af9436f4c1fe",
+      "after_sha256": "7f6fa306cf54dea7b93467d791d04bdc2dc9c7c07ec17845725339c370a79210",
+      "original_lines_unchanged": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/failover.rs",
+      "before_sha256": "ac6ae1aa984c7dba62c3319156ceaf9454ff2283e196121e5dda8d19fea3a0d6",
+      "after_sha256": "3d4b3719738ab42c64073f28bd49d38bfc7aa5e77771e053b974bd23c3119530",
+      "original_lines_unchanged": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/lazy.rs",
+      "before_sha256": "7f0c17226d01baeaae7127388ca05d1b28c46e05e33ebf43675a98bbbd2ec0af",
+      "after_sha256": "975086ca90d3c4df8a7f330daab41de8b6936e4827ed129ddd29bc55d070bc96",
+      "original_lines_unchanged": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/memory.rs",
+      "before_sha256": "d03864bd968b4df5ac75ac9fe8f7900eb4fd255c5f78f4b492c5fbe38255fcf0",
+      "after_sha256": "776b7380b91ee6f8fcf628467cec6c2057ee65991be1431236849e19e1b11927",
+      "original_lines_unchanged": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/redis.rs",
+      "before_sha256": "8e9f8761055f01e7f13e27b7308371973b9b266519c4ddf953974c37338f1eff",
+      "after_sha256": "bec4f89cb3c979619e64cc19bd2a5352bf4d75037ee70dfa44123dd780726a8d",
+      "original_lines_unchanged": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "before_sha256": "a4e91b52c6156257f890586c80ca95d62d896b9f37780f2d9d9f18a2bc1e4818",
+      "after_sha256": "551198d33f212ed8420355bc9cf2dd8c1a67a745bb994a0b71d09d8478de22ed",
+      "original_lines_unchanged": true
+    },
+    {
+      "path": "laravel-rust-cache-0.2.0/src/cache/store.rs",
+      "before_sha256": "36d8fb0997fc3eaa9d7f0d319dab10a6608ac59343242a540566fa79b533161e",
+      "after_sha256": "138f6113fe8a68432a933589dd8ac759a2933029ba088506845600436107a021",
+      "original_lines_unchanged": true
+    }
+  ],
+  "independent_verification": {
+    "artifact_hashes": 167,
+    "named_source_pins": 21,
+    "mismatches": 0,
+    "changed_source_files": 7,
+    "every_original_line_and_existing_finite_forget_flush_body_preserved": true,
+    "full_original_archive_files": {
+      "laravel-rust-cache0.2.0": 18,
+      "laravel-rust0.2.0": 379
+    },
+    "root_checksum_registry_subset": 404,
+    "immutable_forever_parent_files_rehashed": 282,
+    "parent_handoff_sha256": "80ab2682ce323da8831b2a310a06e44e5fbc63997a34392aa034a96cb98f21d6",
+    "expanded_baseline_guard_files": 2349,
+    "green_guard_files": 2349,
+    "all_epochs_pre_equals_post": true,
+    "green_current_guard_and_four_native_executables_rehashed": true,
+    "root_Cargo_lock_unchanged": true,
+    "expanded_actual_baseline": {
+      "new_local_pass": 7,
+      "new_local_behavior_fail": 20,
+      "new_redis_empty_fail": 1,
+      "prior_forever_local_pass": 12,
+      "prior_forever_redis_pass": 1,
+      "ignored": 0,
+      "exit_sequence": [
+        0,
+        0,
+        0,
+        101,
+        0,
+        0,
+        101
+      ]
+    },
+    "actual_green": {
+      "new_local_pass": 27,
+      "new_redis_empty_pass": 1,
+      "prior_forever_local_pass": 12,
+      "prior_forever_redis_pass": 1,
+      "total_pass": 41,
+      "failed": 0,
+      "ignored": 0,
+      "exit_sequence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "toolchain": "actualRust1.99.0; offline/locked native build"
+    },
+    "raw_integrity": "All recorded capture stdout/stderr hashes verified; children spawned in owned sessions, reaped, not timed out, no live members. Expanded baseline and green actual native names/results parsed; all four test files agree byte-for-byte across these epochs.",
+    "owned_redis": "Each actual epoch retains INFO-owned PID and cleanup returncode0/reaped; final ownedPID73397. No shared Redis service or BA runtime jobs.",
+    "testfirst": "Initial13 controls before API, clear-error14 before runtime, then source-backed discard/empty/builtin controls appended before their actual wrong-behavior captures. Initial E0283 expected-string inference is excluded setup, not behavior red. Historical14 source-ready remains historical and is not relabeled final."
+  },
+  "semantic_findings": [
+    "Actual selected custom single/batch write results, deletion and clear bool/errors survive Store->Arc->erased->lazy->failover->Repository. Compatibility defaults invoke existing finite put/put_many/forget/flush, preserving legacy custom batch once. New bool-capable custom overrides remain authoritative even for empty batch.",
+    "Zero single routes delete before serialization; zero batch executes delete on every key after false and aggregates without short-circuiting callbacks; errors terminate. False successful writes/clear invalidate actual request memo just as successful true does. Raw custom sentinel payload identity is tested for finite single/batch/delete/clear errors.",
+    "Database delete calls actual native forget SQL then returns true including absent; old forget remains false when absent. Existing SQL row deletion, mixed present/absent zero batch and exact bool boundaries are actual controls.",
+    "Pinned NullStore maps explicitly to Discard result methods: finite single and finite batch false (including empty); forever single/nonempty batch false, empty forever batch true; delete/clear true. Existing native forget false/unit writes/flush are preserved. These are new v2 controls, not retroactive claims about the earlier13 forever controls.",
+    "Memory, Redis and database finite empty result batches return false in backend-specific overrides; empty forever/zero batch true. Repository does not globally override custom empty-batch acceptance. Actual SQLite/memory/ownedRedis controls and custom legacy/new empty overrides pass.",
+    "Forever retention remains actual memory expires_at=None, Redis SET without PX/PTTL-1, database finite315360000seconds. Existing fixed12+1 controls pass in the combined candidate. No DurationMAX approximation or cache-driver inference."
+  ],
+  "source_references": {
+    "pinned_wallet": "laravel-wallet/src/Internal/Service/StorageService.php20-36,124-132",
+    "pinned_cache_repository": "tools/php-oracle/.work/reference/vendor/laravel/framework/src/Illuminate/Cache/Repository.php368,417,449,818,855",
+    "pinned_null": "tools/php-oracle/.work/reference/vendor/laravel/framework/src/Illuminate/Cache/NullStore.php31,67,131,141",
+    "pinned_default_batch": "tools/php-oracle/.work/reference/vendor/laravel/framework/src/Illuminate/Cache/RetrievesMultipleKeys.php42-54",
+    "pinned_redis_batch": "tools/php-oracle/.work/reference/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php195-260",
+    "pinned_database": "tools/php-oracle/.work/reference/vendor/laravel/framework/src/Illuminate/Cache/DatabaseStore.php189,329,447"
+  },
+  "limits_and_next_integration": [
+    "Approval covers the exact isolated source files and41 actual local controls. Root combined cache/facade policy/provenance installation, formatting/Clippy and Jwallet consumer tests remain separate; no adoption was performed here.",
+    "Jwallet consumers must use Repository.delete for explicit forget and zero TTL, result finite/batch APIs for sync, forever APIs for nullable TTL and clear_with_result for flush. Merely adopting SDK files does not execute those consumers.",
+    "Generic batch zero serializes values before deletion following retained native SDK policy; PHP generic serializer-evaluation timing is not claimed. Wallet rounded strings cannot trigger that distinction.",
+    "Positive nonempty database writes retain native Result<()> SQL-success mapping to true; this packet does not prove every driver-specific PHP affected-row boolean for unchanged upserts. Only SQLite/custom/memory/ownedRedis tested, not PostgreSQL/MySQL/MariaDB cache coverage.",
+    "No default finite-only custom unsupported-forever control or full framework-cache feature claim. No PHP/null increment/lock API widening, original-case/match credit, registry edits, root SDK13 edits or hidden changes to the earlier parent packet."
+  ],
+  "blockers_for_reviewed_bounded_capability": []
+}

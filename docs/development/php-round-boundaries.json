@@ -1,0 +1,1931 @@
+{
+    "scope": "Read-only pinned PHP round characterization, no Rust/primary/matched coverage",
+    "runtime": {
+        "php": "8.3.27",
+        "int_bytes": 8,
+        "precision": "14",
+        "serialize_precision": "-1",
+        "LC_NUMERIC": "C",
+        "calculator": "Brick\\Math\\Internal\\Calculator\\GmpCalculator"
+    },
+    "source_hashes": {
+        "src/Internal/Service/MathService.php": "daf03f41e70c0354b16538392cc1f700535535bfa6b0087a79c96de53db9312b",
+        "vendor/brick/math/src/BigDecimal.php": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c",
+        "vendor/brick/math/src/BigNumber.php": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049",
+        "vendor/brick/math/src/Internal/DecimalHelper.php": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016",
+        "vendor/brick/math/src/Internal/Calculator.php": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655",
+        "vendor/brick/math/src/Internal/Calculator/NativeCalculator.php": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a",
+        "vendor/brick/math/src/Internal/Calculator/GmpCalculator.php": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420",
+        "vendor/brick/math/src/Internal/CalculatorRegistry.php": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088",
+        "vendor/brick/math/src/RoundingMode.php": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d",
+        "vendor/brick/math/src/Internal/Safe.php": "26100429b186305ee9143f0b45c36168c1a7d039099dff13f5ab1a9ca2e32ccf",
+        "vendor/brick/math/src/Exception/IntegerOverflowException.php": "d4264eb4bc039baa7cb8a4aa62c8928c85ff947e9823532095e156d87392455b",
+        "vendor/brick/math/src/Exception/InvalidArgumentException.php": "c25c58c48379436ce704ea28cc3c5cff5f853ed5e2b439e639d198ed7bdfddf9"
+    },
+    "source_files_verified_before_after": 432,
+    "brick_math_files_verified_before_after": 27,
+    "brick_math_source_manifest_sha256": "3f6f19f5799f7277736b92b26c0b81397b4c1d2a4656afbd5f2e5e75cab61da5",
+    "brick_math_reference": "2effe05d2177c451b86c6a073196a4034c02f211",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "case_count": 95,
+    "cases": [
+        {
+            "id": "primary_native_positive",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "35458"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35458"
+            }
+        },
+        {
+            "id": "primary_scaled_integral_text",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "35458.00000000"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35458"
+            }
+        },
+        {
+            "id": "primary_positive_float_epsilon",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "40e15040000035b0",
+                    "php_string_cast": "35458.0000001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35458"
+            }
+        },
+        {
+            "id": "primary_positive_float_point4",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "40e1504ccccccccd",
+                    "php_string_cast": "35458.4"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35458"
+            }
+        },
+        {
+            "id": "primary_positive_float_point5",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "40e1505000000000",
+                    "php_string_cast": "35458.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35459"
+            }
+        },
+        {
+            "id": "primary_positive_float_point6",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "40e1505333333333",
+                    "php_string_cast": "35458.6"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35459"
+            }
+        },
+        {
+            "id": "primary_positive_high_precision_text",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "35458.1485207464760293448564751702377579632773756221209731837301291644"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "35458"
+            }
+        },
+        {
+            "id": "primary_native_negative",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-35458"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-35458"
+            }
+        },
+        {
+            "id": "primary_negative_float_epsilon",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c0e15040000035b0",
+                    "php_string_cast": "-35458.0000001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-35458"
+            }
+        },
+        {
+            "id": "primary_negative_float_point4",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c0e1504ccccccccd",
+                    "php_string_cast": "-35458.4"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-35458"
+            }
+        },
+        {
+            "id": "primary_negative_float_point5",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c0e1505000000000",
+                    "php_string_cast": "-35458.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-35459"
+            }
+        },
+        {
+            "id": "primary_negative_float_point6",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c0e1505333333333",
+                    "php_string_cast": "-35458.6"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-35459"
+            }
+        },
+        {
+            "id": "primary_negative_high_precision_text",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-35458.1485207464760293448564751702377579632773756221209731837301291644"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-35458"
+            }
+        },
+        {
+            "id": "native_zero",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "native_max_exact",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "9223372036854775807"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "9223372036854775807"
+            }
+        },
+        {
+            "id": "native_min_exact",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-9223372036854775808"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-9223372036854775808"
+            }
+        },
+        {
+            "id": "positive_half_even_neighbor",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "3"
+            }
+        },
+        {
+            "id": "negative_half_even_neighbor",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-3"
+            }
+        },
+        {
+            "id": "positive_half_odd_neighbor",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2"
+            }
+        },
+        {
+            "id": "negative_half_odd_neighbor",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-2"
+            }
+        },
+        {
+            "id": "positive_half_below_one",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": ".5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "negative_half_below_one",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1"
+            }
+        },
+        {
+            "id": "positive_below_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": ".499999999999999999999"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "negative_below_half_unsigned_zero",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-.499999999999999999999"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "positive_above_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": ".500000000000000000001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "negative_above_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-.500000000000000000001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1"
+            }
+        },
+        {
+            "id": "positive_scale2_below_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2349"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.23"
+            }
+        },
+        {
+            "id": "positive_scale2_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2350"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.24"
+            }
+        },
+        {
+            "id": "negative_scale2_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.2350"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.24"
+            }
+        },
+        {
+            "id": "negative_scale2_below_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.2349"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.23"
+            }
+        },
+        {
+            "id": "positive_scale2_above_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2351"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.24"
+            }
+        },
+        {
+            "id": "negative_scale2_above_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.2351"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.24"
+            }
+        },
+        {
+            "id": "positive_carry_scale2",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "9.995"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "10.00"
+            }
+        },
+        {
+            "id": "negative_carry_scale2",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-9.995"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-10.00"
+            }
+        },
+        {
+            "id": "scale2_positive_padding",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.20"
+            }
+        },
+        {
+            "id": "scale2_negative_padding",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.20"
+            }
+        },
+        {
+            "id": "scale2_zero_padding",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.0000"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "same_scale_positive_one_shortcut",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 4,
+            "effective_precision": 4,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2300"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.2300"
+            }
+        },
+        {
+            "id": "explicit_zero_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 0,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "3"
+            }
+        },
+        {
+            "id": "unbounded_1100_digit_positive_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "unbounded_1100_digit_negative_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "unbounded_native_max_fraction_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "9223372036854775807.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "9223372036854775808"
+            }
+        },
+        {
+            "id": "unbounded_native_min_fraction_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-9223372036854775808.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-9223372036854775809"
+            }
+        },
+        {
+            "id": "native_min_precision2_padding",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-9223372036854775808"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-9223372036854775808.00"
+            }
+        },
+        {
+            "id": "positive_exponent_beyond1000",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e1001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00"
+            }
+        },
+        {
+            "id": "tiny_positive_scale1001_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 1001,
+            "effective_precision": 1001,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "5e-1002"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            }
+        },
+        {
+            "id": "tiny_negative_scale1001_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 1001,
+            "effective_precision": 1001,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-5e-1002"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            }
+        },
+        {
+            "id": "long_fraction_precision1001",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 1001,
+            "effective_precision": 1001,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222225"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222223"
+            }
+        },
+        {
+            "id": "float_half_erased_by_binary_naive_scaling",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff0147ae147ae14",
+                    "php_string_cast": "1.005"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.01"
+            }
+        },
+        {
+            "id": "float_precision2_2675",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4005666666666666",
+                    "php_string_cast": "2.675"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2.68"
+            }
+        },
+        {
+            "id": "float_precision2_negative2675",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c005666666666666",
+                    "php_string_cast": "-2.675"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-2.68"
+            }
+        },
+        {
+            "id": "float_binary_expression_point2_plus_point105",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3fd3851eb851eb85",
+                    "php_string_cast": "0.305"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.31"
+            }
+        },
+        {
+            "id": "float_positive_below_half_p14_becomes_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3fdfffffffffffee",
+                    "php_string_cast": "0.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "float_negative_below_half_p14_becomes_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "bfdfffffffffffee",
+                    "php_string_cast": "-0.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1"
+            }
+        },
+        {
+            "id": "float_positive2_below_half_p14_becomes_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "4003ffffffffffe9",
+                    "php_string_cast": "2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "3"
+            }
+        },
+        {
+            "id": "float_negative2_below_half_p14_becomes_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "c003ffffffffffe9",
+                    "php_string_cast": "-2.5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-3"
+            }
+        },
+        {
+            "id": "float_long_precision14",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 13,
+            "effective_precision": 13,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff3c0ca428c59fb",
+                    "php_string_cast": "1.2345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.2345678901235"
+            }
+        },
+        {
+            "id": "float_scientific_positive_exact_padding",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 8,
+            "effective_precision": 8,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3e7ad7f29abcaf48",
+                    "php_string_cast": "1.0E-7"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000010"
+            }
+        },
+        {
+            "id": "float_scientific_negative_exact_padding",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 8,
+            "effective_precision": 8,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "be7ad7f29abcaf48",
+                    "php_string_cast": "-1.0E-7"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.00000010"
+            }
+        },
+        {
+            "id": "float_subnormal_positive_precision336",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 336,
+            "effective_precision": 336,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000001",
+                    "php_string_cast": "4.9406564584125E-324"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004940656458413"
+            }
+        },
+        {
+            "id": "float_subnormal_negative_precision336",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 336,
+            "effective_precision": 336,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000001",
+                    "php_string_cast": "-4.9406564584125E-324"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004940656458413"
+            }
+        },
+        {
+            "id": "float_max_finite",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7fefffffffffffff",
+                    "php_string_cast": "1.7976931348623E+308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "179769313486230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_negative_zero_precision2",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "php_string_cast": "-0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "terminating_rational_positive_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/8"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.13"
+            }
+        },
+        {
+            "id": "terminating_rational_negative_half",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1/8"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.13"
+            }
+        },
+        {
+            "id": "terminating_rational_integral",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "8/2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "4.00"
+            }
+        },
+        {
+            "id": "rational_zero",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0/3"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "rational_nonterminating_base_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "rational_zero_denominator_base_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The denominator of a rational number must not be zero.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "constructor_scale2_default_precision",
+            "method": "round",
+            "constructor_scale": 2,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "constructor_scale2_explicit_precision",
+            "method": "round",
+            "constructor_scale": 2,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.24"
+            }
+        },
+        {
+            "id": "constructor_negative_ignored",
+            "method": "round",
+            "constructor_scale": -7,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "constructor_max_ignored",
+            "method": "round",
+            "constructor_scale": 9223372036854775807,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "valid_negative_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": -1,
+            "effective_precision": -1,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\InvalidArgumentException",
+                "message": "The scale must not be negative.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "valid_min_native_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": -9223372036854775808,
+            "effective_precision": -9223372036854775808,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\InvalidArgumentException",
+                "message": "The scale must not be negative.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "valid_zero_negative_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": -1,
+            "effective_precision": -1,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\InvalidArgumentException",
+                "message": "The scale must not be negative.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "malformed_base_precedes_negative_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": -1,
+            "effective_precision": -1,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "nonterminating_base_precedes_negative_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": -1,
+            "effective_precision": -1,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "nonfinite_base_precedes_negative_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": -1,
+            "effective_precision": -1,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_empty",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The number must not be empty.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_dot",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_leading_space",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": " 1"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \" 1\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_trailing_newline",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1\n"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1\\n\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_underscore",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1_0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"1_0\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_unicode40byte_cut",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "a\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"a\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3...\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "float_nan_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000000",
+                    "php_string_cast": "NAN"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NAN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "float_inf_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "float_minus_inf_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 2,
+            "effective_precision": 2,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "fff0000000000000",
+                    "php_string_cast": "-INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"-INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_max_precision_final_type",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 9223372036854775807,
+            "effective_precision": 9223372036854775807,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "TypeError",
+                "message": "str_pad(): Argument #2 ($length) must be of type int, float given",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": false
+            }
+        },
+        {
+            "id": "zero_high_scale_max_precision_final_type",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 9223372036854775807,
+            "effective_precision": 9223372036854775807,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                }
+            ],
+            "thrown": {
+                "class": "TypeError",
+                "message": "str_pad(): Argument #2 ($length) must be of type int, float given",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": false
+            }
+        },
+        {
+            "id": "malformed_base_precedes_max_precision",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": false,
+            "requested_precision": 9223372036854775807,
+            "effective_precision": 9223372036854775807,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_positive_max_exponent_safe",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e+9223372036854775807"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "positive_max_exponent_expanded_size_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e+9223372036854775807"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The number exceeds the maximum number of 9223372036854775807 digits.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "negative_max_exponent_expanded_size_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775807"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The number exceeds the maximum number of 9223372036854775807 digits.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "negative_out_of_range_exponent_error",
+            "method": "round",
+            "constructor_scale": 64,
+            "precision_omitted": true,
+            "requested_precision": null,
+            "effective_precision": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775808"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The exponent is too large to be represented as an integer.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        }
+    ]
+}

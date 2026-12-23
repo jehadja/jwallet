@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/tails/eager/test_uuid_duplicate/replay/phpunit.xml" tests="1" assertions="43" errors="0" failures="0" skipped="0" time="0.123366">
+    <testsuite name="Fixture replay" tests="1" assertions="43" errors="0" failures="0" skipped="0" time="0.123366">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\EagerLoadingTest" file="tools/fixture-tape/evidence/tails/eager/test_uuid_duplicate/replay/EagerLoadingTest.php" tests="1" assertions="43" errors="0" failures="0" skipped="0" time="0.123366">
+        <testcase name="test_uuid_duplicate" file="tools/fixture-tape/evidence/tails/eager/test_uuid_duplicate/replay/EagerLoadingTest.php" line="23" class="Bavix\Wallet\Test\Units\Domain\EagerLoadingTest" classname="Bavix.Wallet.Test.Units.Domain.EagerLoadingTest" assertions="43" time="0.123366"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

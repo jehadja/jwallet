@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/commerce/tax/test_pay/replay/phpunit.xml" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.100482">
+    <testsuite name="Fixture replay" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.100482">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\TaxTest" file="tools/fixture-tape/evidence/commerce/tax/test_pay/replay/TaxTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.100482">
+        <testcase name="test_pay" file="tools/fixture-tape/evidence/commerce/tax/test_pay/replay/TaxTest.php" line="21" class="Bavix\Wallet\Test\Units\Domain\TaxTest" classname="Bavix.Wallet.Test.Units.Domain.TaxTest" assertions="10" time="0.100482"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

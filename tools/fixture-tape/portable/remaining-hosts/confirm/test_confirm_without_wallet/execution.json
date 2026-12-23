@@ -1,0 +1,81 @@
+{
+  "schema": "jwallet-php-fixture-replay-evidence-v1",
+  "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\ConfirmTest::test_confirm_without_wallet",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "capture": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/remaining-hosts/confirm/test_confirm_without_wallet/capture/phpunit.xml",
+      "--filter",
+      "::test_confirm_without_wallet$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/remaining-hosts/confirm/test_confirm_without_wallet/capture/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/remaining-hosts/confirm/test_confirm_without_wallet/capture/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.096, Memory: 52.50 MB\n\nOK (1 test, 4 assertions)\n",
+    "stderr": "",
+    "assertions": 4,
+    "derived_sha256": "53cb4651ce653e5fa2438df7e52ce9cdf8bc32445fd22788e8fb4d171e8e38d7",
+    "junit_sha256": "c445cb35615d7a8df4b2930570cdfb193f222f9f8b1ff8202a07bd8a807ffe46",
+    "tape_sha256": "4c0a76d20bb40d7e786b0a0becd051c41821b9edb556f2d6516b00f5c379eac7"
+  },
+  "replay": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/remaining-hosts/confirm/test_confirm_without_wallet/replay/phpunit.xml",
+      "--filter",
+      "::test_confirm_without_wallet$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/remaining-hosts/confirm/test_confirm_without_wallet/replay/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/remaining-hosts/confirm/test_confirm_without_wallet/replay/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.108, Memory: 52.50 MB\n\nOK (1 test, 4 assertions)\n",
+    "stderr": "",
+    "assertions": 4,
+    "derived_sha256": "53cb4651ce653e5fa2438df7e52ce9cdf8bc32445fd22788e8fb4d171e8e38d7",
+    "junit_sha256": "b2a95317a3131966c11f44d8a23f29c89c6e8def91e795105f45ee033b734763",
+    "tape_sha256": "4c0a76d20bb40d7e786b0a0becd051c41821b9edb556f2d6516b00f5c379eac7"
+  },
+  "input_tapes_equal": true,
+  "gate_passed": true,
+  "limitation": "One PHP-only original case on SQLite; host fixture inputs only. No Rust execution or wallet parity."
+}

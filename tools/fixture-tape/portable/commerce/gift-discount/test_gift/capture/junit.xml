@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/commerce/gift-discount/test_gift/capture/phpunit.xml" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.110788">
+    <testsuite name="Fixture replay" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.110788">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\GiftDiscountTest" file="tools/fixture-tape/evidence/commerce/gift-discount/test_gift/capture/GiftDiscountTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.110788">
+        <testcase name="test_gift" file="tools/fixture-tape/evidence/commerce/gift-discount/test_gift/capture/GiftDiscountTest.php" line="21" class="Bavix\Wallet\Test\Units\Domain\GiftDiscountTest" classname="Bavix.Wallet.Test.Units.Domain.GiftDiscountTest" assertions="10" time="0.110788"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

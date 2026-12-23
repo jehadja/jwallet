@@ -1,0 +1,81 @@
+{
+  "schema": "jwallet-php-fixture-replay-evidence-v1",
+  "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\CartTest::test_model_not_found_exception",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f0ae0785a94ef14f87cada08fd3edec2083a1938b43d07b9ad425c954783fc54",
+    "runner_sha256": "900bb9a0718a7e85f23491919367852c92be7ed7cb8ba64c4220331ef4a6b42d"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "f0ae0785a94ef14f87cada08fd3edec2083a1938b43d07b9ad425c954783fc54",
+    "runner_sha256": "900bb9a0718a7e85f23491919367852c92be7ed7cb8ba64c4220331ef4a6b42d"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "capture": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/cart-suite/test_model_not_found_exception/capture/phpunit.xml",
+      "--filter",
+      "::test_model_not_found_exception$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/cart-suite/test_model_not_found_exception/capture/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/cart-suite/test_model_not_found_exception/capture/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.156, Memory: 54.50 MB\n\nOK (1 test, 16 assertions)\n",
+    "stderr": "",
+    "assertions": 16,
+    "derived_sha256": "bf2b8837d0554aeb1b947343cb6edf47662662ed959eca48e8aa60e44c76904f",
+    "junit_sha256": "f4a77882da79d22595979af8a4dbc00f95e834fbe700f7a3cd43f631f09655a8",
+    "tape_sha256": "43204d5ccf297818ba0ad71e3edd3f31278f74662caba8dc4968a854cc5ee816"
+  },
+  "replay": {
+    "passed": true,
+    "exit_code": 0,
+    "command": [
+      "php",
+      "-d",
+      "precision=14",
+      "-d",
+      "serialize_precision=-1",
+      "vendor/bin/phpunit",
+      "--configuration",
+      "tools/fixture-tape/evidence/cart-suite/test_model_not_found_exception/replay/phpunit.xml",
+      "--filter",
+      "::test_model_not_found_exception$",
+      "--no-coverage",
+      "--colors=never",
+      "--log-junit",
+      "tools/fixture-tape/evidence/cart-suite/test_model_not_found_exception/replay/junit.xml"
+    ],
+    "stdout": "PHPUnit 12.5.47 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.27\nConfiguration: tools/fixture-tape/evidence/cart-suite/test_model_not_found_exception/replay/phpunit.xml\n\n.                                                                   1 / 1 (100%)\n\nTime: 00:00.146, Memory: 54.50 MB\n\nOK (1 test, 16 assertions)\n",
+    "stderr": "",
+    "assertions": 16,
+    "derived_sha256": "bf2b8837d0554aeb1b947343cb6edf47662662ed959eca48e8aa60e44c76904f",
+    "junit_sha256": "b6d8a00f32993dab0f4d9ccb80163970879f62a274368e691bd3a897838f4f8e",
+    "tape_sha256": "43204d5ccf297818ba0ad71e3edd3f31278f74662caba8dc4968a854cc5ee816"
+  },
+  "input_tapes_equal": true,
+  "gate_passed": true,
+  "limitation": "One PHP-only original case, two host fixture models, SQLite. No Rust execution or wallet parity."
+}

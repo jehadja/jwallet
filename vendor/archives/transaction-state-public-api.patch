@@ -1,0 +1,11 @@
+--- laravel-rust-database-0.2.0/src/db/neutral.rs
++++ laravel-rust-database-0.2.0/src/db/neutral.rs
+@@ -177,7 +177,7 @@
+     }
+ 
+     /// Whether this task's queries on this connection join an open transaction.
+-    pub(crate) fn in_transaction(&self) -> bool {
++    pub fn in_transaction(&self) -> bool {
+         dispatch!(self, AnyConnection, connection => connection.in_transaction())
+     }
+ 

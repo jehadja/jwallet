@@ -1,0 +1,730 @@
+{
+    "scope": "Additional bounded PHP Text.abs source characterization; not Rust\/primary\/matched coverage",
+    "runtime": {
+        "php": "8.3.27",
+        "int_bytes": 8,
+        "precision": "14",
+        "serialize_precision": "-1",
+        "pcre_backtrack_limit": "1000000"
+    },
+    "case_count": 31,
+    "cases": [
+        {
+            "id": "empty",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "",
+                "bytes_hex": "",
+                "byte_length": 0,
+                "valid_utf8": true,
+                "utf8": ""
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "546865206e756d626572206d757374206e6f7420626520656d7074792e",
+                "message_bytes_base64": "VGhlIG51bWJlciBtdXN0IG5vdCBiZSBlbXB0eS4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The number must not be empty.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "plus_only",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "Kw==",
+                "bytes_hex": "2b",
+                "byte_length": 1,
+                "valid_utf8": true,
+                "utf8": "+"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520222b2220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIisiIGRvZXMgbm90IHJlcHJlc2VudCBhIHZhbGlkIG51bWJlci4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"+\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "minus_only",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "LQ==",
+                "bytes_hex": "2d",
+                "byte_length": 1,
+                "valid_utf8": true,
+                "utf8": "-"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520222d2220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIi0iIGRvZXMgbm90IHJlcHJlc2VudCBhIHZhbGlkIG51bWJlci4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"-\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "missing_exponent_digits",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MWUr",
+                "bytes_hex": "31652b",
+                "byte_length": 3,
+                "valid_utf8": true,
+                "utf8": "1e+"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c7565202231652b2220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIjFlKyIgZG9lcyBub3QgcmVwcmVzZW50IGEgdmFsaWQgbnVtYmVyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"1e+\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "scaled_positive",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "Ky4xMDAw",
+                "bytes_hex": "2b2e31303030",
+                "byte_length": 6,
+                "valid_utf8": true,
+                "utf8": "+.1000"
+            },
+            "returned": {
+                "type": "string",
+                "value": "0.1000"
+            }
+        },
+        {
+            "id": "scaled_negative_zero",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "LTAwMDAuMDAw",
+                "bytes_hex": "2d303030302e303030",
+                "byte_length": 9,
+                "valid_utf8": true,
+                "utf8": "-0000.000"
+            },
+            "returned": {
+                "type": "string",
+                "value": "0.000"
+            }
+        },
+        {
+            "id": "leading_exponent_zeros",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MDAxLjIwMGUrMDAwMg==",
+                "bytes_hex": "3030312e323030652b30303032",
+                "byte_length": 13,
+                "valid_utf8": true,
+                "utf8": "001.200e+0002"
+            },
+            "returned": {
+                "type": "string",
+                "value": "120.0"
+            }
+        },
+        {
+            "id": "negative_exponent_zeros",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MDAwMWUtMDAwMw==",
+                "bytes_hex": "30303031652d30303033",
+                "byte_length": 10,
+                "valid_utf8": true,
+                "utf8": "0001e-0003"
+            },
+            "returned": {
+                "type": "string",
+                "value": "0.001"
+            }
+        },
+        {
+            "id": "rational_zero",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MC85OTk=",
+                "bytes_hex": "302f393939",
+                "byte_length": 5,
+                "valid_utf8": true,
+                "utf8": "0\/999"
+            },
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "rational_reduced",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "LTAwMTAvMDAwNA==",
+                "bytes_hex": "2d303031302f30303034",
+                "byte_length": 10,
+                "valid_utf8": true,
+                "utf8": "-0010\/0004"
+            },
+            "returned": {
+                "type": "string",
+                "value": "2.5"
+            }
+        },
+        {
+            "id": "rational_nonterminating",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "Mi82",
+                "bytes_hex": "322f36",
+                "byte_length": 3,
+                "valid_utf8": true,
+                "utf8": "2\/6"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message_bytes_hex": "5468697320726174696f6e616c206e756d626572206861732061206e6f6e2d7465726d696e6174696e6720646563696d616c20657870616e73696f6e20616e642063616e6e6f7420626520726570726573656e746564206173206120646563696d616c20776974686f757420726f756e64696e672e",
+                "message_bytes_base64": "VGhpcyByYXRpb25hbCBudW1iZXIgaGFzIGEgbm9uLXRlcm1pbmF0aW5nIGRlY2ltYWwgZXhwYW5zaW9uIGFuZCBjYW5ub3QgYmUgcmVwcmVzZW50ZWQgYXMgYSBkZWNpbWFsIHdpdGhvdXQgcm91bmRpbmcu",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "rational_negative_denominator",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MS8tMDI=",
+                "bytes_hex": "312f2d3032",
+                "byte_length": 5,
+                "valid_utf8": true,
+                "utf8": "1\/-02"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c75652022312f2d30322220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIjEvLTAyIiBkb2VzIG5vdCByZXByZXNlbnQgYSB2YWxpZCBudW1iZXIu",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"1\/-02\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "rational_zero_denominator",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MC8w",
+                "bytes_hex": "302f30",
+                "byte_length": 3,
+                "valid_utf8": true,
+                "utf8": "0\/0"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "5468652064656e6f6d696e61746f72206f66206120726174696f6e616c206e756d626572206d757374206e6f74206265207a65726f2e",
+                "message_bytes_base64": "VGhlIGRlbm9taW5hdG9yIG9mIGEgcmF0aW9uYWwgbnVtYmVyIG11c3Qgbm90IGJlIHplcm8u",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The denominator of a rational number must not be zero.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "rational_denominator_leadingzeros",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MS8wMDA=",
+                "bytes_hex": "312f303030",
+                "byte_length": 5,
+                "valid_utf8": true,
+                "utf8": "1\/000"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "5468652064656e6f6d696e61746f72206f66206120726174696f6e616c206e756d626572206d757374206e6f74206265207a65726f2e",
+                "message_bytes_base64": "VGhlIGRlbm9taW5hdG9yIG9mIGEgcmF0aW9uYWwgbnVtYmVyIG11c3Qgbm90IGJlIHplcm8u",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The denominator of a rational number must not be zero.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_max_positive_exponent",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MGUrOTIyMzM3MjAzNjg1NDc3NTgwNw==",
+                "bytes_hex": "30652b39323233333732303336383534373735383037",
+                "byte_length": 22,
+                "valid_utf8": true,
+                "utf8": "0e+9223372036854775807"
+            },
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "one_max_positive_exponent",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MWUrOTIyMzM3MjAzNjg1NDc3NTgwNw==",
+                "bytes_hex": "31652b39323233333732303336383534373735383037",
+                "byte_length": 22,
+                "valid_utf8": true,
+                "utf8": "1e+9223372036854775807"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "546865206e756d626572206578636565647320746865206d6178696d756d206e756d626572206f662039323233333732303336383534373735383037206469676974732e",
+                "message_bytes_base64": "VGhlIG51bWJlciBleGNlZWRzIHRoZSBtYXhpbXVtIG51bWJlciBvZiA5MjIzMzcyMDM2ODU0Nzc1ODA3IGRpZ2l0cy4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The number exceeds the maximum number of 9223372036854775807 digits.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_max_negative_exponent",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MGUtOTIyMzM3MjAzNjg1NDc3NTgwNw==",
+                "bytes_hex": "30652d39323233333732303336383534373735383037",
+                "byte_length": 22,
+                "valid_utf8": true,
+                "utf8": "0e-9223372036854775807"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "546865206e756d626572206578636565647320746865206d6178696d756d206e756d626572206f662039323233333732303336383534373735383037206469676974732e",
+                "message_bytes_base64": "VGhlIG51bWJlciBleGNlZWRzIHRoZSBtYXhpbXVtIG51bWJlciBvZiA5MjIzMzcyMDM2ODU0Nzc1ODA3IGRpZ2l0cy4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The number exceeds the maximum number of 9223372036854775807 digits.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_min_exponent",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MGUtOTIyMzM3MjAzNjg1NDc3NTgwOA==",
+                "bytes_hex": "30652d39323233333732303336383534373735383038",
+                "byte_length": 22,
+                "valid_utf8": true,
+                "utf8": "0e-9223372036854775808"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "546865206578706f6e656e7420697320746f6f206c6172676520746f20626520726570726573656e74656420617320616e20696e74656765722e",
+                "message_bytes_base64": "VGhlIGV4cG9uZW50IGlzIHRvbyBsYXJnZSB0byBiZSByZXByZXNlbnRlZCBhcyBhbiBpbnRlZ2VyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The exponent is too large to be represented as an integer.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_exponent_positive_overflow",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MGUrOTIyMzM3MjAzNjg1NDc3NTgwOA==",
+                "bytes_hex": "30652b39323233333732303336383534373735383038",
+                "byte_length": 22,
+                "valid_utf8": true,
+                "utf8": "0e+9223372036854775808"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "546865206578706f6e656e7420697320746f6f206c6172676520746f20626520726570726573656e74656420617320616e20696e74656765722e",
+                "message_bytes_base64": "VGhlIGV4cG9uZW50IGlzIHRvbyBsYXJnZSB0byBiZSByZXByZXNlbnRlZCBhcyBhbiBpbnRlZ2VyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The exponent is too large to be represented as an integer.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_exponent_negative_overflow",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MGUtOTIyMzM3MjAzNjg1NDc3NTgwOQ==",
+                "bytes_hex": "30652d39323233333732303336383534373735383039",
+                "byte_length": 22,
+                "valid_utf8": true,
+                "utf8": "0e-9223372036854775809"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "546865206578706f6e656e7420697320746f6f206c6172676520746f20626520726570726573656e74656420617320616e20696e74656765722e",
+                "message_bytes_base64": "VGhlIGV4cG9uZW50IGlzIHRvbyBsYXJnZSB0byBiZSByZXByZXNlbnRlZCBhcyBhbiBpbnRlZ2VyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "The exponent is too large to be represented as an integer.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "zero_exponent_leadingzeros",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MGUrMDAwOTIyMzM3MjAzNjg1NDc3NTgwNw==",
+                "bytes_hex": "30652b30303039323233333732303336383534373735383037",
+                "byte_length": 25,
+                "valid_utf8": true,
+                "utf8": "0e+0009223372036854775807"
+            },
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "empty_integer_before_exponent",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "LmUx",
+                "bytes_hex": "2e6531",
+                "byte_length": 3,
+                "valid_utf8": true,
+                "utf8": ".e1"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520222e65312220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIi5lMSIgZG9lcyBub3QgcmVwcmVzZW50IGEgdmFsaWQgbnVtYmVyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \".e1\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "unicode_digit",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "77yR77yS",
+                "bytes_hex": "efbc91efbc92",
+                "byte_length": 6,
+                "valid_utf8": true,
+                "utf8": "\uff11\uff12"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520225c7845465c7842435c7839315c7845465c7842435c7839322220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIlx4RUZceEJDXHg5MVx4RUZceEJDXHg5MiIgZG9lcyBub3QgcmVwcmVzZW50IGEgdmFsaWQgbnVtYmVyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"\\xEF\\xBC\\x91\\xEF\\xBC\\x92\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "unicode_value",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "w6k=",
+                "bytes_hex": "c3a9",
+                "byte_length": 2,
+                "valid_utf8": true,
+                "utf8": "\u00e9"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520225c7843335c7841392220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIlx4QzNceEE5IiBkb2VzIG5vdCByZXByZXNlbnQgYSB2YWxpZCBudW1iZXIu",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"\\xC3\\xA9\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "valid_unicode_truncated_mid_sequence",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "YcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6k=",
+                "bytes_hex": "61c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9",
+                "byte_length": 41,
+                "valid_utf8": true,
+                "utf8": "a\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c75652022615c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843335c7841395c7843332e2e2e2220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgImFceEMzXHhBOVx4QzNceEE5XHhDM1x4QTlceEMzXHhBOVx4QzNceEE5XHhDM1x4QTlceEMzXHhBOVx4QzNceEE5XHhDM1x4QTlceEMzXHhBOVx4QzNceEE5XHhDM1x4QTlceEMzXHhBOVx4QzNceEE5XHhDM1x4QTlceEMzXHhBOVx4QzNceEE5XHhDM1x4QTlceEMzXHhBOVx4QzMuLi4iIGRvZXMgbm90IHJlcHJlc2VudCBhIHZhbGlkIG51bWJlci4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"a\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3\\xA9\\xC3...\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "ascii_truncated",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTl4",
+                "bytes_hex": "393939393939393939393939393939393939393939393939393939393939393939393939393939393978",
+                "byte_length": 42,
+                "valid_utf8": true,
+                "utf8": "99999999999999999999999999999999999999999x"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c75652022393939393939393939393939393939393939393939393939393939393939393939393939393939392e2e2e2220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIjk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTkuLi4iIGRvZXMgbm90IHJlcHJlc2VudCBhIHZhbGlkIG51bWJlci4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"9999999999999999999999999999999999999999...\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "nul",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "MQA=",
+                "bytes_hex": "3100",
+                "byte_length": 2,
+                "valid_utf8": true,
+                "utf8": "1\u0000"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c75652022315c7830302220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIjFceDAwIiBkb2VzIG5vdCByZXByZXNlbnQgYSB2YWxpZCBudW1iZXIu",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"1\\x00\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "quote",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "Ig==",
+                "bytes_hex": "22",
+                "byte_length": 1,
+                "valid_utf8": true,
+                "utf8": "\""
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520225c222220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIlwiIiBkb2VzIG5vdCByZXByZXNlbnQgYSB2YWxpZCBudW1iZXIu",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"\\\"\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "backslash",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "XA==",
+                "bytes_hex": "5c",
+                "byte_length": 1,
+                "valid_utf8": true,
+                "utf8": "\\"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520225c5c2220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIlxcIiBkb2VzIG5vdCByZXByZXNlbnQgYSB2YWxpZCBudW1iZXIu",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"\\\\\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "tab",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "CTE=",
+                "bytes_hex": "0931",
+                "byte_length": 2,
+                "valid_utf8": true,
+                "utf8": "\t1"
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520225c74312220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIlx0MSIgZG9lcyBub3QgcmVwcmVzZW50IGEgdmFsaWQgbnVtYmVyLg==",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"\\t1\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_single_byte",
+            "method": "abs",
+            "input": {
+                "bytes_base64": "\/w==",
+                "bytes_hex": "ff",
+                "byte_length": 1,
+                "valid_utf8": false
+            },
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message_bytes_hex": "56616c756520225c7846462220646f6573206e6f7420726570726573656e7420612076616c6964206e756d6265722e",
+                "message_bytes_base64": "VmFsdWUgIlx4RkYiIGRvZXMgbm90IHJlcHJlc2VudCBhIHZhbGlkIG51bWJlci4=",
+                "message_valid_utf8": true,
+                "message_ascii_only": true,
+                "message_utf8": "Value \"\\xFF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        }
+    ]
+}

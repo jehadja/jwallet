@@ -1,0 +1,30 @@
+{
+    "php": "8.3.27",
+    "serialize_precision": "-1",
+    "cases": [
+        {
+            "id": "mixed",
+            "output": "{\"label\":\"quote\\\" slash\\\/ back\\\\\",\"nested\":[true,false,null,42],\"money\":\"123456789012345678901234567890\"}"
+        },
+        {
+            "id": "unicode",
+            "output": "{\"value\":\"\\u00fc\\ud83d\\ude00\\n\\t\"}"
+        },
+        {
+            "id": "floats",
+            "output": "[1,-0,0.0001,1.0e-5,1.0e-6,1.0e-7,1000000000000000,10000000000000000,1.0e+17,1.0e+18,1.0e+20,1.0e+21,1.2345678901234567]"
+        },
+        {
+            "id": "keys",
+            "output": "{\"0\":\"zero\",\"2\":\"two\",\"01\":\"lead\"}"
+        },
+        {
+            "id": "empty",
+            "output": "[]"
+        },
+        {
+            "id": "null",
+            "output": null
+        }
+    ]
+}

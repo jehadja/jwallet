@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/tails/multi-wallet/test_withdraw/replay/phpunit.xml" tests="1" assertions="8" errors="0" failures="0" skipped="0" time="0.095746">
+    <testsuite name="Fixture replay" tests="1" assertions="8" errors="0" failures="0" skipped="0" time="0.095746">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\MultiWalletTest" file="tools/fixture-tape/evidence/tails/multi-wallet/test_withdraw/replay/MultiWalletTest.php" tests="1" assertions="8" errors="0" failures="0" skipped="0" time="0.095746">
+        <testcase name="test_withdraw" file="tools/fixture-tape/evidence/tails/multi-wallet/test_withdraw/replay/MultiWalletTest.php" line="232" class="Bavix\Wallet\Test\Units\Domain\MultiWalletTest" classname="Bavix.Wallet.Test.Units.Domain.MultiWalletTest" assertions="8" time="0.095746"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

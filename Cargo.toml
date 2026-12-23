@@ -1,0 +1,130 @@
+[package]
+name = "jwallet"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.99"
+description = "Virtual wallets for Laravel Rust, an independent testing port of bavix/laravel-wallet"
+license = "MIT"
+repository = "https://github.com/jehadja/jwallet"
+homepage = "https://jehadja.github.io/jwallet/"
+documentation = "https://jehadja.github.io/jwallet/#guide"
+publish = false
+autotests = false
+include = [
+    "/src/**",
+    "/database/migrations/**",
+    "/build.rs",
+    "/README.md",
+    "/docs/assets/jwallet.svg",
+    "/docs/adr/0018-wallet-commit-integrity.md",
+    "/LICENSE",
+    "/THIRD_PARTY_NOTICES.md",
+    "/licenses/brick-math-MIT.txt",
+    "/vendor/archives/laravel-rust-database-0.2.0.crate",
+    "/vendor/archives/laravel-rust-database-0.2.0-jwallet-compat.tar.gz",
+    "/vendor/archives/database-precommit-compatibility.patch",
+    "/docs/architecture/sdk-distribution.json",
+    "/docs/architecture/framework-patches.json",
+    "/docs/architecture/framework-patches-visibility-only.json",
+    "/docs/porting/sdk-compatibility-installation.md",
+    "/docs/adr/0011-native-precommit-and-commit-outcome.md",
+    "/docs/adr/0006-sdk-transaction-state-compatibility-patch.md",
+    "/docs/architecture/probes/json-graph.json",
+    "/docs/architecture/php-numeric-characterization.json",
+    "/docs/development/php-float-boundaries.json",
+    "/vendor/archives/transaction-state-public-api.patch",
+    "/docs/architecture/cache-framework-patches.json",
+    "/docs/adr/0014-native-cache-lifetimes-and-results.md",
+    "/docs/adr/0015-transaction-scoped-event-rollback.md",
+    "/docs/adr/0016-explicit-until-release-locks.md",
+    "/docs/architecture/cache-framework-patches-lifetime-results.json",
+    "/vendor/archives/laravel-rust-0.2.0.crate",
+    "/vendor/archives/laravel-rust-cache-0.2.0.crate",
+    "/vendor/archives/laravel-rust-0.2.0-jwallet-compat.tar.gz",
+    "/vendor/archives/laravel-rust-cache-0.2.0-jwallet-compat.tar.gz",
+    "/vendor/archives/cache-results-compatibility.patch",
+]
+
+[features]
+default = ["sqlite"]
+sqlite = ["laravel-rust/database-sqlite"]
+postgres = ["laravel-rust/database-postgres"]
+mysql = ["laravel-rust/database-mysql"]
+redis = ["laravel-rust/redis"]
+
+[dependencies]
+laravel-rust = { version = "=0.2.0", default-features = false, features = ["database"] }
+async-trait = "0.1"
+serde = "1.0.229"
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+num-bigint = "=0.4.8"
+num-integer = "=0.1.47"
+num-traits = "=0.2.19"
+indexmap = "=2.14.2"
+tokio = { version = "=1.54.1", features = ["rt", "sync", "macros"] }
+
+[dev-dependencies]
+laravel-rust = { version = "=0.2.0", default-features = false, features = ["database-sqlite"] }
+sha2 = "=0.11.3"
+md-5 = "=0.11.0"
+
+[[test]]
+name = "php_parity"
+path = "tests/php_parity.rs"
+
+[[test]]
+name = "fixture_tape_reader"
+path = "tools/fixture-tape/rust/tests.rs"
+
+[[test]]
+name = "numeric_observations"
+path = "tools/parity/rust/numeric_target.rs"
+
+[[test]]
+name = "state_observations"
+path = "tools/parity/rust/state_target.rs"
+
+[[test]]
+name = "json_identity_observations"
+path = "tools/parity/rust/json_identity_target.rs"
+
+[[test]]
+name = "purchase_metadata_observations"
+path = "tools/parity/rust/purchase_metadata_target.rs"
+
+[[test]]
+name = "sdk_transaction_boundary"
+path = "tools/framework-probes/transaction-state/root-boundary.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Retain test source locations while reducing the large integration binary's
+# debug payload. Dependency and release profiles keep their own settings.
+[profile.test.package.jwallet]
+debug = 1
+
+# ADR-0011/0014/0016: exact reviewed transaction, cache result and lease capabilities.
+[patch.crates-io]
+laravel-rust-database = { path = "vendor/laravel-rust-database-0.2.0" }
+laravel-rust = { path = "vendor/laravel-rust-0.2.0" }
+laravel-rust-cache = { path = "vendor/laravel-rust-cache-0.2.0" }
+
+[[test]]
+name = "wallet_configure_observations"
+path = "tools/parity/rust/wallet_configure_target.rs"
+
+[[example]]
+name = "wallet_benchmark"
+path = "tools/benchmark/wallet.rs"
+required-features = ["sqlite"]
+
+[[test]]
+name = "wallet_financial_observations"
+path = "tools/parity/rust/wallet_financial_target.rs"
+
+[[test]]
+name = "wallet_redis_matrix"
+path = "tools/backend-matrix/redis_matrix.rs"
+harness = false
+required-features = ["redis"]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/block/test_block_transfer/replay/phpunit.xml" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.099314">
+    <testsuite name="Fixture replay" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.099314">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\BlockTest" file="tools/fixture-tape/evidence/remaining-hosts/block/test_block_transfer/replay/BlockTest.php" tests="1" assertions="10" errors="0" failures="0" skipped="0" time="0.099314">
+        <testcase name="test_block_transfer" file="tools/fixture-tape/evidence/remaining-hosts/block/test_block_transfer/replay/BlockTest.php" line="24" class="Bavix\Wallet\Test\Units\Domain\BlockTest" classname="Bavix.Wallet.Test.Units.Domain.BlockTest" assertions="10" time="0.099314"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

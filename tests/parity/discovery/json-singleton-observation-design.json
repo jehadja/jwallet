@@ -1,0 +1,337 @@
+{
+  "schema": "jwallet-json-singleton-observation-design-v1",
+  "status": "design_only_not_runtime_equality",
+  "reference_commit": "8d1b74ba3d24e98821fe4391633b7d910a91159a",
+  "global_primary_cases": 288,
+  "case_manifest_path": "tests/parity/case-mapping.json",
+  "scope": {
+    "JSON_cases": 2,
+    "JSON_public_encode_calls": 3,
+    "JSON_original_checkpoints": 3,
+    "JSON_planned_stages": 9,
+    "Singleton_cases": 6,
+    "Singleton_source_getRefId_calls": 12,
+    "Singleton_resolution_pairs": 6,
+    "Singleton_original_checkpoints": 6,
+    "Singleton_planned_stages": 12,
+    "combined_original_cases": 8,
+    "combined_planned_stages": 21
+  },
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success",
+      "php_method_sha256": "894d942ad0ef06c07535a691ff24348d67a4ef656ddc3c4398fd5e588331fc26",
+      "php_source_path": "laravel-wallet/tests/Units/Service/JsonServiceTest.php",
+      "php_source_sha256": "5b8f55148b407d943befa52a34131a057347cba23bfde498bfe683ae9379f907",
+      "rust_test_id": "units::service::json_service_test::test_json_encode_success",
+      "rust_test_path": "tests/php_parity/units/service/json_service_test.rs",
+      "reviewed_rust_file_sha256": "85f65cd0772573a55704eeb340ed70a03bb440c134e2159c455db252bf01a0a5",
+      "reviewed_rust_body_sha256": "cfaa66b738d896d69e7c78266b10d7d1e402e72be91180f962f9a375d9bdb9b2",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::checkpoint:1",
+          "matcher": "assertNull",
+          "expression_php": "self::assertNull($jsonService->encode(null))",
+          "expression_rust": "assert_eq!(json_service.encode(&null).unwrap(), None)"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::checkpoint:2",
+          "matcher": "assertJson",
+          "expression_php": "self::assertJson((string) $jsonService->encode([1]))",
+          "expression_rust": "assert!(serde_json::from_str::<serde_json::Value>(&encoded).is_ok())"
+        }
+      ],
+      "family": "json",
+      "service": "Bavix\\Wallet\\Internal\\Service\\JsonService",
+      "rust_service": "jwallet::json::JsonService",
+      "public_encode_calls": 2,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::operation:1:input",
+          "kind": "interaction",
+          "method": "encode",
+          "actual_projection": "actual Null/Integer/dense-Array reference graph; not case-ID expected graph"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::operation:1:outcome",
+          "kind": "return",
+          "actual_projection": "actual null or exact encoder-returned string; no internal exception fabricated"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "actual null for assertNull; actual original JSON matcher truth for assertJson with raw cast argument retained"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::operation:2:input",
+          "kind": "interaction",
+          "method": "encode",
+          "actual_projection": "actual Null/Integer/dense-Array reference graph; not case-ID expected graph"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::operation:2:outcome",
+          "kind": "return",
+          "actual_projection": "actual null or exact encoder-returned string; no internal exception fabricated"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_success::checkpoint:2",
+          "kind": "assertion",
+          "actual_projection": "actual null for assertNull; actual original JSON matcher truth for assertJson with raw cast argument retained"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed",
+      "php_method_sha256": "aeda1e87180e422a4336471dda630a988ac68ed127d9ae374b8e728851e15da6",
+      "php_source_path": "laravel-wallet/tests/Units/Service/JsonServiceTest.php",
+      "php_source_sha256": "5b8f55148b407d943befa52a34131a057347cba23bfde498bfe683ae9379f907",
+      "rust_test_id": "units::service::json_service_test::test_json_encode_failed",
+      "rust_test_path": "tests/php_parity/units/service/json_service_test.rs",
+      "reviewed_rust_file_sha256": "85f65cd0772573a55704eeb340ed70a03bb440c134e2159c455db252bf01a0a5",
+      "reviewed_rust_body_sha256": "31b0e6f41083f5cab95202d5eb3667c172e44293cef9814a0e5caceb41e454d1",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed::checkpoint:1",
+          "matcher": "assertNull",
+          "expression_php": "self::assertNull($jsonService->encode($array))",
+          "expression_rust": "assert_eq!(json_service.encode(&array).unwrap(), None)"
+        }
+      ],
+      "family": "json",
+      "service": "Bavix\\Wallet\\Internal\\Service\\JsonService",
+      "rust_service": "jwallet::json::JsonService",
+      "public_encode_calls": 1,
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed::operation:1:input",
+          "kind": "interaction",
+          "method": "encode",
+          "actual_projection": "actual Null/Integer/dense-Array reference graph; not case-ID expected graph"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed::operation:1:outcome",
+          "kind": "return",
+          "actual_projection": "actual null or exact encoder-returned string; no internal exception fabricated"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\JsonServiceTest::test_json_encode_failed::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "actual null for assertNull; actual original JSON matcher truth for assertJson with raw cast argument retained"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart",
+      "php_method_sha256": "cfd0eda7a6cca16ac9bf954636f8ecf892b8e50a642a691a500e6af7ce644496",
+      "php_source_path": "laravel-wallet/tests/Units/Service/SingletonTest.php",
+      "php_source_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8",
+      "rust_test_id": "units::service::singleton_test::test_cart",
+      "rust_test_path": "tests/php_parity/units/service/singleton_test.rs",
+      "reviewed_rust_file_sha256": "a41e9e975301ae58ad965043bea59bfdbb0cd31885e6e2ff10172bb352dbd748",
+      "reviewed_rust_body_sha256": "16e3a65b8db3dd71c1695a86ecc2b014759b9646ebff67d4361ae29952bbb586",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart::checkpoint:1",
+          "matcher": "assertNotSame",
+          "expression_php": "self::assertNotSame($this->getRefId(Cart::class), $this->getRefId(Cart::class))",
+          "expression_rust": "assert!(!std::ptr::eq(&*first, &*second))"
+        }
+      ],
+      "family": "singleton",
+      "source_requested_service": "Bavix\\Wallet\\Objects\\Cart",
+      "rust_requested_service": "jwallet::cart::Cart",
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart::resolution_pair:observed",
+          "kind": "interaction",
+          "actual_projection": "two source-bound literal service requests plus actual identity_equal (PHP raw hash strict equality / existing Rust retained-pointer equality); buffered after both original evaluations, no instance count"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_cart::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "same actual identity_equal boolean; original Same/NotSame assertion delegated independently"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface",
+      "php_method_sha256": "7506b125da426d0a1ed7b6bfc7e2b0b6fe6884d4d3e7494e23d80eb9d8181dbc",
+      "php_source_path": "laravel-wallet/tests/Units/Service/SingletonTest.php",
+      "php_source_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8",
+      "rust_test_id": "units::service::singleton_test::test_math_interface",
+      "rust_test_path": "tests/php_parity/units/service/singleton_test.rs",
+      "reviewed_rust_file_sha256": "a41e9e975301ae58ad965043bea59bfdbb0cd31885e6e2ff10172bb352dbd748",
+      "reviewed_rust_body_sha256": "c0e7d85c8d55a9dd542960a941b0deff3f6dd541c616c08ec7d1b6e00cae76de",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface::checkpoint:1",
+          "matcher": "assertSame",
+          "expression_php": "self::assertSame($this->getRefId(MathServiceInterface::class), $this->getRefId(MathServiceInterface::class))",
+          "expression_rust": "assert!(std::ptr::eq(&*first, &*second))"
+        }
+      ],
+      "family": "singleton",
+      "source_requested_service": "Bavix\\Wallet\\Internal\\Service\\MathServiceInterface",
+      "rust_requested_service": "dyn jwallet::math::MathOperations",
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface::resolution_pair:observed",
+          "kind": "interaction",
+          "actual_projection": "two source-bound literal service requests plus actual identity_equal (PHP raw hash strict equality / existing Rust retained-pointer equality); buffered after both original evaluations, no instance count"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_math_interface::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "same actual identity_equal boolean; original Same/NotSame assertion delegated independently"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction",
+      "php_method_sha256": "7ec04976bcfe549a1a52f93ce80e6592640e16aa1215baaa195633e30cdcbca8",
+      "php_source_path": "laravel-wallet/tests/Units/Service/SingletonTest.php",
+      "php_source_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8",
+      "rust_test_id": "units::service::singleton_test::test_transaction",
+      "rust_test_path": "tests/php_parity/units/service/singleton_test.rs",
+      "reviewed_rust_file_sha256": "a41e9e975301ae58ad965043bea59bfdbb0cd31885e6e2ff10172bb352dbd748",
+      "reviewed_rust_body_sha256": "115b63ac57732918ed13cee3b514449b7b9bdd92bc445c0fcc8def8435abbbcc",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction::checkpoint:1",
+          "matcher": "assertNotSame",
+          "expression_php": "self::assertNotSame($this->getRefId(Transaction::class), $this->getRefId(Transaction::class))",
+          "expression_rust": "assert!(!std::ptr::eq(&*first, &*second))"
+        }
+      ],
+      "family": "singleton",
+      "source_requested_service": "Bavix\\Wallet\\Test\\Infra\\PackageModels\\Transaction",
+      "rust_requested_service": "support::models::TestTransaction",
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction::resolution_pair:observed",
+          "kind": "interaction",
+          "actual_projection": "two source-bound literal service requests plus actual identity_equal (PHP raw hash strict equality / existing Rust retained-pointer equality); buffered after both original evaluations, no instance count"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transaction::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "same actual identity_equal boolean; original Same/NotSame assertion delegated independently"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer",
+      "php_method_sha256": "4a183474c2cfaa55b2c62c52343bb18eb80d5f3803c6a0339dd2b09d9890e209",
+      "php_source_path": "laravel-wallet/tests/Units/Service/SingletonTest.php",
+      "php_source_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8",
+      "rust_test_id": "units::service::singleton_test::test_transfer",
+      "rust_test_path": "tests/php_parity/units/service/singleton_test.rs",
+      "reviewed_rust_file_sha256": "a41e9e975301ae58ad965043bea59bfdbb0cd31885e6e2ff10172bb352dbd748",
+      "reviewed_rust_body_sha256": "ee0209aa15f193df7b696e293561dfd5479329bd2d02970f427928527d15e6e5",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer::checkpoint:1",
+          "matcher": "assertNotSame",
+          "expression_php": "self::assertNotSame($this->getRefId(Transfer::class), $this->getRefId(Transfer::class))",
+          "expression_rust": "assert!(!std::ptr::eq(&*first, &*second))"
+        }
+      ],
+      "family": "singleton",
+      "source_requested_service": "Bavix\\Wallet\\Test\\Infra\\PackageModels\\Transfer",
+      "rust_requested_service": "support::models::TestTransfer",
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer::resolution_pair:observed",
+          "kind": "interaction",
+          "actual_projection": "two source-bound literal service requests plus actual identity_equal (PHP raw hash strict equality / existing Rust retained-pointer equality); buffered after both original evaluations, no instance count"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_transfer::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "same actual identity_equal boolean; original Same/NotSame assertion delegated independently"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet",
+      "php_method_sha256": "ca2e275a092d2c0149426306bf0f7a73ea8f168c55a2ef0f03cde6bbd95ae7a6",
+      "php_source_path": "laravel-wallet/tests/Units/Service/SingletonTest.php",
+      "php_source_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8",
+      "rust_test_id": "units::service::singleton_test::test_wallet",
+      "rust_test_path": "tests/php_parity/units/service/singleton_test.rs",
+      "reviewed_rust_file_sha256": "a41e9e975301ae58ad965043bea59bfdbb0cd31885e6e2ff10172bb352dbd748",
+      "reviewed_rust_body_sha256": "e74809cfcc629179bc394b5abdb42b8a15ab05b78822942312b3aa66e941d015",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet::checkpoint:1",
+          "matcher": "assertNotSame",
+          "expression_php": "self::assertNotSame($this->getRefId(Wallet::class), $this->getRefId(Wallet::class))",
+          "expression_rust": "assert!(!std::ptr::eq(&*first, &*second))"
+        }
+      ],
+      "family": "singleton",
+      "source_requested_service": "Bavix\\Wallet\\Test\\Infra\\PackageModels\\Wallet",
+      "rust_requested_service": "support::models::TestWallet",
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet::resolution_pair:observed",
+          "kind": "interaction",
+          "actual_projection": "two source-bound literal service requests plus actual identity_equal (PHP raw hash strict equality / existing Rust retained-pointer equality); buffered after both original evaluations, no instance count"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_wallet::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "same actual identity_equal boolean; original Same/NotSame assertion delegated independently"
+        }
+      ]
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service",
+      "php_runtime_id": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service",
+      "php_method_sha256": "94c83b974d09c70c55f59584f11f391eb54c622a4d67ba4e39216bf8d8580b57",
+      "php_source_path": "laravel-wallet/tests/Units/Service/SingletonTest.php",
+      "php_source_sha256": "306daeab9d06f6ea8a0b723485b5d2727ebc58aee62b4ebb645f769cadcab8c8",
+      "rust_test_id": "units::service::singleton_test::test_database_service",
+      "rust_test_path": "tests/php_parity/units/service/singleton_test.rs",
+      "reviewed_rust_file_sha256": "a41e9e975301ae58ad965043bea59bfdbb0cd31885e6e2ff10172bb352dbd748",
+      "reviewed_rust_body_sha256": "b35833408d35a627cd9cf775a174a6269bf6e98b96ef31ae846fea6e2d1642c5",
+      "checkpoints": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service::checkpoint:1",
+          "matcher": "assertSame",
+          "expression_php": "self::assertSame(\n            $this->getRefId(DatabaseServiceInterface::class),\n            $this->getRefId(DatabaseServiceInterface::class)\n        )",
+          "expression_rust": "assert!(std::ptr::eq(&*first, &*second))"
+        }
+      ],
+      "family": "singleton",
+      "source_requested_service": "Bavix\\Wallet\\Internal\\Service\\DatabaseServiceInterface",
+      "rust_requested_service": "jwallet::database::DatabaseService",
+      "stages": [
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service::resolution_pair:observed",
+          "kind": "interaction",
+          "actual_projection": "two source-bound literal service requests plus actual identity_equal (PHP raw hash strict equality / existing Rust retained-pointer equality); buffered after both original evaluations, no instance count"
+        },
+        {
+          "label": "Bavix\\Wallet\\Test\\Units\\Service\\SingletonTest::test_database_service::checkpoint:1",
+          "kind": "assertion",
+          "actual_projection": "same actual identity_equal boolean; original Same/NotSame assertion delegated independently"
+        }
+      ]
+    }
+  ],
+  "supporting_input_only_characterization": {
+    "docs/testing/probes/json-reference-shape.stdout.json": "6739bf16b34ae493733bdba319571f2a5d48f4e9ca5559498efd6fd8157ebdcc",
+    "docs/testing/probes/singleton-identity-shape.php": "904542ccba25d907c02529f23249873ffdf17b702d400d541a0f2c32885bebf6",
+    "docs/testing/probes/json-reference-shape.php": "eae412da74c51d678e1c061880cc68acebd9499a2b50c1bd12effcc74a6826c2",
+    "docs/testing/probes/singleton-identity-shape.stdout.json": "b1fdd0f8b38422221fc01e8ea86e60929cbdf7054dd4e16615f14270b2908f4d"
+  },
+  "design_document": "docs/testing/json-singleton-observation-plan.md"
+}

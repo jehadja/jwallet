@@ -1,0 +1,26 @@
+[package]
+name = "jwallet-site"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[workspace]
+
+[lib]
+name = "app"
+
+[dependencies]
+jwallet = { path = "..", version = "=0.0.1" }
+laravel-rust = { version = "=0.2.0", default-features = false, features = ["database-sqlite"] }
+async-trait = "0.1"
+serde_json = "1"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "sync"] }
+
+[patch.crates-io]
+laravel-rust = { path = "../vendor/laravel-rust-0.2.0" }
+laravel-rust-database = { path = "../vendor/laravel-rust-database-0.2.0" }
+laravel-rust-cache = { path = "../vendor/laravel-rust-cache-0.2.0" }
+
+[lints.rust]
+unsafe_code = "forbid"

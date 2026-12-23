@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="tools/fixture-tape/evidence/remaining-hosts/confirm/test_unconfirmed/replay/phpunit.xml" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.105657">
+    <testsuite name="Fixture replay" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.105657">
+      <testsuite name="Bavix\Wallet\Test\Units\Domain\ConfirmTest" file="tools/fixture-tape/evidence/remaining-hosts/confirm/test_unconfirmed/replay/ConfirmTest.php" tests="1" assertions="5" errors="0" failures="0" skipped="0" time="0.105657">
+        <testcase name="test_unconfirmed" file="tools/fixture-tape/evidence/remaining-hosts/confirm/test_unconfirmed/replay/ConfirmTest.php" line="170" class="Bavix\Wallet\Test\Units\Domain\ConfirmTest" classname="Bavix.Wallet.Test.Units.Domain.ConfirmTest" assertions="5" time="0.105657"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

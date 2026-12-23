@@ -1,0 +1,113 @@
+{
+  "status": "approved bounded SDKforever candidate source/provenance/actual13 evidence; not adopted/complete library integration",
+  "handoff": {
+    "path": "/private/tmp/jwallet-cache-forever/handoff.json",
+    "sha256": "80ab2682ce323da8831b2a310a06e44e5fbc63997a34392aa034a96cb98f21d6"
+  },
+  "patch": {
+    "path": "/private/tmp/jwallet-cache-forever/final.patch",
+    "sha256": "60db91678147a456d7505f90dc5efbb3df5fc8211250e66d9c0fc5c0745030f1",
+    "exact_addition_only_files": [
+      "laravel-rust-0.2.0/src/cache/database.rs",
+      "laravel-rust-cache-0.2.0/src/cache/failover.rs",
+      "laravel-rust-cache-0.2.0/src/cache/lazy.rs",
+      "laravel-rust-cache-0.2.0/src/cache/memory.rs",
+      "laravel-rust-cache-0.2.0/src/cache/redis.rs",
+      "laravel-rust-cache-0.2.0/src/cache/repository.rs",
+      "laravel-rust-cache-0.2.0/src/cache/store.rs"
+    ],
+    "all_pristine_archive_members_and_candidate_members_verified": true
+  },
+  "provenance": {
+    "archives": {
+      "laravel-rust-cache-0.2.0": {
+        "files": 18,
+        "archive_sha256": "b798ef2f522849597d97cd1e9a981fa8de61f35bcce22aaa191f8b5a687b58de",
+        "license_sha256": "281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4"
+      },
+      "laravel-rust-0.2.0": {
+        "files": 379,
+        "archive_sha256": "b0055cdf3fe891b3b74e60b7c5aad4964dbe264320c6a6bf88e248718f42d33f",
+        "license_sha256": "281080eccb42daf9a64c233280ce6e42582ce3caec2d0845bd8b3db9c4194fd4"
+      }
+    },
+    "source_pins_verified": 13,
+    "raw_artifact_digests_verified": 73,
+    "selected_registry_packages_exact_Root_subset": 404,
+    "root_registry_pristine_bytes_unchanged": true,
+    "Root_Cargo_lock_and_SDK13_not_modified": true
+  },
+  "actual": {
+    "baseline-v2/forever": {
+      "passed": 4,
+      "failed": 8,
+      "ids": [
+        "actual_custom_batch_override_is_used_once_and_retains_false",
+        "batch_serialization_finishes_before_any_store_write",
+        "configured_error_retains_actual_error_payload",
+        "configured_single_forever_retains_false_prefix_and_encoded_value",
+        "database_forever_single_and_batch_use_actual_ten_year_sql_expiration",
+        "default_batch_forwards_every_key_to_actual_forever_even_after_false",
+        "failover_retries_errors_and_memory_has_no_expiry",
+        "finite_and_zero_ttl_apis_remain_unchanged",
+        "forever_invalidates_actual_memoized_miss_and_cached_value",
+        "memory_batch_forever_retains_values_and_finite_replacement_expiry_is_removed",
+        "memory_forever_retains_value_after_controlled_ten_year_advance",
+        "ordinary_false_is_not_an_error_and_does_not_fail_over"
+      ]
+    },
+    "baseline-v2/redis": {
+      "passed": 0,
+      "failed": 1,
+      "ids": [
+        "actual_redis_forever_single_batch_and_overwrite_remove_px"
+      ]
+    },
+    "baseline-v2/guards": 2349,
+    "green-v1/forever": {
+      "passed": 12,
+      "failed": 0,
+      "ids": [
+        "actual_custom_batch_override_is_used_once_and_retains_false",
+        "batch_serialization_finishes_before_any_store_write",
+        "configured_error_retains_actual_error_payload",
+        "configured_single_forever_retains_false_prefix_and_encoded_value",
+        "database_forever_single_and_batch_use_actual_ten_year_sql_expiration",
+        "default_batch_forwards_every_key_to_actual_forever_even_after_false",
+        "failover_retries_errors_and_memory_has_no_expiry",
+        "finite_and_zero_ttl_apis_remain_unchanged",
+        "forever_invalidates_actual_memoized_miss_and_cached_value",
+        "memory_batch_forever_retains_values_and_finite_replacement_expiry_is_removed",
+        "memory_forever_retains_value_after_controlled_ten_year_advance",
+        "ordinary_false_is_not_an_error_and_does_not_fail_over"
+      ]
+    },
+    "green-v1/redis": {
+      "passed": 1,
+      "failed": 0,
+      "ids": [
+        "actual_redis_forever_single_batch_and_overwrite_remove_px"
+      ]
+    },
+    "green-v1/guards": 2349
+  },
+  "semantic_review": [
+    "Repository retains actual configuredbool includingfalse; nofalseaserror conversion",
+    "complete batch serialization beforebackendwrite; prefix/context/telemetry/memo route retained",
+    "Lazy/Arc/Erased wrappers forward actual overrides; defaultbatch calls everykey withoutboolshortcircuit; errors stop",
+    "Failover retriesErr only and preservesOkfalse",
+    "Memoryexpires_atNone and RedisplainSET removepriorfiniteexpiry; actualRedisPTTL-1/readback controlpasses",
+    "Database delegatesactualexistingSQLupsert at315360000s backend-specifictenyears, notinfinity",
+    "finite/zeroTTL APIs and existinglock code unchanged; no newlocksheldacrossawait"
+  ],
+  "baseline_qualification": "4readiness/regressionspass+9actualwrongvalues/falseacceptancesfail; setupcanonicalalias0commands and SchemaE0382 no-nativeattemptretainedexcluded. Latercallback/prefix/PTTL assertionsunreachedwherefirstassertionfailed, thenreachedgreen. Both testfiles exactbaseline-v2 togreen-v1 hashes.",
+  "runtime_qualification": "Independent read-only reconstruction/reconciliation, no QA rerun. ActualRust1.99.vV/2uniquecompiledtargets/12+1exactIDs/noignored, source2349equal pernativeepoch, ownedRedisPID/INFO/TERM-reap records verified. NoClippy/rustfmt/fullfeatureclaim.",
+  "remaining_boundaries": [
+    "Finite-onlycustomStore unsupportedforever default source-reviewed butnotseparateexecutedcontrol",
+    "ZeroTTL database absent-forget bool andfinite/clearactualbool closure remainseparate v2integration",
+    "NoMemcached/file/globalbackendparity, mathematicalinfinityorRootwalletnullableTTLimplementation claim"
+  ],
+  "blockers": [],
+  "jobs_or_Root_edits_by_QA": false,
+  "new_original_or_parity_credit": 0
+}

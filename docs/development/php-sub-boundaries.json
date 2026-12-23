@@ -1,0 +1,1412 @@
+{
+    "scope": "Read-only pinned PHP sub characterization, no Rust/primary/matched coverage",
+    "runtime": {
+        "php": "8.3.27",
+        "int_bytes": 8,
+        "precision": "14",
+        "serialize_precision": "-1",
+        "LC_NUMERIC": "C",
+        "calculator": "Brick\\Math\\Internal\\Calculator\\GmpCalculator"
+    },
+    "source_hashes": {
+        "src/Internal/Service/MathService.php": "daf03f41e70c0354b16538392cc1f700535535bfa6b0087a79c96de53db9312b",
+        "vendor/brick/math/src/BigDecimal.php": "ccf44c9e463182dd158190fd3b27b631ea7a58968505157e2bc715b61604515c",
+        "vendor/brick/math/src/BigNumber.php": "5a2a5ad1e73835fb200bbf1f959dbd36b8785b5e4a1c7c9ef505992130c08049",
+        "vendor/brick/math/src/Internal/DecimalHelper.php": "6884286a2dd2ebbba5d373140e2cca58d6efb8dd63b0868e517fb39eff4ad016",
+        "vendor/brick/math/src/Internal/Calculator.php": "a92ba12d6e6487ef8ee6cf435ede5b2d4f4d4684b7bca14aa9c133b842724655",
+        "vendor/brick/math/src/Internal/Calculator/NativeCalculator.php": "4980f1a9b620a8de0588a018276044ed20c01293c2a0254613094e81e1cb6c1a",
+        "vendor/brick/math/src/Internal/Calculator/GmpCalculator.php": "0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420",
+        "vendor/brick/math/src/Internal/CalculatorRegistry.php": "7047026d82935de4736cb9f2f73915a75c2e9a776c68476b72bd430cab115088",
+        "vendor/brick/math/src/RoundingMode.php": "1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d"
+    },
+    "source_files_verified_before_after": 432,
+    "brick_math_files_verified_before_after": 27,
+    "brick_math_source_manifest_sha256": "3f6f19f5799f7277736b92b26c0b81397b4c1d2a4656afbd5f2e5e75cab61da5",
+    "brick_math_reference": "2effe05d2177c451b86c6a073196a4034c02f211",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "case_count": 60,
+    "cases": [
+        {
+            "id": "primary_native_positive",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "1"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-4.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_native_mixed_sign",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-1"
+                },
+                {
+                    "type": "int",
+                    "value": "5"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-6.0000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_float_difference",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff2b851eb851eb8",
+                    "php_string_cast": "1.17"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "401351eb851eb852",
+                    "php_string_cast": "4.83"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-3.6600000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_float_mixed_sign",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "bff70a3d70a3d70a",
+                    "php_string_cast": "-1.44"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "4015b851eb851eb8",
+                    "php_string_cast": "5.43"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-6.8700000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_mixed_high_precision",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "4.331733759839529271053448625299468628"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "3ff6666666666666",
+                    "php_string_cast": "1.4"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "2.9317337598395292710534486252994686280000000000000000000000000000"
+            }
+        },
+        {
+            "id": "primary_high_precision_cancellation",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "5.731733759839529271053448625299468628"
+                },
+                {
+                    "type": "string",
+                    "value": "5.731733759839529271053448625299468627"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000000000000000000000000010000000000000000000000000000"
+            }
+        },
+        {
+            "id": "default_null_scale64",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": null,
+            "effective_scale": 64,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.20"
+                },
+                {
+                    "type": "string",
+                    "value": "3.400"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-2.2000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "explicit_zero_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.20"
+                },
+                {
+                    "type": "string",
+                    "value": "3.400"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-2"
+            }
+        },
+        {
+            "id": "explicit_upscale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 5,
+            "effective_scale": 5,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.20"
+                },
+                {
+                    "type": "string",
+                    "value": "3.400"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-2.20000"
+            }
+        },
+        {
+            "id": "constructor_scale2_default",
+            "method": "sub",
+            "constructor_scale": 2,
+            "requested_scale": null,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                },
+                {
+                    "type": "string",
+                    "value": "0.005"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.22"
+            }
+        },
+        {
+            "id": "explicit_override_constructor",
+            "method": "sub",
+            "constructor_scale": 2,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                },
+                {
+                    "type": "string",
+                    "value": "0.005"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.2290"
+            }
+        },
+        {
+            "id": "constructor_negative_scale_clamped",
+            "method": "sub",
+            "constructor_scale": -7,
+            "requested_scale": null,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.999"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1"
+            }
+        },
+        {
+            "id": "explicit_negative_scale_clamped",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": -2,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.999"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1"
+            }
+        },
+        {
+            "id": "native_min_scale_clamped",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": -9223372036854775808,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.999"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1"
+            }
+        },
+        {
+            "id": "negative_constructor_explicit_positive",
+            "method": "sub",
+            "constructor_scale": -7,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.234"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.23"
+            }
+        },
+        {
+            "id": "positive_down_not_half_up",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.999"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.99"
+            }
+        },
+        {
+            "id": "negative_down_not_floor",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1.999"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.99"
+            }
+        },
+        {
+            "id": "negative_small_becomes_unsigned_zero",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.009"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "difference_before_truncation",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.009"
+                },
+                {
+                    "type": "string",
+                    "value": "-0.009"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.01"
+            }
+        },
+        {
+            "id": "mixed_sign_difference_before_truncation",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.009"
+                },
+                {
+                    "type": "string",
+                    "value": "-0.019"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.01"
+            }
+        },
+        {
+            "id": "zero_preserves_requested_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2300"
+                },
+                {
+                    "type": "string",
+                    "value": "1.23"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000"
+            }
+        },
+        {
+            "id": "zero_sign_and_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-0.00"
+                },
+                {
+                    "type": "string",
+                    "value": "0.000"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00"
+            }
+        },
+        {
+            "id": "nonzero_right_zero_higher_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 3,
+            "effective_scale": 3,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.20"
+                },
+                {
+                    "type": "string",
+                    "value": "0.0000"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.200"
+            }
+        },
+        {
+            "id": "nonzero_right_zero_lower_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 3,
+            "effective_scale": 3,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1.2000"
+                },
+                {
+                    "type": "string",
+                    "value": "0.0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.200"
+            }
+        },
+        {
+            "id": "zero_left_nonzero_higher_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00"
+                },
+                {
+                    "type": "string",
+                    "value": "1.2345"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.2345"
+            }
+        },
+        {
+            "id": "zero_left_nonzero_lower_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 3,
+            "effective_scale": 3,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.00000"
+                },
+                {
+                    "type": "string",
+                    "value": "1.23"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-1.230"
+            }
+        },
+        {
+            "id": "native_positive_overflow_unbounded",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "9223372036854775807"
+                },
+                {
+                    "type": "int",
+                    "value": "-1"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "9223372036854775808"
+            }
+        },
+        {
+            "id": "native_negative_overflow_unbounded",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "-9223372036854775808"
+                },
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-9223372036854775809"
+            }
+        },
+        {
+            "id": "unbounded_1100_digit_borrow",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                    "type": "int",
+                    "value": "1"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+            }
+        },
+        {
+            "id": "positive_exponents_beyond1000",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e1001"
+                },
+                {
+                    "type": "string",
+                    "value": "9e1000"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "negative_exponents_beyond1000",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 1002,
+            "effective_scale": 1002,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1e-1001"
+                },
+                {
+                    "type": "string",
+                    "value": "2e-1001"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010"
+            }
+        },
+        {
+            "id": "scale130_retained",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 130,
+            "effective_scale": 130,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            }
+        },
+        {
+            "id": "rational_sum_requested_scale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/8"
+                },
+                {
+                    "type": "string",
+                    "value": "1/2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.3750"
+            }
+        },
+        {
+            "id": "negative_rational_sum",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 4,
+            "effective_scale": 4,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1/8"
+                },
+                {
+                    "type": "string",
+                    "value": "1/2"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.6250"
+            }
+        },
+        {
+            "id": "rational_truncate_toward_zero",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 2,
+            "effective_scale": 2,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "-1/8"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "-0.12"
+            }
+        },
+        {
+            "id": "float_precision14_boundary",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 14,
+            "effective_scale": 14,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff3c0ca428c59fb",
+                    "php_string_cast": "1.2345678901235"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "1.23456789012350"
+            }
+        },
+        {
+            "id": "float_tie_even_boundary",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "42a674e79c5fe500",
+                    "php_string_cast": "12345678901234"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "12345678901234"
+            }
+        },
+        {
+            "id": "float_scientific_trailing_zero",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 8,
+            "effective_scale": 8,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3e7ad7f29abcaf48",
+                    "php_string_cast": "1.0E-7"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000010"
+            }
+        },
+        {
+            "id": "float_smallest_subnormal",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 337,
+            "effective_scale": 337,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "0000000000000001",
+                    "php_string_cast": "4.9406564584125E-324"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584125"
+            }
+        },
+        {
+            "id": "float_max_finite_difference_unbounded",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7fefffffffffffff",
+                    "php_string_cast": "1.7976931348623E+308"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "ffefffffffffffff",
+                    "php_string_cast": "-1.7976931348623E+308"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "359538626972460000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "id": "float_negative_zero",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 3,
+            "effective_scale": 3,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "8000000000000000",
+                    "php_string_cast": "-0"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.000"
+            }
+        },
+        {
+            "id": "float_text_precision_cancellation",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 14,
+            "effective_scale": 14,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "3ff3c0ca428c59fb",
+                    "php_string_cast": "1.2345678901235"
+                },
+                {
+                    "type": "string",
+                    "value": "1.2345678901235"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0.00000000000000"
+            }
+        },
+        {
+            "id": "huge_zero_left_safe_downscale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "huge_zero_right_safe_downscale",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "maximum_target_zero_native_type_error_before_allocation",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 9223372036854775807,
+            "effective_scale": 9223372036854775807,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "TypeError",
+                "message": "str_pad(): Argument #2 ($length) must be of type int, float given",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": false
+            }
+        },
+        {
+            "id": "max_constructor_explicit_zero_override",
+            "method": "sub",
+            "constructor_scale": 9223372036854775807,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "returned": {
+                "type": "string",
+                "value": "0"
+            }
+        },
+        {
+            "id": "first_parse_error_precedes_max_target",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 9223372036854775807,
+            "effective_scale": 9223372036854775807,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "second_parse_error_precedes_max_target",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 9223372036854775807,
+            "effective_scale": 9223372036854775807,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_zero_still_parses_invalid_second",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_rounding_error_precedes_second_format",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "1/3"
+                },
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_format_precedes_second_rounding",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                },
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "second_rational_rounding_not_down_truncation",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "string",
+                    "value": "1/3"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\RoundingNecessaryException",
+                "message": "This rational number has a non-terminating decimal expansion and cannot be represented as a decimal without rounding.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "second_zero_denominator_number_format",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "1"
+                },
+                {
+                    "type": "string",
+                    "value": "1/0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The denominator of a rational number must not be zero.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_inf_precedes_second_format",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                },
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_format_precedes_second_inf",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "."
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "7ff0000000000000",
+                    "php_string_cast": "INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "second_negative_inf",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "int",
+                    "value": "0"
+                },
+                {
+                    "type": "float64_bits",
+                    "value": "fff0000000000000",
+                    "php_string_cast": "-INF"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"-INF\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "first_nan",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "float64_bits",
+                    "value": "7ff8000000000000",
+                    "php_string_cast": "NAN"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \"NAN\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_expanded_zero_size",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775807"
+                },
+                {
+                    "type": "int",
+                    "value": "0"
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The number exceeds the maximum number of 9223372036854775807 digits.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "invalid_exponent_before_second",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775808"
+                },
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "The exponent is too large to be represented as an integer.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        },
+        {
+            "id": "huge_zero_still_parses_invalid_second",
+            "method": "sub",
+            "constructor_scale": 64,
+            "requested_scale": 0,
+            "effective_scale": 0,
+            "inputs": [
+                {
+                    "type": "string",
+                    "value": "0e-9223372036854775806"
+                },
+                {
+                    "type": "string",
+                    "value": "."
+                }
+            ],
+            "thrown": {
+                "class": "Brick\\Math\\Exception\\NumberFormatException",
+                "message": "Value \".\" does not represent a valid number.",
+                "code": {
+                    "type": "int",
+                    "value": "0"
+                },
+                "previous": null,
+                "wallet_exception_interface": false,
+                "brick_math_exception_interface": true
+            }
+        }
+    ]
+}

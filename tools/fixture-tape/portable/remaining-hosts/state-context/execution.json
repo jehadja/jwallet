@@ -1,0 +1,97 @@
+{
+  "schema": "jwallet-php-state-context-fixture-suite-v1",
+  "source_before": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "source_after": {
+    "file_count": 432,
+    "manifest_sha256": "f771f046ac51bcbd77b381e15d76ae73acd0627024c4baa108a89a5ed7acab6a",
+    "composer_lock_sha256": "e7c71b78350f37e98f4f3d767c179608ac346f7cd7047237cddbb3c1d762151f",
+    "instrumentation_sha256": "01e5da287d2cc9d89995970f494c0503bbd85a9316abfaa2652b79065a43c1bb",
+    "runner_sha256": "c3eb185542ce8d644633e4462b1076bb6a8ee58b2c8da9411045c996b5104d00"
+  },
+  "fixture_profile": {
+    "app_timezone": "UTC",
+    "php_default_timezone": "UTC",
+    "php_version": "8.3.27",
+    "php_int_size": 8,
+    "precision": "14",
+    "serialize_precision": "-1"
+  },
+  "runtime_discovery_sha256": "271478ae227d44592a47061d4f5f22cd362c5c257dec69b5f6647dee4c863164",
+  "case_count": 9,
+  "case_set_matches_discovery": true,
+  "capture_assertions": 34,
+  "replay_assertions": 34,
+  "cases": [
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_basic_state_tracking",
+      "passed": true,
+      "evidence_sha256": "234c65e0609c5e9efd1182af0ca9893c417ba24bb7d7459b69134d1b7f40dd06",
+      "input_tape_path": "test_basic_state_tracking/capture.json",
+      "input_tape_sha256": "fbe6f79b64b471ff30c22cc8af3dcebcffcf0d3f7658ede37a88467053ea3cc3"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_custom_fields_supported",
+      "passed": true,
+      "evidence_sha256": "b1a87dc2d906bf2e1a484348770286d53a91171737c182669f5f039e4e5b3e4a",
+      "input_tape_path": "test_custom_fields_supported/capture.json",
+      "input_tape_sha256": "522b82fab061613232f5f32437eb6a38d0a276eba4bbbf4b70e2350fde477df3"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_empty_state_throws_on_missing_uuid",
+      "passed": true,
+      "evidence_sha256": "766911d898a94f1dc7f509883032eb9057d1eacf261d6511127b4c87170c44ee",
+      "input_tape_path": "test_empty_state_throws_on_missing_uuid/capture.json",
+      "input_tape_sha256": "4473c72ca25bcbca7af6022d58fab1b7f73eb51cdff3e0c12a45b7d2c55037e9"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_multiple_rollbacks_chain",
+      "passed": true,
+      "evidence_sha256": "df893b5f51e4162b0dc58107dc5176c7f8d2864e78809e5b024e84697d41faa0",
+      "input_tape_path": "test_multiple_rollbacks_chain/capture.json",
+      "input_tape_sha256": "d4619a6137b7edd6e672a24d12d8e3be40cef5ea8c13d6d6fa123c54a1684c1f"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_no_state_leakage_between_separate_wallets",
+      "passed": true,
+      "evidence_sha256": "7c834f359abea285f8c26b803d81d2276a2af1cd230083a72120989e60de2d48",
+      "input_tape_path": "test_no_state_leakage_between_separate_wallets/capture.json",
+      "input_tape_sha256": "265328590fd15642dae1285be58b26c99c5af41f5fac2b77267e2bdbb7ea93af"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_reset_clears_all_state",
+      "passed": true,
+      "evidence_sha256": "365ebf68ea1817d33d4cadb42fefed1be787789b3e22dafd9f0ffd0a2640f6f6",
+      "input_tape_path": "test_reset_clears_all_state/capture.json",
+      "input_tape_sha256": "3e9e827b0812ba7a9d9fb678f10ecc64e21455c9df0fec4ec936d0f4c6d01ecb"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_rollback_clears_state",
+      "passed": true,
+      "evidence_sha256": "0ca1ed447cde45e5cfb40d1ff8eb83eb664c70d6337ae3d5d5fece33b418f7f5",
+      "input_tape_path": "test_rollback_clears_state/capture.json",
+      "input_tape_sha256": "1c59b978b5aaff396a91ec3ded1f0e46d23ae7b818c9563690c7bcf1f63405a4"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_snapshot_preserves_original_state",
+      "passed": true,
+      "evidence_sha256": "54eb82afb1623daf2df22c105da26c06933b1971d5a46f63f8553c34b1148159",
+      "input_tape_path": "test_snapshot_preserves_original_state/capture.json",
+      "input_tape_sha256": "6718001b970a0c4881214e53841b2a9392e09fdb2c2d72aa7d9cfda22dafb2c6"
+    },
+    {
+      "case_id": "Bavix\\Wallet\\Test\\Units\\Domain\\StateContextTest::test_state_tracking_sequence",
+      "passed": true,
+      "evidence_sha256": "f900671d3a43343d861af3cef6c9becaa83537d2dbb3836d719796fe2773cc93",
+      "input_tape_path": "test_state_tracking_sequence/capture.json",
+      "input_tape_sha256": "fdf00a4232dc6b1e922788388bbfcead9c4085b6a10bd155d7da5f1e70aca809"
+    }
+  ],
+  "gate_passed": true,
+  "limitation": "PHP capture/replay input proof only; no Rust wallet execution or matched cases."
+}
