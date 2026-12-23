@@ -130,7 +130,7 @@ impl PaymentService {
     ) -> Result<PaymentTransfers, Error> {
         match self.pay_cart(_customer, _cart, _force).await {
             Ok(transfers) => Ok(transfers),
-            Err(error) if error.origin() == crate::ErrorOrigin::Package => Ok(vec![]),
+            Err(error) if error.can_suppress() => Ok(vec![]),
             Err(error) => Err(error),
         }
     }
@@ -158,7 +158,7 @@ impl PaymentService {
     ) -> Result<bool, Error> {
         match self.refund_cart(_customer, _cart, _force, _gifts).await {
             Ok(value) => Ok(value),
-            Err(error) if error.origin() == crate::ErrorOrigin::Package => Ok(false),
+            Err(error) if error.can_suppress() => Ok(false),
             Err(error) => Err(error),
         }
     }
@@ -402,6 +402,39 @@ impl PaymentService {
         force: bool,
         gifts: bool,
     ) -> Result<bool, Error> {
+        let connection = laravel::resolve::<crate::database::ConnectionService>()
+            .await
+            .map_err(Error::from_framework_transport)?;
+        if !connection.get().in_transaction() {
+            return self.reverse_atomic(customer, basket, force, gifts).await;
+        }
+        // A parent transaction may catch an error or commit after a false
+        // result. Give this refund its own rollback boundary in either case.
+        let scope = Arc::new(());
+        let result = connection
+            .get()
+            .transaction(async |_| {
+                if self.reverse_atomic(customer, basket, force, gifts).await? {
+                    Ok(())
+                } else {
+                    Err(crate::database::refund_rollback(scope.clone()))
+                }
+            })
+            .await;
+        match result {
+            Ok(()) => Ok(true),
+            Err(error) if crate::database::is_refund_rollback(&error, &scope) => Ok(false),
+            Err(error) => Err(Error::from_framework_transport(error)),
+        }
+    }
+
+    async fn reverse_atomic(
+        &self,
+        customer: &dyn Customer,
+        basket: &dyn crate::basket::BasketContract,
+        force: bool,
+        gifts: bool,
+    ) -> Result<bool, Error> {
         let atomic = laravel::resolve::<crate::atomic::AtomicService>()
             .await
             .map_err(Error::from_framework_transport)?;
@@ -447,10 +480,10 @@ impl PaymentService {
                 }
                 let mut prepared = Vec::with_capacity(purchases.len());
                 let mut ids = Vec::with_capacity(purchases.len());
-                let mut purchases = purchases.into_iter();
+                let mut selected = purchases.iter();
                 for (_, item) in basket.items() {
                     for product in item.get_items()? {
-                        let transfer = purchases
+                        let transfer = selected
                             .next()
                             .ok_or_else(|| Error::runtime("Missing selected purchase"))?;
                         ids.push(crate::persistence::integer_key(transfer.key().as_ref())?);
@@ -496,6 +529,7 @@ impl PaymentService {
                 if prepared.is_empty() {
                     return Err(Error::runtime("There are no transfers to be refunded"));
                 }
+                crate::persistence::lock_refund(&purchases, &prepared).await?;
                 if !force {
                     wallet.check_transfers(&prepared).await?;
                 }

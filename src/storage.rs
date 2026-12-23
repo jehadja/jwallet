@@ -7,9 +7,18 @@ pub trait StorageOperations: Send + Sync {
     async fn sync(&self, key: &str, value: NumberInput) -> Result<bool, Error>;
     async fn get(&self, key: &str) -> Result<String, Error>;
     async fn forget(&self, key: &str) -> Result<bool, Error>;
+    /// Clear the entire backing store. Use [`Self::forget`] for one wallet.
     async fn flush(&self) -> Result<bool, Error>;
     async fn multi_get(&self, keys: &[String]) -> Result<Vec<(String, String)>, Error>;
     async fn multi_sync(&self, values: Vec<(String, NumberInput)>) -> Result<bool, Error>;
+    /// Publish precomputed totals and return keys in balance-event order.
+    async fn publish(&self, values: Vec<(String, NumberInput)>) -> Result<Vec<String>, Error> {
+        let keys = values.iter().map(|(key, _)| key.clone()).collect();
+        if !self.multi_sync(values).await? {
+            return Err(Error::runtime("Wallet balance cache write failed"));
+        }
+        Ok(keys)
+    }
     async fn increase(&self, key: &str, value: NumberInput) -> Result<String, Error>;
     async fn multi_increase(
         &self,
@@ -103,6 +112,11 @@ impl StorageService {
             .expect("one requested cache key produces one value")
             .1)
     }
+    /// Clear the entire backing store, including unrelated cache keys.
+    ///
+    /// Redis clears the selected logical database regardless of key prefixes.
+    /// Restrict this operation to maintenance on an isolated balance store.
+    /// Use [`Self::forget`] with a wallet UUID for scoped eviction.
     pub async fn flush(&self) -> Result<bool, Error> {
         self.cache
             .clear_with_result()
@@ -216,6 +230,11 @@ impl StorageServiceLockDecorator {
             .map(|(_, value)| value)
             .ok_or_else(|| Error::missing_records(vec![key.to_owned()]))
     }
+    /// Clear the entire backing store, including unrelated cache keys.
+    ///
+    /// Redis clears the selected logical database regardless of key prefixes.
+    /// Restrict this operation to maintenance on an isolated balance store.
+    /// Use [`Self::forget`] with a wallet UUID for scoped eviction.
     pub async fn flush(&self) -> Result<bool, Error> {
         self.storage.flush().await
     }
@@ -323,6 +342,28 @@ impl StorageOperations for StorageServiceLockDecorator {
     }
     async fn multi_sync(&self, values: Vec<(String, NumberInput)>) -> Result<bool, Error> {
         Self::multi_sync(self, values).await
+    }
+    async fn publish(&self, values: Vec<(String, NumberInput)>) -> Result<Vec<String>, Error> {
+        let mut keys: Vec<_> = values.iter().map(|(key, _)| key.clone()).collect();
+        keys.sort_unstable();
+        self.with_locks(&keys, async || {
+            // Preserve multi_get's state-hit-first order without reading the
+            // cache again after SQL has already written the new balances.
+            let mut found = Vec::with_capacity(values.len());
+            let mut missing = Vec::new();
+            for (key, value) in values {
+                if let Some(state) = &self.state
+                    && state.get(&key).await?.is_some()
+                {
+                    found.push((key, value));
+                } else {
+                    missing.push((key, value));
+                }
+            }
+            found.extend(missing);
+            self.storage.publish(found).await
+        })
+        .await
     }
     async fn increase(&self, key: &str, value: NumberInput) -> Result<String, Error> {
         Self::increase(self, key, value).await

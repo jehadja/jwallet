@@ -274,3 +274,60 @@ async fn resave_after_ledger_removal_cannot_resurrect_the_cached_balance(
     assert_eq!(wallet.balance().await.unwrap(), "0");
     assert!(wallet.withdraw(1, None, true).await.is_err());
 }
+
+#[laravel::test(app = crate::support::create_app)]
+async fn integrity_stale_wallet_cannot_modify_reused_key(_app: laravel::Application) {
+    let wallet = UserFactory::create().await.unwrap().wallet().await.unwrap();
+    wallet.save().await.unwrap();
+    let other = UserFactory::create().await.unwrap().wallet().await.unwrap();
+    assert_eq!(
+        wallet
+            .new_query()
+            .where_key(wallet.key())
+            .update(serde_json::json!({"uuid":other.uuid()}))
+            .await
+            .unwrap(),
+        1
+    );
+    wallet
+        .record_state()
+        .unwrap()
+        .set_attribute("name", A::Text("stale".to_owned()));
+    assert!(wallet.save().await.is_err());
+    assert!(jwallet::persistence::read_balance(&wallet).await.is_err());
+    assert!(
+        jwallet::persistence::write_balance(&wallet, "42")
+            .await
+            .is_err()
+    );
+    assert!(!wallet.force_delete().await.unwrap());
+    let fresh = jwallet::persistence::find_wallet_by_id(wallet.key().as_ref())
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(fresh.uuid(), other.uuid());
+    assert_ne!(fresh.name(), "stale");
+    assert_eq!(balance(&fresh), "0");
+}
+
+#[laravel::test(app = crate::support::create_app)]
+async fn integrity_stale_owner_cannot_delete_or_debit_reassigned_wallet(
+    _app: laravel::Application,
+) {
+    let user = UserFactory::create().await.unwrap();
+    user.deposit(50).await.unwrap();
+    let wallet = user.wallet().await.unwrap();
+    let tables = jwallet::persistence::tables();
+    laravel::db::table(tables.physical(&tables.wallet))
+        .filter(laravel::db::col("id").eq(key(&wallet)))
+        .update(laravel::db::values! {holder_id: 990045_i64})
+        .await
+        .unwrap();
+    assert!(wallet.withdraw(5, None, true).await.is_err());
+    assert!(!wallet.force_delete().await.unwrap());
+    let fresh = jwallet::persistence::find_wallet_by_id(wallet.key().as_ref())
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(balance(&fresh), "50");
+}

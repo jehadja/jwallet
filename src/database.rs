@@ -281,3 +281,13 @@ fn take_result<T>(slot: Option<T>) -> Result<T, Error> {
         )
     })
 }
+
+pub(crate) fn refund_rollback(scope: Arc<()>) -> laravel::Error {
+    ResultRollback { scope }.into()
+}
+
+pub(crate) fn is_refund_rollback(error: &laravel::Error, scope: &Arc<()>) -> bool {
+    error
+        .downcast_ref::<ResultRollback>()
+        .is_some_and(|signal| Arc::ptr_eq(&signal.scope, scope))
+}

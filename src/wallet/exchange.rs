@@ -28,18 +28,10 @@ impl WalletService {
                         MinorAmount::Integer(value) => value.to_string(),
                         MinorAmount::Text(value) => value,
                     };
+                    self.check_minor_text(&amount)?;
                     if !force {
                         self.check_potential_for(WalletTarget::Wallet(from), &amount, false)
                             .await?;
-                        return Box::pin(self.exchange_operation(
-                            from,
-                            to,
-                            amount.into(),
-                            extra,
-                            true,
-                        ))
-                        .await
-                        .map(crate::database::OrdinaryValue::new);
                     }
                     let (withdraw_option, deposit_option, uuid, extra) =
                         self.transfer_options(extra)?;
@@ -70,7 +62,9 @@ impl WalletService {
                             to,
                             &receiver,
                             self.math.floor(
-                                self.math.mul(amount.into(), rate.into(), Some(1))?.into(),
+                                self.math
+                                    .mul(amount.clone().into(), rate.into(), Some(1))?
+                                    .into(),
                             )?,
                             TransactionType::Deposit,
                             deposit_option,
@@ -87,6 +81,9 @@ impl WalletService {
                         uuid,
                         extra,
                     };
+                    if !force {
+                        self.check_prepared_debit(&prepared, &amount).await?;
+                    }
                     self.apply_transfers(vec![prepared])
                         .await?
                         .into_iter()

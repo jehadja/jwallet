@@ -158,3 +158,76 @@ async fn repository_count_mismatch_returns_false_and_rolls_back_refund_finances(
         TransferStatus::Paid
     );
 }
+
+#[laravel::test(app=override_app)]
+async fn refused_refund_rolls_back_inside_application_transaction(_app: laravel::Application) {
+    let buyer = BuyerFactory::create().await.unwrap();
+    let product = ItemFactory::create("replaceable refund", 10, 2)
+        .await
+        .unwrap();
+    buyer.deposit(100).await.unwrap();
+    let payment = laravel::resolve::<PaymentService>().await.unwrap();
+    let purchased = payment.pay(&buyer, &product, false).await.unwrap();
+    let receiver = laravel::resolve::<dyn jwallet::cast::WalletCast>()
+        .await
+        .unwrap()
+        .get_wallet(jwallet::models::WalletTarget::Holder(&product), true)
+        .await
+        .unwrap();
+    assert_eq!(buyer.balance_int().await.unwrap(), 89);
+    assert_eq!(receiver.balance_int().await.unwrap(), 11);
+    let repo = laravel::resolve::<RefusingTransferRepository>()
+        .await
+        .unwrap();
+    repo.refuse.store(true, Ordering::SeqCst);
+    laravel::db::default_connection()
+        .unwrap()
+        .transaction(async |_| {
+            assert!(
+                !payment
+                    .refund(&buyer, &product, false, false)
+                    .await
+                    .unwrap()
+            );
+            Ok::<(), laravel::Error>(())
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        *repo.calls.lock().unwrap(),
+        vec![(TransferStatus::Refund, vec![key(purchased.key())])]
+    );
+    assert_eq!(buyer.balance_int().await.unwrap(), 89);
+    assert_eq!(receiver.balance_int().await.unwrap(), 11);
+    let tables = jwallet::persistence::tables();
+    assert_eq!(
+        laravel::db::table(tables.physical(&tables.transaction))
+            .count()
+            .await
+            .unwrap(),
+        3
+    );
+    assert_eq!(
+        laravel::db::table(tables.physical(&tables.transfer))
+            .count()
+            .await
+            .unwrap(),
+        1
+    );
+    assert_eq!(
+        laravel::db::table(tables.physical(&tables.purchase))
+            .filter(laravel::db::col("status").eq("paid"))
+            .count()
+            .await
+            .unwrap(),
+        1
+    );
+    assert_eq!(
+        jwallet::persistence::transfer_by_id(purchased.key().as_ref())
+            .await
+            .unwrap()
+            .unwrap()
+            .status(),
+        TransferStatus::Paid
+    );
+}

@@ -452,3 +452,81 @@ async fn selected_transfer_lazy_policy_runs_before_receiver_wallet_or_identifier
     assert!(state.calls.lock().unwrap().is_empty());
     assert_eq!(sender.balance_int().await.unwrap(), 100);
 }
+
+#[laravel::test(app=app)]
+async fn large_transfer_batches_keep_links_and_roll_back_late_duplicates(
+    _app: laravel::Application,
+) {
+    use jwallet::transfer::{Extra, TransferExtra};
+
+    let sender = BuyerFactory::create().await.unwrap();
+    let receiver = BuyerFactory::create().await.unwrap();
+    sender.deposit(2000).await.unwrap();
+    receiver.deposit(1).await.unwrap();
+    let from = sender.wallet().await.unwrap();
+    let to = receiver.wallet().await.unwrap();
+    let state = laravel::resolve::<State>().await.unwrap();
+    let tables = laravel::resolve::<jwallet::config::WalletTables>()
+        .await
+        .unwrap();
+    let transfers = laravel::db::table(tables.physical(&tables.transfer));
+    let starting_rows = row_count().await;
+    let mut total = 0;
+    for (size, duplicate) in [(499, false), (500, false), (600, false), (600, true)] {
+        state.reset(Failure::None);
+        let uuid = |index: i64| format!("018bcfe5-6800-7000-8000-{:012}", total + index);
+        let batch = (0..size)
+            .map(|index| TransferCommand {
+                from: WalletTarget::Wallet(&from),
+                to: WalletTarget::Wallet(&to),
+                amount: 1.into(),
+                unit: AmountUnit::Minor,
+                extra: Some(TransferExtra::Options(Box::new(Extra {
+                    deposit: None,
+                    withdraw: None,
+                    uuid: Some(uuid(if duplicate && index == size - 1 {
+                        0
+                    } else {
+                        index
+                    })),
+                    extra: None,
+                }))),
+            })
+            .collect();
+        let result = TransferQueryHandler.apply(batch).await;
+        if duplicate {
+            let error = rejected(result);
+            assert_eq!(error.kind(), ErrorKind::TransactionFailed);
+            assert!(state.transaction_events.lock().unwrap().is_empty());
+            assert!(state.balance_events.lock().unwrap().is_empty());
+        } else {
+            let result = result.unwrap_or_else(|err| panic!("{size} transfers failed: {err}"));
+            assert_eq!(result.len(), size as usize);
+            for (index, (key, transfer)) in result.iter().enumerate() {
+                assert_eq!(*key, uuid(index as i64));
+                assert_eq!(transfer.withdraw().await.unwrap().unwrap().amount(), "-1");
+                assert_eq!(transfer.deposit().await.unwrap().unwrap().amount(), "1");
+            }
+            assert_eq!(
+                state.transaction_events.lock().unwrap().len(),
+                size as usize * 2
+            );
+            assert_eq!(state.balance_events.lock().unwrap().len(), 2);
+            total += size;
+        }
+        assert_eq!(row_count().await, starting_rows + 2 * total as u64);
+        assert_eq!(transfers.count().await.unwrap(), total as u64);
+        assert_eq!(persisted(&from).await, (2000 - total).to_string());
+        assert_eq!(persisted(&to).await, (1 + total).to_string());
+        assert_eq!(from.balance_int().await.unwrap(), 2000 - total);
+        assert_eq!(to.balance_int().await.unwrap(), 1 + total);
+        assert_eq!(
+            from.available_balance().await.unwrap(),
+            (2000 - total).to_string()
+        );
+        assert_eq!(
+            to.available_balance().await.unwrap(),
+            (1 + total).to_string()
+        );
+    }
+}

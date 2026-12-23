@@ -543,3 +543,150 @@ async fn automatic_restore_reports_the_reconciled_balance_once(_app: laravel::Ap
         ]
     );
 }
+
+#[laravel::test(app = recording_app)]
+async fn integrity_safe_transfer_reports_committed_listener_failure(_app: laravel::Application) {
+    let sender = UserFactory::create().await.unwrap();
+    let recipient = UserFactory::create().await.unwrap();
+    sender.deposit(100).await.unwrap();
+    recipient
+        .wallet()
+        .await
+        .unwrap()
+        .save_or_fail()
+        .await
+        .unwrap();
+    let log = laravel::resolve::<EventLog>().await.unwrap();
+    let expected = Error::from_package(ListenerFailure);
+    *log.balance_failure.lock().unwrap() = Some(expected.clone());
+    let result = sender.safe_transfer(&recipient, 30).await;
+    let tables = laravel::resolve::<WalletTables>().await.unwrap();
+    for (name, count) in [(&tables.transfer, 1), (&tables.transaction, 3)] {
+        assert_eq!(
+            laravel::db::table(tables.physical(name))
+                .count()
+                .await
+                .unwrap(),
+            count
+        );
+    }
+    for (owner, balance) in [(&sender, "70"), (&recipient, "30")] {
+        assert_eq!(
+            laravel::db::table(tables.physical(&tables.wallet))
+                .filter(laravel::db::col("id").eq(key(owner.wallet().await.unwrap().key())))
+                .value::<String>("balance")
+                .await
+                .unwrap()
+                .as_deref(),
+            Some(balance)
+        );
+    }
+    let Err(error) = result else {
+        panic!("safe transfer hid the acknowledged commit")
+    };
+    assert!(error.sql_commit_acknowledged());
+    assert!(error.same_instance(&expected));
+    assert!(
+        Error::runtime("wrapper")
+            .with_previous(error)
+            .sql_commit_acknowledged()
+    );
+}
+
+#[laravel::test(app = recording_app)]
+async fn integrity_safe_confirm_reports_committed_listener_failure(_app: laravel::Application) {
+    let user = UserFactory::create().await.unwrap();
+    let pending = user.deposit_with_options(25, None, false).await.unwrap();
+    let log = laravel::resolve::<EventLog>().await.unwrap();
+    let expected = Error::from_package(ListenerFailure);
+    *log.balance_failure.lock().unwrap() = Some(expected.clone());
+    let result = user.wallet().await.unwrap().safe_confirm(&pending).await;
+    assert_eq!(user.balance_int().await.unwrap(), 25);
+    assert!(pending.confirmed());
+    let error = result.expect_err("safe confirm hid the acknowledged commit");
+    assert!(error.sql_commit_acknowledged());
+    assert!(error.same_instance(&expected));
+}
+
+#[laravel::test(app = recording_app)]
+async fn replay_after_committed_listener_failure_moves_money_only_once(_app: laravel::Application) {
+    let sender = UserFactory::create().await.unwrap();
+    let recipient = UserFactory::create().await.unwrap();
+    sender.deposit(100).await.unwrap();
+    let from = sender.wallet().await.unwrap();
+    let to = recipient.wallet().await.unwrap();
+    to.save_or_fail().await.unwrap();
+    let service = laravel::resolve::<jwallet::wallet::WalletService>()
+        .await
+        .unwrap();
+    let log = laravel::resolve::<EventLog>().await.unwrap();
+    *log.balance_failure.lock().unwrap() = Some(Error::from_package(ListenerFailure));
+    let key = laravel::str::uuid();
+    let result = service.transfer_once(&from, &to, 30, key, None).await;
+    let Err(error) = result else {
+        panic!("expected a listener failure")
+    };
+    assert!(error.sql_commit_acknowledged());
+    *log.balance_failure.lock().unwrap() = None;
+    let record = service
+        .transfer_once(&from, &to, 30, key, None)
+        .await
+        .unwrap();
+    assert_eq!(record.uuid(), key.to_string());
+    assert_eq!(from.available_balance().await.unwrap(), "70");
+    assert_eq!(to.available_balance().await.unwrap(), "30");
+    assert_eq!(from.balance_int().await.unwrap(), 70);
+    assert_eq!(to.balance_int().await.unwrap(), 30);
+}
+
+#[laravel::test(app = recording_app)]
+async fn explicit_leg_uuids_preserve_reference_transaction_event_order(_app: laravel::Application) {
+    use jwallet::{
+        models::WalletTarget,
+        transfer::{Extra, TransferExtra, TransferLegInput, TransferOption},
+        wallet::WalletService,
+    };
+    let sender = UserFactory::create().await.unwrap();
+    let recipient = UserFactory::create().await.unwrap();
+    sender.deposit(1000).await.unwrap();
+    let log = laravel::resolve::<EventLog>().await.unwrap();
+    log.take();
+    let leg = |uuid: &str, confirmed| {
+        Some(TransferLegInput::Option(TransferOption {
+            meta: None,
+            confirmed,
+            uuid: Some(uuid.to_owned()),
+        }))
+    };
+    let result = laravel::resolve::<WalletService>()
+        .await
+        .unwrap()
+        .transfer(
+            WalletTarget::Holder(&sender),
+            WalletTarget::Holder(&recipient),
+            500,
+            Some(TransferExtra::Options(Box::new(Extra {
+                deposit: leg("018bcfe5-6800-7000-8000-000000000001", true),
+                withdraw: leg("018bcfe5-6800-7000-8000-000000000002", false),
+                uuid: None,
+                extra: None,
+            }))),
+        )
+        .await
+        .unwrap();
+    let events: Vec<_> = log
+        .take()
+        .into_iter()
+        .filter_map(|event| match event {
+            Observed::Transaction { id, .. } => Some(id),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        events,
+        vec![
+            key(result.deposit().await.unwrap().unwrap().key()),
+            key(result.withdraw().await.unwrap().unwrap().key())
+        ]
+    );
+}

@@ -225,7 +225,7 @@ async fn refresh_balance_counts_only_confirmed_live_exact_amounts(_app: laravel:
     );
 }
 
-#[laravel::test(app = crate::support::create_app)]
+#[laravel::test(app = crate::fractional_pending_checks::legacy_app)]
 async fn empty_and_large_filtered_sums_remain_exact(_app: laravel::Application) {
     assert_eq!(exact(Transaction::query().sum_amount().await.unwrap()), "0");
     let user = UserFactory::create().await.unwrap();

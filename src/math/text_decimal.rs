@@ -14,18 +14,34 @@ struct Decimal {
 
 /// Exact stored-value aggregation, independent of configured service scale or overrides.
 pub(crate) fn exact_sum(values: impl IntoIterator<Item = String>) -> Result<String, Error> {
-    let mut sum = Decimal {
-        coefficient: BigInt::zero(),
-        scale: 0,
-    };
+    let mut sum = ExactSum::new();
     for value in values {
+        sum.push(value)?;
+    }
+    sum.finish()
+}
+
+/// Accumulate exact ledger text from a query cursor. Normalize only once at
+/// the end, regardless of how the driver batches the rows.
+pub(crate) struct ExactSum(Decimal);
+
+impl ExactSum {
+    pub(crate) fn new() -> Self {
+        Self(Decimal {
+            coefficient: BigInt::zero(),
+            scale: 0,
+        })
+    }
+
+    pub(crate) fn push(&mut self, value: String) -> Result<(), Error> {
+        let sum = &mut self.0;
         let mut value = from_number(NumberInput::Text(value))?;
         if sum.coefficient.is_zero() {
-            sum = value;
-            continue;
+            *sum = value;
+            return Ok(());
         }
         if value.coefficient.is_zero() {
-            continue;
+            return Ok(());
         }
         if sum.scale > value.scale {
             let difference = sum
@@ -42,15 +58,20 @@ pub(crate) fn exact_sum(values: impl IntoIterator<Item = String>) -> Result<Stri
             sum.scale = value.scale;
         }
         sum.coefficient += value.coefficient;
+        Ok(())
     }
-    if sum.coefficient.is_zero() {
-        return Ok("0".to_owned());
+
+    pub(crate) fn finish(self) -> Result<String, Error> {
+        let mut sum = self.0;
+        if sum.coefficient.is_zero() {
+            return Ok("0".to_owned());
+        }
+        while sum.scale > 0 && sum.coefficient.is_multiple_of(&BigInt::from(10_u8)) {
+            sum.coefficient /= 10_u8;
+            sum.scale -= 1;
+        }
+        sum.signed_string()
     }
-    while sum.scale > 0 && sum.coefficient.is_multiple_of(&BigInt::from(10_u8)) {
-        sum.coefficient /= 10_u8;
-        sum.scale -= 1;
-    }
-    sum.signed_string()
 }
 
 pub(crate) fn formatter_int(value: NumberInput, decimal_places: i64) -> Result<String, Error> {
@@ -552,6 +573,22 @@ pub(super) fn compare(first: NumberInput, second: NumberInput) -> Result<i64, Er
         std::cmp::Ordering::Equal => 0,
         std::cmp::Ordering::Greater => 1,
     })
+}
+
+/// Test the exact parsed coefficient, independent of the configured arithmetic scale.
+pub(crate) fn is_integral(value: &str) -> Result<bool, Error> {
+    let digits = value.strip_prefix(['-', '+']).unwrap_or(value);
+    if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) {
+        return Ok(true);
+    }
+    let Decimal { coefficient, scale } = parse_text(value)?;
+    if scale == 0 || coefficient.is_zero() {
+        return Ok(true);
+    }
+    // Avoid allocating 10^scale for tiny scientific-notation inputs.
+    let digits = coefficient.to_str_radix(10);
+    Ok(digits.len() - digits.trim_end_matches('0').len()
+        >= usize::try_from(scale).map_err(|_| representation_invariant())?)
 }
 
 fn from_number(value: NumberInput) -> Result<Decimal, Error> {

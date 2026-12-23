@@ -89,28 +89,67 @@ impl<'a> TransferCommand<'a> {
 #[derive(Default)]
 pub struct TransactionQueryHandler;
 impl TransactionQueryHandler {
-    pub async fn apply(
+    /// Check cumulative debits against balance and credit under the wallet locks.
+    pub async fn apply_checked(
         &self,
         queries: Vec<TransactionCommand<'_>>,
     ) -> Result<Vec<(String, Arc<Transaction>)>, Error> {
         laravel::resolve::<crate::wallet::WalletService>()
             .await
             .map_err(Error::from_framework_transport)?
-            .transaction_commands(queries)
+            .transaction_commands(queries, true)
+            .await
+    }
+    /// Apply a checked batch. Use [`Self::force_apply`] for explicitly authorized overdrafts.
+    pub async fn apply(
+        &self,
+        queries: Vec<TransactionCommand<'_>>,
+    ) -> Result<Vec<(String, Arc<Transaction>)>, Error> {
+        self.apply_checked(queries).await
+    }
+    /// Apply a trusted batch without a funds check. Amount validation still applies.
+    pub async fn force_apply(
+        &self,
+        queries: Vec<TransactionCommand<'_>>,
+    ) -> Result<Vec<(String, Arc<Transaction>)>, Error> {
+        laravel::resolve::<crate::wallet::WalletService>()
+            .await
+            .map_err(Error::from_framework_transport)?
+            .transaction_commands(queries, false)
             .await
     }
 }
 #[derive(Default)]
 pub struct TransferQueryHandler;
 impl TransferQueryHandler {
-    pub async fn apply(
+    /// Check cumulative debits against balance and credit under the wallet locks.
+    pub async fn apply_checked(
         &self,
         queries: Vec<TransferCommand<'_>>,
     ) -> Result<Vec<(String, Arc<Transfer>)>, Error> {
         laravel::resolve::<crate::wallet::WalletService>()
             .await
             .map_err(Error::from_framework_transport)?
-            .transfer_commands(queries)
+            .transfer_commands(queries, true)
+            .await
+    }
+    /// Compatibility with the upstream low-level handler. Overdrafts are allowed.
+    /// Use [`Self::apply_checked`] for ordinary customer operations.
+    pub async fn apply(
+        &self,
+        queries: Vec<TransferCommand<'_>>,
+    ) -> Result<Vec<(String, Arc<Transfer>)>, Error> {
+        self.force_apply(queries).await
+    }
+    /// Apply a trusted batch without a funds check. Amount validation still applies.
+    pub async fn force_apply(
+        &self,
+        queries: Vec<TransferCommand<'_>>,
+    ) -> Result<Vec<(String, Arc<Transfer>)>, Error> {
+        laravel::resolve::<crate::wallet::WalletService>()
+            .await
+            .map_err(Error::from_framework_transport)?
+            .transfer_commands(queries, false)
             .await
     }
 }

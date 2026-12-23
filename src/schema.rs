@@ -37,7 +37,7 @@ pub(crate) async fn transactions(tx: &mut AnyTransaction<'_>) -> laravel::Result
                 .foreign_id("wallet_id")
                 .references(tables.physical(&tables.wallet))
                 .cascade_on_delete();
-            table.string("type").index();
+            table.enumeration("type", ["deposit", "withdraw"]).index();
             table.text("amount");
             table.boolean("confirmed");
             table.json("meta").nullable();
@@ -74,8 +74,12 @@ pub(crate) async fn transfers(tx: &mut AnyTransaction<'_>) -> laravel::Result<()
                 .foreign_id("to_id")
                 .references(tables.physical(&tables.wallet))
                 .cascade_on_delete();
-            table.string("status").index();
-            table.string("status_last").nullable();
+            let states = ["exchange", "transfer", "paid", "refund", "gift"];
+            table
+                .enumeration("status", states)
+                .default("transfer")
+                .index();
+            table.enumeration("status_last", states).nullable();
             table.text("discount").default("0");
             table.text("fee").default("0");
             table.json("extra").nullable();
@@ -106,6 +110,17 @@ pub(crate) async fn purchases(tx: &mut AnyTransaction<'_>) -> laravel::Result<()
             table.timestamps();
             table.index(["from_id", "to_id", "status", "id"]);
             table.index(["to_id", "status", "id"]);
+        })
+        .await
+}
+
+pub(crate) async fn transfer_history_index(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+    let tables = laravel::config()
+        .section::<crate::config::WalletTables>()
+        .clone();
+    tx.schema()
+        .alter(tables.physical(&tables.transfer), |table| {
+            table.index(["from_id", "to_id", "deleted_at", "id"]);
         })
         .await
 }

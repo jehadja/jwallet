@@ -53,8 +53,7 @@ impl PurchaseQueryHandler {
             .await
             .map_err(Error::from_framework_transport)?;
         let mut mapped = Vec::with_capacity(queries.len());
-        let mut from_ids = BTreeSet::new();
-        let mut to_ids = BTreeSet::new();
+        let mut pairs = BTreeSet::new();
         for (key, query) in queries {
             let from = cast
                 .get_wallet(query.customer.wallet_target(), true)
@@ -69,14 +68,12 @@ impl PurchaseQueryHandler {
                 .await?;
             let from = crate::persistence::purchase::integer_wallet_key(from.key())?;
             let to = crate::persistence::purchase::integer_wallet_key(to.key())?;
-            from_ids.insert(from);
-            to_ids.insert(to);
+            pairs.insert((from, to));
             mapped.push((key, (from, to, query.include_gifts)));
         }
-        let from_ids = from_ids.into_iter().collect::<Vec<_>>();
-        let to_ids = to_ids.into_iter().collect::<Vec<_>>();
+        let pairs = pairs.into_iter().collect::<Vec<_>>();
         let mut matches = HashMap::<MatchKey, i64>::new();
-        for row in crate::persistence::purchase::ledger_matches(&from_ids, &to_ids).await? {
+        for row in crate::persistence::purchase::ledger_matches(&pairs).await? {
             if row.status == "paid" {
                 matches
                     .entry((row.from_id, row.to_id, false))
@@ -96,7 +93,13 @@ impl PurchaseQueryHandler {
             }
         }
         if !missing.is_empty() {
-            for row in crate::persistence::purchase::transfer_matches(&from_ids, &to_ids).await? {
+            let unresolved = pairs
+                .into_iter()
+                .filter(|&(from, to)| {
+                    missing.contains(&(from, to, false)) || missing.contains(&(from, to, true))
+                })
+                .collect::<Vec<_>>();
+            for row in crate::persistence::purchase::transfer_matches(&unresolved).await? {
                 let strict = (row.from_id, row.to_id, false);
                 let gifts = (row.from_id, row.to_id, true);
                 if row.status == "paid" && missing.contains(&strict) {
@@ -107,9 +110,9 @@ impl PurchaseQueryHandler {
                 }
             }
         }
-        let ids = matches
-            .values()
-            .copied()
+        let ids = mapped
+            .iter()
+            .filter_map(|(_, key)| matches.get(key).copied())
             .collect::<BTreeSet<_>>()
             .into_iter()
             .collect::<Vec<_>>();
@@ -145,7 +148,7 @@ impl PurchaseService {
             .await
             .map_err(Error::from_framework_transport)?;
         let items = basket.items();
-        let mut to_ids = BTreeSet::new();
+        let mut quantities = std::collections::BTreeMap::<i64, u64>::new();
         for (_, item) in &items {
             let wallet = cast
                 .get_wallet(
@@ -155,42 +158,21 @@ impl PurchaseService {
                     true,
                 )
                 .await?;
-            to_ids.insert(crate::persistence::purchase::integer_wallet_key(
-                wallet.key(),
-            )?);
+            let id = crate::persistence::purchase::integer_wallet_key(wallet.key())?;
+            let quantity = quantities.entry(id).or_default();
+            *quantity = quantity.saturating_add(item.count().max(0) as u64);
         }
-        if to_ids.is_empty() {
+        if quantities.is_empty() {
             return Ok(vec![]);
         }
         let from = cast.get_wallet(customer.wallet_target(), false).await?;
-        let rows = crate::persistence::purchase::transfer_matches_from_key(
-            from.key().as_ref(),
-            &to_ids.into_iter().collect::<Vec<_>>(),
-        )
-        .await?;
-        let eligible = rows
-            .into_iter()
-            .filter(|row| gifts || row.status == "paid")
-            .collect::<Vec<_>>();
-        let ids = eligible
-            .iter()
-            .map(|row| row.transfer_id)
-            .collect::<Vec<_>>();
-        let mut loaded = HashMap::new();
-        for transfer in crate::persistence::purchase::load_transfers(&ids).await? {
-            loaded.insert(
-                crate::persistence::purchase::integer_wallet_key(transfer.key())?,
-                transfer,
-            );
-        }
+        let transfers =
+            crate::persistence::purchase::refund_candidates(from.key().as_ref(), quantities, gifts)
+                .await?;
         let mut grouped = HashMap::<i64, VecDeque<Arc<Transfer>>>::new();
-        for row in eligible {
-            if let Some(transfer) = loaded.get(&row.transfer_id) {
-                grouped
-                    .entry(row.to_id)
-                    .or_default()
-                    .push_back(transfer.clone());
-            }
+        for transfer in transfers {
+            let to = crate::persistence::purchase::integer_wallet_key(transfer.to_key())?;
+            grouped.entry(to).or_default().push_back(transfer);
         }
         let mut selected = Vec::new();
         for (_, item) in items {
@@ -213,6 +195,7 @@ impl PurchaseService {
                 }
             }
         }
+        crate::persistence::purchase::load_refund_relations(&selected).await?;
         Ok(selected)
     }
 }

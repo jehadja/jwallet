@@ -6,6 +6,9 @@ pub struct Wallet {
 }
 #[derive(Default)]
 struct WalletRelations {
+    // Explicit manual bookkeeper adjustments and projector overrides may differ
+    // from SQL. They expire as soon as either side of the pair changes.
+    balance_override: Option<(String, String)>,
     holder: Option<Option<std::sync::Arc<dyn PayableModel>>>,
     transactions: Option<Vec<std::sync::Arc<Transaction>>>,
     wallet: Option<Option<std::sync::Arc<Wallet>>>,
@@ -543,7 +546,7 @@ impl Wallet {
     ) -> Result<Option<std::sync::Arc<Transfer>>, crate::Error> {
         match self.exchange(to, amount, extra).await {
             Ok(transfer) => Ok(Some(transfer)),
-            Err(error) if error.origin() == crate::ErrorOrigin::Package => Ok(None),
+            Err(error) if error.can_suppress() => Ok(None),
             Err(error) => Err(error),
         }
     }
@@ -613,6 +616,22 @@ impl Wallet {
             identity,
             relations: std::sync::Arc::default(),
         }
+    }
+    pub(crate) fn set_balance_override(&self, value: Option<(String, String)>) {
+        self.relations
+            .lock()
+            .expect("wallet relations")
+            .balance_override = value;
+    }
+    pub(crate) fn logical_balance(&self, stored: &str, cached: &str) -> String {
+        let mut relations = self.relations.lock().expect("wallet relations");
+        if let Some((sql, logical)) = &relations.balance_override {
+            if sql == stored && logical == cached {
+                return logical.clone();
+            }
+            relations.balance_override = None;
+        }
+        stored.to_owned()
     }
     pub(crate) fn shared_handle(&self) -> Self {
         Self {

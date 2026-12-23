@@ -5,11 +5,12 @@ use laravel::testing::prelude::*;
 const CHILD: &str = "migration_registration_checks::migration_registration_child";
 const ROLE: &str = "JWALLET_MIGRATION_REGISTRATION_ROLE";
 const TABLES: [&str; 4] = ["wallets", "transactions", "transfers", "wallet_purchases"];
-const MIGRATIONS: [&str; 4] = [
+const MIGRATIONS: [&str; 5] = [
     "2026_12_07_000001_create_wallets",
     "2026_12_07_000002_create_transactions",
     "2026_12_07_000003_create_transfers",
     "2026_12_07_000004_create_purchases",
+    "2026_12_23_000001_index_transfer_history",
 ];
 
 fn isolated(role: &str) {

@@ -2,7 +2,8 @@
   <h2>Introduction</h2>
   <div class="cover"><span>Jwallet<small>Virtual wallets for Laravel Rust</small></span><img src="./jwallet.svg" width="550" height="430" alt=""></div>
   <p>Jwallet gives a Laravel Rust model a wallet. Record a deposit, move funds between users, or sell an item and refund it. The ledger keeps individual movements so you can compare them with the stored balance.</p>
-  <p><strong>v{{version}} is a testing release.</strong> Use disposable data only. This independent Rust port follows <a href="https://bavix.github.io/laravel-wallet/">bavix/laravel-wallet</a> by Babichev Maxim (Bavix) and the original contributors.</p>
+  <p><strong>v{{version}} is a testing release.</strong> Use disposable data only. Credit limits, refunds and nested transactions have known correctness issues. Do not use real funds.</p>
+  <p>This independent Rust port follows <a href="https://bavix.github.io/laravel-wallet/">bavix/laravel-wallet</a> by Babichev Maxim (Bavix) and the original contributors.</p>
   <h3>Try a wallet</h3>
   <p><a href="#guide/introduction/installation">Install Jwallet</a> to run the real Laravel Rust application, or try the <a href="#playground">playground</a>. In the first example a user deposits 10 and spends 1. Forcing a second withdrawal of 200 takes the balance to −191.</p>
   <h3>Support</h3>
@@ -115,6 +116,13 @@ let movement = wallet.transfer(
 ).await?;
 assert_eq!(wallet.balance(&amp;user).await?, "60");
 assert_eq!(wallet.balance(&amp;recipient).await?, "40");</code></pre>
+  <h3>Check the debit and handle retries</h3>
+  <p>A sender with 100 and no credit cannot send 100 plus a fee of 5. Both ordinary and safe methods check the final debit. The default minor-unit methods reject fractional units. Use the fractional API for decimal amounts in major units.</p>
+  <p>For a retryable transfer, persist a unique <code>laravel::str::Uuid</code> with the request before sending it. Use two saved wallets and authorize access on every attempt. Call this method outside any existing transaction.</p>
+  <pre><code>let receipt = wallet.transfer_once(
+    &amp;sender_wallet, &amp;recipient_wallet, "40", operation_uuid, None,
+).await?;</code></pre>
+  <p>If the response is lost, repeat the same call with the same UUID. Matching retries return the original transfer. This historical receipt does not verify the current state of both ledger entries. A changed wallet, amount text or metadata conflicts with the original request. Retain the transfer record for as long as retries are possible. Regular transfers can repeat with identical metadata.</p>
   <h3>Check both legs</h3>
   <p>The transfer links a withdrawal and a deposit. The initial credit plus these legs yield three confirmed entries. Use the transfer record for reconciliation. Two independent calls could leave only one side recorded after a failure. Use <a href="#guide/single/exchange">exchange</a> if the units need conversion.</p>
   <a href="#playground" data-example="transfer">Try this example →</a>
@@ -294,7 +302,7 @@ let query = PurchaseQuery::create(&amp;user, &amp;item, false, None);
 assert!(orders.one(query).await?.is_none());
 assert_eq!(wallet.balance(&amp;user).await?, "100");</code></pre>
   <h3>Handle failures</h3>
-  <p>The first flag controls force and the second selects gifts. Check the boolean as well as any returned error. If the result is uncertain, reconcile the original transfer and refund records before retrying. An unrelated deposit would lose the purchase link.</p>
+  <p>The first flag controls force and the second selects gifts. Refunds recheck the selected purchases and lock the participating wallets before settlement. Check the boolean as well as any returned error. If the result is uncertain, reconcile the original transfer and refund records before retrying. An unrelated deposit would lose the purchase link.</p>
   <a href="#playground" data-example="purchase">Try this example →</a>
 </article>
 
@@ -395,7 +403,7 @@ let result = db.transaction(async || {
 assert!(!result);</code></pre>
   <p>Run this as the root transaction on a fresh wallet. Confirm that the balance stays zero and no ledger row survived.</p>
   <h3>A failure after commit</h3>
-  <p>When <code>error.sql_commit_acknowledged()</code> is true, SQL commit already succeeded. A false result leaves the outcome uncertain. Look up the operation in durable records and reconcile the ledger before retrying. See <a href="https://github.com/jehadja/jwallet/blob/main/docs/adr/0018-wallet-commit-integrity.md">commit integrity</a>.</p>
+  <p>When <code>error.sql_commit_acknowledged()</code> is true, SQL commit already succeeded. Safe methods propagate acknowledged failures, including errors from listeners. A false result leaves the outcome uncertain. Look up the operation in durable records and reconcile the ledger before retrying. See <a href="https://github.com/jehadja/jwallet/blob/main/docs/adr/0018-wallet-commit-integrity.md">commit integrity</a>.</p>
 </article>
 
 <article hidden id="guide/events/balance-updated-event" data-topic="events/balance-updated-event" data-group="Events" data-source="src/events.rs">
@@ -500,7 +508,7 @@ for amount in ["1.25", "0.75"] {
 let entries = TransactionQueryHandler.apply(commands).await?;
 assert_eq!(entries.len(), 2);</code></pre>
   <h3>Validate the batch</h3>
-  <p>The fractional constructor resolves precision while building the command. Keep the returned UUID and transaction pairs. Check authorizations and limits before accepting raw commands. Compare the confirmed total with the resulting balance and test duplicate IDs and partial failures.</p>
+  <p>The fractional constructor resolves precision while building the command. Transaction batches check debits in order. Only earlier confirmed credits can fund a subsequent withdrawal. Keep the returned UUID and transaction pairs. Check authorizations and limits before accepting raw commands. Compare the confirmed total with the resulting balance and test duplicate IDs and partial failures.</p>
 </article>
 
 <article hidden id="guide/high-performance/batch-transfers" data-topic="high-performance/batch-transfers" data-group="High performance API" data-source="src/wallet/batch.rs">
@@ -515,9 +523,9 @@ for amount in ["1.00", "0.50"] {
         WalletTarget::Holder(&amp;recipient), amount, None,
     ).await?);
 }
-let results = TransferQueryHandler.apply(batch).await?;</code></pre>
+let results = TransferQueryHandler.apply_checked(batch).await?;</code></pre>
   <h3>Before using a batch</h3>
-  <p>This low-level handler prepares transfers in order. Enforce spending limits for the entire batch and test overlapping senders and recipients. Check both legs of every transfer, including fees. Cap batch size to keep lock duration bounded. <a href="#benchmarks">See the benchmark conditions</a>.</p>
+  <p><code>apply_checked</code> checks the combined debit per sender, including fees. The compatibility method <code>TransferQueryHandler.apply</code> and explicit <code>force_apply</code> allow overdrafts. Restrict them to authorized operations. Test overlapping senders and recipients. Check both legs of every transfer, including fees. Cap batch size to keep lock duration bounded. <a href="#benchmarks">See the benchmark conditions</a>.</p>
 </article>
 
 <article hidden id="guide/cqrs/create-wallet" data-topic="cqrs/create-wallet" data-group="CQRS" data-source="src/wallet/creation.rs">

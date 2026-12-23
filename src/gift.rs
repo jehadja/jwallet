@@ -30,7 +30,7 @@ impl GiftService {
     ) -> Result<Option<Arc<Transfer>>, Error> {
         match self.gift(_payer, _to, _product, _force).await {
             Ok(transfer) => Ok(Some(transfer)),
-            Err(error) if error.origin() == crate::ErrorOrigin::Package => Ok(None),
+            Err(error) if error.can_suppress() => Ok(None),
             Err(error) => Err(error),
         }
     }

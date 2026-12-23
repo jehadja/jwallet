@@ -93,7 +93,8 @@ pub async fn create_tables() -> laravel::Result<()> {
             schema::wallets(tx).await?;
             schema::transactions(tx).await?;
             schema::transfers(tx).await?;
-            schema::purchases(tx).await
+            schema::purchases(tx).await?;
+            schema::transfer_history_index(tx).await
         })
         .await
 }
@@ -180,6 +181,8 @@ pub enum ErrorKind {
     TransactionFailed,
     /// A movement would span independent SQL transactions.
     ConnectionMismatch,
+    /// A durable operation key is already bound to a different or retired request.
+    OperationConflict,
     RecordNotFound,
     /// Missing records from a native query, distinct from package repository errors.
     RecordsNotFound,
@@ -403,10 +406,17 @@ impl Error {
     /// True when the SDK acknowledged the SQL commit before reporting this error.
     /// A false result does not prove rollback or make a retry safe.
     pub fn sql_commit_acknowledged(&self) -> bool {
-        self.commit_acknowledged
-            || self
-                .native_error::<laravel::db::AfterCommitError>()
-                .is_some()
+        std::iter::successors(Some(self), |error| error.previous()).any(|error| {
+            error.commit_acknowledged
+                || error
+                    .native_error::<laravel::db::AfterCommitError>()
+                    .is_some()
+        })
+    }
+    // A package error from a listener can describe a durable movement. Only
+    // the unacknowledged case is eligible for the upstream safe fallback.
+    pub(crate) fn can_suppress(&self) -> bool {
+        self.origin() == ErrorOrigin::Package && !self.sql_commit_acknowledged()
     }
     pub(crate) fn after_sql_commit(mut self) -> Self {
         self.commit_acknowledged = true;

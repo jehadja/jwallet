@@ -10,9 +10,12 @@ pub(crate) async fn delete_wallet(wallet: &Wallet, force: bool) -> Result<bool, 
     if !state.exists() {
         return Ok(false);
     }
-    let query = wallet_route(wallet)?
-        .query()
-        .filter(key_condition("id", wallet.key().as_ref()));
+    let route = wallet_route(wallet)?;
+    let query = route
+        .ledger_write()
+        .await?
+        .filter(key_condition("id", wallet.key().as_ref()))
+        .filter(wallet_identity(wallet, &route)?);
     if force {
         let changed = query
             .delete()
@@ -55,9 +58,9 @@ pub(crate) async fn delete_transaction(transaction: &Transaction) -> Result<bool
         return Ok(false);
     }
     let now = laravel::now();
-    let changed = transaction_route(transaction)?
-        .query()
-        .filter(key_condition("id", transaction.key().as_ref()))
+    let changed = active_transaction_write(transaction)
+        .await?
+        .filter(db::col("confirmed").eq(false))
         .update(values! {deleted_at:now.timestamp(),updated_at:now.timestamp()})
         .await
         .map_err(Error::from_framework_transport)?;
@@ -87,36 +90,53 @@ pub(crate) async fn delete_transfer(transfer: &Transfer) -> Result<bool, Error> 
         .await?
         .ok_or_else(named_wallet_missing)?;
     let deposit = transfer.deposit().await?.ok_or_else(named_wallet_missing)?;
-    let reset = laravel::resolve::<AtomicService>()
+    let now = laravel::now();
+    let deleted = laravel::resolve::<AtomicService>()
         .await
         .map_err(Error::from_framework_transport)?
         .blocks(
             vec![WalletTarget::Wallet(&from), WalletTarget::Wallet(&to)],
             async || {
-                Ok(from.safe_reset_confirm(&withdraw).await?
-                    && to.safe_reset_confirm(&deposit).await?)
+                // Check both cached legs and their endpoints before reversing
+                // anything. A replacement row must not reset the former pair.
+                let route = transfer_route(transfer)?;
+                let state = transfer.record_state().expect("transfer state");
+                let query = route
+                    .ledger_write()
+                    .await?
+                    .filter(key_condition("id", transfer.key().as_ref()))
+                    .filter(original_uuid(&route, state.original_attribute("uuid"))?)
+                    .filter(key_condition("from_id", from.key().as_ref()))
+                    .filter(key_condition("to_id", to.key().as_ref()))
+                    .filter(key_condition("withdraw_id", withdraw.key().as_ref()))
+                    .filter(key_condition("deposit_id", deposit.key().as_ref()))
+                    .filter(db::col("deleted_at").is_null());
+                if !query
+                    .exists()
+                    .await
+                    .map_err(Error::from_framework_transport)?
+                    || !from.safe_reset_confirm(&withdraw).await?
+                    || !to.safe_reset_confirm(&deposit).await?
+                {
+                    return Ok(false);
+                }
+                // Preserve observer-before-delete order under the same transaction.
+                let changed = query
+                    .update(values! {deleted_at:now.timestamp(),updated_at:now.timestamp()})
+                    .await
+                    .map_err(Error::from_framework_transport)?;
+                Ok(changed == 1)
             },
         )
         .await?;
-    if !reset {
-        return Ok(false);
-    }
-    // Eloquent performs its soft-delete write after the deleting observer completes.
-    let now = laravel::now();
-    let changed = transfer_route(transfer)?
-        .query()
-        .filter(key_condition("id", transfer.key().as_ref()))
-        .update(values! {deleted_at:now.timestamp(),updated_at:now.timestamp()})
-        .await
-        .map_err(Error::from_framework_transport)?;
-    if changed > 0 {
+    if deleted {
         let state = transfer.record_state().expect("transfer state");
         state.set_attribute("deleted_at", A::DateTime(now.clone()));
         state.set_attribute("updated_at", A::DateTime(now));
         state.sync_original_attribute("deleted_at");
         state.sync_original_attribute("updated_at");
     }
-    Ok(changed > 0)
+    Ok(deleted)
 }
 pub(crate) async fn reload_transfer(transfer: &Transfer) -> Result<(), Error> {
     let fresh = transfer_route(transfer)?

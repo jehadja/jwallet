@@ -132,3 +132,53 @@ async fn refreshing_transfer_reloads_relations_that_were_already_loaded(
             > 0
     );
 }
+
+#[laravel::test(app=crate::support::create_app)]
+async fn integrity_invalid_ledger_states_are_rejected(_app: laravel::Application) {
+    let first = BuyerFactory::create().await.unwrap();
+    let second = BuyerFactory::create().await.unwrap();
+    let transfer = first.force_transfer(&second, 1).await.unwrap();
+    let transaction = transfer.deposit().await.unwrap().unwrap();
+    let transfers = jwallet::persistence::physical(&transfer.get_table());
+    let transactions = jwallet::persistence::physical(&transaction.get_table());
+    for (table, field) in [
+        (transactions.as_str(), "type"),
+        (transfers.as_str(), "status"),
+        (transfers.as_str(), "status_last"),
+    ] {
+        let result = laravel::db::table(table)
+            .update(laravel::db::Values::new().set(field, "unexpected"))
+            .await;
+        assert!(result.is_err(), "{field} accepted an invalid state");
+    }
+}
+
+#[laravel::test(app=crate::support::create_app)]
+async fn integrity_stale_transfer_delete_preserves_both_legs(_app: laravel::Application) {
+    let first = BuyerFactory::create().await.unwrap();
+    let second = BuyerFactory::create().await.unwrap();
+    let transfer = first.force_transfer(&second, 13).await.unwrap();
+    let deposit = transfer.deposit().await.unwrap().unwrap();
+    let withdraw = transfer.withdraw().await.unwrap().unwrap();
+    let table = jwallet::persistence::physical(&transfer.get_table());
+    assert_eq!(
+        laravel::db::table(table.as_str())
+            .filter(laravel::db::col("id").eq(key(transfer.key())))
+            .update(laravel::db::values! {deposit_id:key(withdraw.key())})
+            .await
+            .unwrap(),
+        1
+    );
+    assert!(!transfer.delete().await.unwrap());
+    assert!(deposit.confirmed() && withdraw.confirmed());
+    assert_eq!(first.balance_int().await.unwrap(), -13);
+    assert_eq!(second.balance_int().await.unwrap(), 13);
+    assert_eq!(
+        laravel::db::table(table.as_str())
+            .filter(laravel::db::col("deleted_at").is_null())
+            .count()
+            .await
+            .unwrap(),
+        1
+    );
+}

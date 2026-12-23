@@ -62,13 +62,42 @@ pub async fn repository_insert_transfer(
     Ok(transfer)
 }
 
-fn uuid_conditions(uuids: &[String], route: &NativeRoute) -> Result<db::Condition, Error> {
-    let conditions = uuids
-        .iter()
-        .map(|id| Ok(db::col("uuid").eq(uuid::text_on(id.clone(), route.connection.driver())?)))
-        .collect::<Result<Vec<_>, Error>>()?;
-    Ok(db::any(conditions))
+// Bound both statement size and parameter count, including columns added by
+// custom transformers. Each extracted attribute contributes at most one bind.
+pub(super) const BIND_BUDGET: usize = 4096;
+
+async fn find_rows<T: db::FromRow + Send + 'static>(
+    uuids: &[String],
+    route: &NativeRoute,
+    key: impl Fn(&T) -> &str,
+) -> Result<Vec<T>, Error> {
+    let mut rows = Vec::with_capacity(uuids.len());
+    for chunk in uuids.chunks(BIND_BUDGET) {
+        let values = chunk
+            .iter()
+            .map(|uuid| uuid::text_on(uuid.clone(), route.connection.driver()))
+            .collect::<Result<Vec<_>, _>>()?;
+        rows.extend(
+            route
+                .query()
+                .filter(db::col("uuid").is_in(values))
+                .filter(db::col("deleted_at").is_null())
+                // The pinned UUID lookup emits the lower leg UUID first,
+                // even when its row was inserted second. Event order is observable.
+                .order_by(db::col("uuid").asc())
+                .get::<T>()
+                .await
+                .map_err(Error::from_framework_transport)?,
+        );
+    }
+    if uuids.len() > BIND_BUDGET {
+        // A repeated UUID spanning two chunks still denotes one database row.
+        rows.sort_unstable_by(|left, right| key(left).cmp(key(right)));
+        rows.dedup_by(|left, right| key(left) == key(right));
+    }
+    Ok(rows)
 }
+
 pub async fn repository_find_transactions(
     uuids: &[String],
 ) -> Result<Vec<Arc<Transaction>>, Error> {
@@ -76,13 +105,7 @@ pub async fn repository_find_transactions(
         return Ok(vec![]);
     }
     let route = configured_transaction_route().await?;
-    let rows = route
-        .query()
-        .filter(uuid_conditions(uuids, &route)?)
-        .filter(db::col("deleted_at").is_null())
-        .get::<TransactionRow>()
-        .await
-        .map_err(Error::from_framework_transport)?;
+    let rows = find_rows(uuids, &route, |row: &TransactionRow| &row.base.uuid).await?;
     let factories = laravel::resolve::<ConfiguredRecordFactories>()
         .await
         .map_err(Error::from_framework_transport)?;
@@ -97,13 +120,7 @@ pub async fn repository_find_transfers(
         return Ok(vec![]);
     }
     let route = configured_transfer_route().await?;
-    let rows = route
-        .query()
-        .filter(uuid_conditions(uuids, &route)?)
-        .filter(db::col("deleted_at").is_null())
-        .get::<TransferRow>()
-        .await
-        .map_err(Error::from_framework_transport)?;
+    let rows = find_rows(uuids, &route, |row: &TransferRow| &row.base.uuid).await?;
     let mut results = Vec::with_capacity(rows.len());
     for row in rows {
         results.push(row.model(&route).await?);
@@ -125,22 +142,13 @@ pub async fn repository_insert_transactions(
     let json = laravel::resolve::<dyn crate::json::JsonOperations>()
         .await
         .map_err(Error::from_framework_transport)?;
-    let mut rows = Vec::with_capacity(objects.len());
-    for object in objects {
-        rows.push(batch_values(
-            transformer.extract(*object)?,
-            &route,
-            &*json,
-            true,
-        )?);
-    }
-    route
-        .ledger_write()
-        .await?
-        .insert(rows)
-        .await
-        .map_err(Error::from_framework_transport)?;
-    Ok(())
+    insert_rows(
+        &route,
+        objects.iter().map(|object| transformer.extract(*object)),
+        &*json,
+        true,
+    )
+    .await
 }
 pub async fn repository_insert_transfers(
     objects: &[&dyn TransferDtoContract],
@@ -155,23 +163,65 @@ pub async fn repository_insert_transfers(
     let json = laravel::resolve::<dyn crate::json::JsonOperations>()
         .await
         .map_err(Error::from_framework_transport)?;
-    let mut rows = Vec::with_capacity(objects.len());
-    for object in objects {
-        rows.push(batch_values(
-            transformer.extract(*object)?,
-            &route,
-            &*json,
-            false,
-        )?);
-    }
-    route
-        .ledger_write()
-        .await?
-        .insert(rows)
-        .await
-        .map_err(Error::from_framework_transport)?;
-    Ok(())
+    insert_rows(
+        &route,
+        objects.iter().map(|object| transformer.extract(*object)),
+        &*json,
+        false,
+    )
+    .await
 }
+
+async fn insert_rows(
+    route: &NativeRoute,
+    objects: impl Iterator<Item = Result<Attributes, Error>>,
+    json: &dyn crate::json::JsonOperations,
+    transaction: bool,
+) -> Result<(), Error> {
+    let mut rows = Vec::with_capacity(objects.size_hint().0);
+    let mut columns: Vec<String> = Vec::new();
+    let mut uniform = true;
+    for object in objects {
+        let attrs = object?;
+        if rows.is_empty() {
+            columns.extend(attrs.iter().map(|(name, _)| name.clone()));
+        } else if uniform && columns.iter().ne(attrs.iter().map(|(name, _)| name)) {
+            // The SDK matches columns by name, so a transformer may reorder
+            // them. Leave invalid shapes to the native whole-batch validator
+            // to preserve its error and original row number across chunks.
+            uniform = attrs.len() == columns.len()
+                && columns
+                    .iter()
+                    .all(|key| attrs.iter().any(|(other, _)| key == other));
+        }
+        rows.push(batch_values(attrs, route, json, transaction)?);
+    }
+    let query = route.ledger_write().await?;
+    let chunk_size = (BIND_BUDGET / columns.len().max(1)).max(1);
+    if !uniform || rows.len() <= chunk_size {
+        query
+            .insert(rows)
+            .await
+            .map_err(Error::from_framework_transport)?;
+        return Ok(());
+    }
+    // Public repositories can be used directly. A transaction (or nested
+    // savepoint) keeps earlier chunks invisible if a later statement fails.
+    route
+        .connection
+        .transaction(async |_| {
+            let mut rows = rows.into_iter();
+            while !rows.as_slice().is_empty() {
+                query
+                    .insert(rows.by_ref().take(chunk_size).collect::<Vec<_>>())
+                    .await?;
+            }
+            Ok(())
+        })
+        .await
+        .map_err(Error::from_framework_transport)
+}
+
 fn batch_values(
     attrs: Attributes,
     route: &NativeRoute,

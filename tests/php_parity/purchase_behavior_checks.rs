@@ -217,3 +217,110 @@ async fn successful_payment_records_one_ledger_row_for_its_actual_transfer(
         .unwrap();
     assert_eq!(rows, 1);
 }
+
+#[laravel::test(app=crate::support::create_app)]
+async fn refunds_preload_selected_legs_and_withdrawal_wallet(_app: laravel::Application) {
+    let buyer = BuyerFactory::create().await.unwrap();
+    let product = ItemFactory::create("preload", 1, 10).await.unwrap();
+    let _older = transfer(&buyer, &product, TransferStatus::Paid).await;
+    let newest = transfer(&buyer, &product, TransferStatus::Paid).await;
+    let _gift = transfer(&buyer, &product, TransferStatus::Gift).await;
+    let basket = BasketDto::new(
+        vec![(
+            BasketKey::Integer(1),
+            Arc::new(ItemDto::new(&product, 1, None, None)),
+        )],
+        serde_json::json!([]),
+        None,
+    );
+    let selected = PurchaseService
+        .already(&buyer, &basket, false)
+        .await
+        .unwrap();
+    assert_eq!(selected.len(), 1);
+    assert_eq!(selected[0].key(), newest.key());
+    assert!(selected[0].relation_loaded("withdraw"));
+    assert!(selected[0].relation_loaded("deposit"));
+    let withdrawal = selected[0].withdraw().await.unwrap().unwrap();
+    assert!(withdrawal.relation_loaded("wallet"));
+    assert_eq!(
+        withdrawal.wallet().await.unwrap().unwrap().key(),
+        newest.from_key()
+    );
+    assert_eq!(
+        selected[0].deposit().await.unwrap().unwrap().key(),
+        newest.deposit().await.unwrap().unwrap().key()
+    );
+}
+
+#[laravel::test(app=crate::support::create_app)]
+async fn refunds_have_an_index_for_wallet_pair_and_latest_live_rows(_app: laravel::Application) {
+    let tables = jwallet::persistence::tables();
+    assert!(
+        laravel::db::default_connection()
+            .unwrap()
+            .schema()
+            .has_index(
+                tables.physical(&tables.transfer),
+                ["from_id", "to_id", "deleted_at", "id"]
+            )
+            .await
+            .unwrap()
+    );
+}
+
+#[laravel::test(app=crate::support::create_app)]
+async fn refund_read_count_stays_constant_for_multiple_items(_app: laravel::Application) {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let buyer = BuyerFactory::create().await.unwrap();
+    let product = ItemFactory::create("bulk refund", 1, 10).await.unwrap();
+    for _ in 0..10 {
+        transfer(&buyer, &product, TransferStatus::Paid).await;
+    }
+    let tables = jwallet::persistence::tables();
+    let ledger = tables.physical(&tables.transaction);
+    let wallets = tables.physical(&tables.wallet);
+    let transfers = tables.physical(&tables.transfer);
+    let reads = Arc::new(AtomicUsize::new(0));
+    let observed = reads.clone();
+    laravel::db::listen(move |query| {
+        if query.sql.to_ascii_lowercase().starts_with("select")
+            && [&ledger, &wallets, &transfers]
+                .iter()
+                .any(|table| query.sql.contains(table.as_str()))
+        {
+            observed.fetch_add(1, Ordering::SeqCst);
+        }
+    });
+    for quantity in [1, 10] {
+        let basket = BasketDto::new(
+            vec![(
+                BasketKey::Integer(1),
+                Arc::new(ItemDto::new(&product, quantity, None, None)),
+            )],
+            serde_json::json!([]),
+            None,
+        );
+        let selected = PurchaseService
+            .already(&buyer, &basket, false)
+            .await
+            .unwrap();
+        assert_eq!(selected.len(), quantity as usize);
+        for transfer in selected {
+            assert!(
+                transfer
+                    .withdraw()
+                    .await
+                    .unwrap()
+                    .unwrap()
+                    .wallet()
+                    .await
+                    .unwrap()
+                    .is_some()
+            );
+            assert!(transfer.deposit().await.unwrap().is_some());
+        }
+        // One candidate query, one combined leg query, one withdrawal-wallet query.
+        assert_eq!(reads.swap(0, Ordering::SeqCst), 3);
+    }
+}

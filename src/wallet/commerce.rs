@@ -29,6 +29,7 @@ impl WalletService {
         kind: TransactionType,
         option: TransferOption,
     ) -> Result<TransactionDto, Error> {
+        self.check_minor_text(&amount)?;
         self.preparation
             .transaction(
                 &self.preparation_context(),
@@ -496,6 +497,10 @@ impl WalletService {
     ) -> Result<Vec<Arc<Transaction>>, Error> {
         if objects.is_empty() {
             return Ok(vec![]);
+        }
+        // Validate the final DTOs as well, including custom preparation policies.
+        for object in objects {
+            self.check_minor(object.amount())?;
         }
         let repository = laravel::resolve::<dyn crate::repository::TransactionRepository>()
             .await

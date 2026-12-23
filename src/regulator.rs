@@ -103,7 +103,7 @@ impl RegulatorService {
         self.math.round(
             self.math
                 .add(
-                    self.bookkeeper.amount(wallet).await?.into(),
+                    self.bookkeeper.posting_base(wallet).await?.1.into(),
                     self.diff(wallet)?.into(),
                     None,
                 )?
@@ -478,7 +478,8 @@ impl RegulatorService {
             .collect();
         let mut wallets = Vec::new();
         let mut balances = Vec::new();
-        let mut increments = Vec::new();
+        let mut publication = Vec::new();
+        let mut expected_balances = std::collections::BTreeMap::new();
         let mut previous = Vec::new();
         for (uuid, wallet, _) in &pending {
             if crate::persistence::wallet_route(wallet)?.connection.name() != connection.name() {
@@ -487,12 +488,20 @@ impl RegulatorService {
             let id = crate::persistence::integer_key(wallet.key().as_ref())?;
             wallets.push((id, wallet.clone()));
             let delta = self.diff(wallet)?;
-            if self.math.compare(delta.into(), 0.into())? == 0 {
+            if self.math.compare(delta.clone().into(), 0.into())? == 0 {
                 continue;
             }
-            previous.push((uuid.clone(), self.bookkeeper.amount(wallet).await?.into()));
-            balances.push((id, self.amount(wallet).await?));
-            increments.push((uuid.clone(), self.diff(wallet)?.into()));
+            let (stored, base) = self.bookkeeper.posting_base(wallet).await?;
+            let next = self.math.round(
+                self.math
+                    .add(base.clone().into(), delta.into(), None)?
+                    .into(),
+                0,
+            )?;
+            expected_balances.insert(id, stored);
+            previous.push((uuid.clone(), base.into()));
+            balances.push((id, next.clone()));
+            publication.push((uuid.clone(), next));
         }
         if balances.is_empty() {
             for (_, _, receipt) in &pending {
@@ -508,12 +517,25 @@ impl RegulatorService {
             .map_err(Error::from_framework_transport)?
             .project(&balances, &wallets)
             .await?;
+        // Some custom projectors deliberately store a separate representation.
+        // Remember that pair only for the model that explicitly requested it.
+        let mut overrides = std::collections::BTreeMap::new();
+        for (id, fields) in &columns {
+            for (name, value) in fields {
+                if name == "balance"
+                    && let crate::records::AttributeValue::Text(text) = value
+                {
+                    overrides.insert(*id, text.clone());
+                }
+            }
+        }
         let expected = balances.len() as u64;
         let updated_rows = laravel::resolve::<dyn crate::repository::WalletBalanceRepository>()
             .await
             .map_err(Error::from_framework_transport)?
-            .update_participants(
+            .update_checked(
                 &wallets,
+                &expected_balances,
                 balances
                     .into_iter()
                     .map(|(id, balance)| (id, balance.into()))
@@ -546,26 +568,37 @@ impl RegulatorService {
             })
             .await
             .map_err(Error::from_framework_transport)?;
-        let updated = self
+        // A cache miss here would reload the new SQL value. Never increment
+        // it again. Publish the exact values calculated before the write.
+        let order = self
             .bookkeeper
-            .multi_increase(
-                pending
+            .publish(
+                publication
                     .iter()
-                    .map(|(uuid, wallet, _)| (uuid.clone(), wallet.clone()))
+                    .map(|(key, value)| (key.clone(), value.clone().into()))
                     .collect(),
-                increments,
             )
             .await?;
-        for (_, _, receipt) in &pending {
-            *receipt.lock().expect("committed balance lock") = crate::events::BalanceCommit::Absent;
-        }
-        for (ordinal, (uuid, balance)) in updated.into_iter().enumerate() {
-            if let Some((_, _, committed)) = pending.iter().find(|(key, _, _)| *key == uuid) {
-                *committed.lock().expect("committed balance lock") =
-                    crate::events::BalanceCommit::Updated { balance, ordinal };
-            } else {
-                return Err(Error::runtime("Unknown committed wallet key"));
-            }
+        let mut ordinals: std::collections::HashMap<_, _> = order
+            .into_iter()
+            .enumerate()
+            .map(|(ordinal, key)| (key, ordinal))
+            .collect();
+        let mut updates = publication.into_iter().peekable();
+        for ((uuid, wallet, receipt), (id, _)) in pending.iter().zip(&wallets) {
+            let next = match updates.next_if(|(key, _)| key == uuid) {
+                Some((_, balance)) => {
+                    let ordinal = ordinals
+                        .remove(uuid)
+                        .ok_or_else(|| Error::runtime("Missing published balance"))?;
+                    if let Some(stored) = overrides.remove(id) {
+                        wallet.set_balance_override(Some((stored, balance.clone())));
+                    }
+                    crate::events::BalanceCommit::Updated { balance, ordinal }
+                }
+                None => crate::events::BalanceCommit::Absent,
+            };
+            *receipt.lock().expect("committed balance lock") = next;
         }
         Ok(())
     }

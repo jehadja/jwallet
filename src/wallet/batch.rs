@@ -20,6 +20,7 @@ impl WalletService {
     pub(crate) async fn transaction_commands(
         &self,
         queries: Vec<TransactionCommand<'_>>,
+        checked: bool,
     ) -> Result<Vec<(String, Arc<Transaction>)>, Error> {
         Box::pin(async {
             let cast = laravel::resolve::<dyn crate::cast::WalletCast>()
@@ -73,6 +74,9 @@ impl WalletService {
                         .map(|wallet| WalletTarget::Wallet(wallet))
                         .collect(),
                     async || {
+                        if checked {
+                            self.check_batch_debits(&wallets, &prepared).await?;
+                        }
                         self.apply_transactions(wallets.values().cloned().collect(), prepared)
                             .await
                     },
@@ -80,6 +84,34 @@ impl WalletService {
                 .await
         })
         .await
+    }
+    async fn check_batch_debits(
+        &self,
+        wallets: &IndexMap<i64, Arc<Wallet>>,
+        prepared: &[TransactionDto],
+    ) -> Result<(), Error> {
+        let mut totals: IndexMap<i64, String> = IndexMap::new();
+        for leg in prepared {
+            let current = totals.entry(leg.wallet_id).or_insert_with(|| "0".into());
+            let next = self
+                .math
+                .add(current.clone().into(), leg.amount.clone(), None)?;
+            // An earlier confirmed credit can fund a later withdrawal. Never
+            // spend pending deposits or rely on a future credit to clear a debit.
+            if self.math.compare(leg.amount.clone(), 0.into())? < 0 {
+                let wallet = wallets
+                    .get(&leg.wallet_id)
+                    .ok_or_else(|| Error::runtime("Prepared debit has no locked wallet"))?;
+                if self.math.compare(next.clone().into(), 0.into())? < 0 {
+                    self.check_potential(wallet, &self.math.negative(next.clone().into())?, false)
+                        .await?;
+                }
+            }
+            if leg.confirmed {
+                *current = next;
+            }
+        }
+        Ok(())
     }
     async fn apply_transactions(
         &self,
@@ -120,6 +152,7 @@ impl WalletService {
     pub(crate) async fn transfer_commands(
         &self,
         queries: Vec<TransferCommand<'_>>,
+        checked: bool,
     ) -> Result<crate::payment::PaymentTransfers, Error> {
         Box::pin(async {
             let cast = laravel::resolve::<dyn crate::cast::WalletCast>()
@@ -147,6 +180,7 @@ impl WalletService {
                 } else {
                     query.amount
                 };
+                self.check_minor(&amount)?;
                 prepared.push(
                     self.preparation
                         .transfer(
@@ -169,7 +203,12 @@ impl WalletService {
                         .values()
                         .map(|wallet| WalletTarget::Wallet(wallet))
                         .collect(),
-                    async || self.apply_transfers(prepared).await,
+                    async || {
+                        if checked {
+                            self.check_transfers(&prepared).await?;
+                        }
+                        self.apply_transfers(prepared).await
+                    },
                 )
                 .await
         })

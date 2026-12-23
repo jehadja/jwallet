@@ -14,7 +14,8 @@ impl WalletRepository {
         values: Vec<(i64, NumberInput)>,
         columns_by_wallet: Vec<(i64, Attributes)>,
     ) -> Result<u64, Error> {
-        self.update_matching(values, columns_by_wallet, None).await
+        self.update_matching(values, columns_by_wallet, None, None)
+            .await
     }
 
     async fn update_matching(
@@ -22,6 +23,7 @@ impl WalletRepository {
         values: Vec<(i64, NumberInput)>,
         columns_by_wallet: Vec<(i64, Attributes)>,
         participants: Option<&[WalletParticipant]>,
+        previous: Option<&BTreeMap<i64, String>>,
     ) -> Result<u64, Error> {
         let balances: BTreeMap<_, _> = values.into_iter().collect();
         if balances.is_empty() {
@@ -93,15 +95,23 @@ impl WalletRepository {
                 let uuid =
                     crate::persistence::uuid::text_on(wallet.uuid(), route.connection.driver())?;
                 let deleted = db::col("deleted_at").is_null();
-                conditions.push(db::all([
+                let mut identity = vec![
                     db::col("id").eq(*id),
                     db::col("uuid").eq(uuid),
+                    crate::persistence::original_holder(wallet)?,
                     if wallet.deleted_at().is_some() {
                         !deleted
                     } else {
                         deleted
                     },
-                ]));
+                ];
+                if let Some(previous) = previous {
+                    let value = previous
+                        .get(id)
+                        .ok_or_else(|| Error::runtime("Missing wallet preimage"))?;
+                    identity.push(db::col("balance").eq(value.clone()));
+                }
+                conditions.push(db::all(identity));
             }
             db::any(conditions)
         } else {
@@ -183,6 +193,19 @@ pub type WalletParticipant = (i64, std::sync::Arc<crate::models::Wallet>);
 
 #[async_trait::async_trait]
 pub trait WalletBalanceRepository: Send + Sync {
+    /// Custom writers retain their participant hook and are responsible for
+    /// guarding the supplied preimages on the enlisted financial connection.
+    async fn update_checked(
+        &self,
+        participants: &[WalletParticipant],
+        _previous: &BTreeMap<i64, String>,
+        values: Vec<(i64, NumberInput)>,
+        columns: Vec<(i64, Attributes)>,
+    ) -> Result<u64, Error> {
+        self.update_participants(participants, values, columns)
+            .await
+    }
+
     /// Project the exact participants enlisted in the current SQL transaction.
     /// The number of rows reported must equal the number of balances supplied.
     async fn update_participants(
@@ -202,13 +225,24 @@ pub trait WalletBalanceRepository: Send + Sync {
 }
 #[async_trait::async_trait]
 impl WalletBalanceRepository for WalletRepository {
+    async fn update_checked(
+        &self,
+        participants: &[WalletParticipant],
+        previous: &BTreeMap<i64, String>,
+        values: Vec<(i64, NumberInput)>,
+        columns: Vec<(i64, Attributes)>,
+    ) -> Result<u64, Error> {
+        self.update_matching(values, columns, Some(participants), Some(previous))
+            .await
+    }
+
     async fn update_participants(
         &self,
         participants: &[WalletParticipant],
         values: Vec<(i64, NumberInput)>,
         columns_by_wallet: Vec<(i64, Attributes)>,
     ) -> Result<u64, Error> {
-        self.update_matching(values, columns_by_wallet, Some(participants))
+        self.update_matching(values, columns_by_wallet, Some(participants), None)
             .await
     }
 

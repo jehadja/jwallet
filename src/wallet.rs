@@ -64,6 +64,45 @@ impl WalletService {
         crate::preparation::PreparationContext::new(self, self.math.as_ref())
     }
 
+    fn check_minor(&self, amount: &crate::NumberInput) -> Result<(), Error> {
+        match amount {
+            crate::NumberInput::Integer(_) => Ok(()),
+            crate::NumberInput::Text(value) => self.check_minor_text(value),
+            crate::NumberInput::LegacyFloat(value) => {
+                self.check_minor_text(&crate::math::legacy_float_text(*value))
+            }
+        }
+    }
+
+    fn check_minor_text(&self, amount: &str) -> Result<(), Error> {
+        if !self.consistency.allow_fractional_minor_units()
+            && !crate::math::text_decimal::is_integral(amount)?
+        {
+            return Err(Error::from_parts(
+                crate::ErrorKind::AmountInvalid,
+                "The amount must be a whole number of minor units",
+                "1",
+                crate::ErrorOrigin::Package,
+                None,
+            ));
+        }
+        Ok(())
+    }
+
+    // Preserve the original preflight for lazy wallet creation. If preparation
+    // increases the debit (e.g. a customer-paid fee), authorize the actual total.
+    async fn check_prepared_debit(
+        &self,
+        prepared: &commerce::PreparedTransfer,
+        requested: &str,
+    ) -> Result<(), Error> {
+        let debit = self.math.negative(prepared.withdraw.amount.clone())?;
+        if self.math.compare(debit.clone().into(), requested.into())? > 0 {
+            self.check_potential(&prepared.from, &debit, false).await?;
+        }
+        Ok(())
+    }
+
     pub(crate) fn check_positive(&self, amount: &str) -> Result<(), Error> {
         self.consistency
             .check_positive(&self.preparation_context(), amount)
@@ -248,6 +287,7 @@ impl WalletService {
                         crate::MinorAmount::Integer(value) => value.to_string(),
                         crate::MinorAmount::Text(value) => value.clone(),
                     };
+                    self.check_minor_text(&input)?;
                     self.check_potential_for(actor, &input, false).await?;
                     let transaction =
                         Box::pin(self.withdraw_from(actor, amount, meta, confirmed, true)).await?;
@@ -424,7 +464,7 @@ impl WalletService {
     ) -> Result<Option<Arc<crate::models::Transfer>>, Error> {
         match self.transfer(from, to, amount, extra).await {
             Ok(transfer) => Ok(Some(transfer)),
-            Err(error) if error.origin() == crate::ErrorOrigin::Package => Ok(None),
+            Err(error) if error.can_suppress() => Ok(None),
             Err(error) => Err(error),
         }
     }
@@ -455,11 +495,9 @@ impl WalletService {
                     crate::MinorAmount::Integer(value) => value.to_string(),
                     crate::MinorAmount::Text(value) => value,
                 };
+                self.check_minor_text(&amount)?;
                 if !force {
                     self.check_potential_for(from, &amount, false).await?;
-                    return Box::pin(self.transfer_impl(from, to, amount.into(), extra, true))
-                        .await
-                        .map(crate::database::OrdinaryValue::new);
                 }
                 let prepared = self
                     .preparation
@@ -470,11 +508,14 @@ impl WalletService {
                             to,
                             wallets: None,
                             status: crate::transfer::TransferStatus::Transfer,
-                            amount: amount.into(),
+                            amount: amount.clone().into(),
                             extra,
                         },
                     )
                     .await?;
+                if !force {
+                    self.check_prepared_debit(&prepared, &amount).await?;
+                }
                 let transfer = self
                     .apply_transfers(vec![prepared])
                     .await?
@@ -497,6 +538,7 @@ impl WalletService {
         receiver: &Wallet,
         amount: crate::NumberInput,
     ) -> Result<(i64, String, String, String), Error> {
+        self.check_minor(&amount)?;
         let discount = laravel::resolve::<dyn crate::pricing::DiscountPolicy>()
             .await
             .map_err(Error::from_framework_transport)?
@@ -507,6 +549,7 @@ impl WalletService {
             .map_err(Error::from_framework_transport)?
             .get_fee(to, amount.clone())
             .await?;
+        self.check_minor_text(&fee)?;
         let net = self
             .math
             .sub(amount, discount.into(), Some(receiver.decimal_places()))?;
@@ -948,3 +991,5 @@ pub(crate) mod commerce;
 mod batch;
 
 mod exchange;
+
+mod replay;

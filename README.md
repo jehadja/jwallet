@@ -24,8 +24,10 @@ Jwallet adds deposits, withdrawals, transfers, purchases and refunds to
 [Laravel for Rust](https://laravel.com/rust) applications. Amounts can exceed
 64 bits. Pass minor units or decimal strings to keep them exact.
 
-**Version 0.0.1 is for testing only. Use fictional balances.** The crate is
-available from this checkout and has not been published to crates.io.
+**Version 0.0.1 is for testing only. Do not use real funds.** A second review
+found unresolved defects in credit limits, refunds and nested transactions.
+Use fictional balances in an isolated database. The crate is available from
+this checkout and has not been published to crates.io.
 
 Jwallet is an independent Rust port of **[bavix/laravel-wallet](https://github.com/bavix/laravel-wallet)**.
 Thank you to **Babichev Maxim (Bavix)** and the [original contributors](https://github.com/bavix/laravel-wallet/graphs/contributors)
@@ -149,6 +151,26 @@ wallet.transfer(
     None,
 ).await?;
 ```
+
+Minor-unit methods reject fractional units by default. Use decimal strings with
+the fractional APIs for major units. A sender with 100 and zero credit cannot
+transfer 100 plus a fee of 5. Both ordinary and safe transfers check the final
+debit. A pending withdrawal does not reserve funds.
+
+For an ordinary transfer between two persisted wallets, save an operation UUID
+in your application before the first call. Reuse that UUID and the exact request
+after a lost response. Authorize both wallets on every attempt.
+
+```rust
+let receipt = wallet.transfer_once(
+    &sender_wallet, &recipient_wallet, "40", operation_uuid, None,
+).await?;
+```
+
+This call owns its transaction. It returns the original transfer on a matching
+retry and rejects a changed request. Other calls can post identical metadata
+multiple times. For customer batches use `TransferQueryHandler.apply_checked`.
+The upstream low-level `TransferQueryHandler.apply` allows overdrafts.
 
 For exchange, `Wallet::exchange` uses the configured `ExchangeConverter`.
 The default converter keeps the amount unchanged. Supply your own rates.

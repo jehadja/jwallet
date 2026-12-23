@@ -26,6 +26,12 @@ impl BookkeeperService {
     pub async fn multi_sync(&self, values: Vec<(String, NumberInput)>) -> Result<bool, Error> {
         self.storage.multi_sync(values).await
     }
+    pub(crate) async fn publish(
+        &self,
+        values: Vec<(String, NumberInput)>,
+    ) -> Result<Vec<String>, Error> {
+        self.storage.publish(values).await
+    }
     pub async fn sync(
         &self,
         wallet: &Wallet,
@@ -42,7 +48,39 @@ impl BookkeeperService {
             .expect("one wallet produces one balance")
             .1)
     }
+    /// Wallet posting reads use the writer. Direct Bookkeeper reads retain
+    /// their lower-level cache semantics. A warm cache can be process-local
+    /// or contain a precommit value from a transaction still in progress.
+    pub(crate) async fn posting_base(&self, wallet: &Wallet) -> Result<(String, String), Error> {
+        let cached = self.amount(wallet).await?;
+        if !wallet.exists() {
+            return Ok((cached.clone(), cached));
+        }
+        let stored = crate::persistence::read_wallet_balance(wallet, true).await?;
+        let logical = wallet.logical_balance(&stored, &cached);
+        Ok((stored, logical))
+    }
+
     pub async fn increase(
+        &self,
+        wallet: &Wallet,
+        value: impl Into<NumberInput>,
+    ) -> Result<String, Error> {
+        let stored = if wallet.exists() {
+            Some(crate::persistence::read_wallet_balance(wallet, true).await?)
+        } else {
+            None
+        };
+        let value = self.increase_cached(wallet, value).await?;
+        wallet.set_balance_override(
+            stored
+                .filter(|sql| *sql != value)
+                .map(|sql| (sql, value.clone())),
+        );
+        Ok(value)
+    }
+
+    async fn increase_cached(
         &self,
         wallet: &Wallet,
         value: impl Into<NumberInput>,
@@ -66,6 +104,7 @@ impl BookkeeperService {
         }
     }
     pub async fn forget(&self, wallet: &Wallet) -> Result<bool, Error> {
+        wallet.set_balance_override(None);
         self.storage.forget(&wallet.uuid()).await
     }
     pub async fn multi_increase(

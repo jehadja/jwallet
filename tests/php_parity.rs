@@ -275,3 +275,9 @@ mod regulator_global_checks;
 
 #[path = "php_parity/regulator_scratch_checks.rs"]
 mod regulator_scratch_checks;
+
+#[path = "php_parity/financial_hardening.rs"]
+mod financial_hardening;
+
+#[path = "php_parity/operation_replay_checks.rs"]
+mod operation_replay_checks;

@@ -154,3 +154,43 @@ async fn unsaved_transaction_refresh_is_a_noop_and_reset_reaches_flag_validation
     assert_eq!(user.balance_int().await.unwrap(), 10);
     assert_eq!(Transaction::query().count().await.unwrap(), 1);
 }
+
+#[laravel::test(app = crate::support::create_app)]
+async fn integrity_stale_transaction_cannot_confirm_reused_key(_app: laravel::Application) {
+    let user = UserFactory::create().await.unwrap();
+    let pending = user.deposit_with_options(21, None, false).await.unwrap();
+    let uuid = pending.uuid();
+    let tables = laravel::resolve::<WalletTables>().await.unwrap();
+    let table = tables.physical(&tables.transaction);
+    let pending_id = id(pending.key());
+    let replacement = user.deposit_with_options(21, None, false).await.unwrap();
+    assert_eq!(
+        laravel::db::table(table.as_str())
+            .filter(laravel::db::col("id").eq(pending_id))
+            .delete()
+            .await
+            .unwrap(),
+        1
+    );
+    assert_eq!(
+        laravel::db::table(table.as_str())
+            .filter(laravel::db::col("id").eq(id(replacement.key())))
+            .update(laravel::db::values! {id:pending_id})
+            .await
+            .unwrap(),
+        1
+    );
+    let wallet = user.wallet().await.unwrap();
+    assert_native_missing(actual_error(wallet.safe_confirm(&pending).await)).await;
+    assert_eq!(pending.uuid(), uuid);
+    assert_eq!(user.balance_int().await.unwrap(), 0);
+    assert!(!pending.save().await.unwrap());
+    assert_eq!(
+        laravel::db::table(table.as_str())
+            .filter(laravel::db::col("confirmed").eq(true))
+            .count()
+            .await
+            .unwrap(),
+        0
+    );
+}

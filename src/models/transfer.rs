@@ -15,7 +15,7 @@ impl Transfer {
     fn attribute(&self, name: &str) -> Option<A> {
         self._record.state().attribute(name)
     }
-    fn linked_key(&self, name: &str) -> Option<WalletKey> {
+    pub(crate) fn linked_key(&self, name: &str) -> Option<WalletKey> {
         match self.attribute(name) {
             Some(A::Integer(n)) => Some(WalletKey::Integer(n)),
             Some(A::Text(s)) => Some(WalletKey::Text(s)),
@@ -92,6 +92,15 @@ impl Transfer {
             "withdraw" => relations.withdraw.is_some(),
             _ => false,
         }
+    }
+    pub(crate) fn set_transaction_relations(
+        &self,
+        withdraw: Option<Arc<Transaction>>,
+        deposit: Option<Arc<Transaction>>,
+    ) {
+        let mut relations = self.relations.lock().expect("transfer relation cache");
+        relations.withdraw = Some(withdraw);
+        relations.deposit = Some(deposit);
     }
     pub(crate) fn set_relations(
         &self,

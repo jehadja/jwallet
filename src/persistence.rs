@@ -338,6 +338,13 @@ pub async fn find_default_wallets(
     Ok(wallets)
 }
 
+fn key_binding(key: &WalletKey) -> db::Value<'static> {
+    match key {
+        WalletKey::Integer(value) => db::Value::BigInteger(Some(*value)),
+        WalletKey::Text(value) => db::Value::Text(Some(value.clone().into())),
+    }
+}
+
 async fn load_transaction_wallets(transactions: &[Arc<Transaction>]) -> Result<(), Error> {
     let mut groups: indexmap::IndexMap<Option<String>, Vec<Arc<Transaction>>> =
         indexmap::IndexMap::new();
@@ -362,13 +369,7 @@ async fn load_transaction_wallets(transactions: &[Arc<Transaction>]) -> Result<(
         let mut wallets = std::collections::HashMap::new();
         if !keys.is_empty() {
             let route = route::configured_wallet_route_on(parent.as_deref()).await?;
-            let values = keys
-                .keys()
-                .map(|key| match key {
-                    WalletKey::Integer(value) => db::Value::BigInteger(Some(*value)),
-                    WalletKey::Text(value) => db::Value::Text(Some(value.clone().into())),
-                })
-                .collect::<Vec<_>>();
+            let values = keys.keys().map(key_binding);
             let rows = route
                 .query()
                 .filter(db::col("id").is_in(values))
@@ -409,6 +410,63 @@ impl<F: Fn() -> bool> Drop for PendingWalletInsert<F> {
             self.state.replace_seed(seed);
         }
     }
+}
+
+// A reused primary key must never let a retained model write to the new row.
+// Match the original UUID even when the caller changed the in-memory value.
+fn original_uuid(route: &NativeRoute, original: Option<A>) -> Result<db::Condition, Error> {
+    let Some(A::Text(uuid)) = original else {
+        return Err(Error::runtime("Missing persisted record UUID"));
+    };
+    Ok(db::col("uuid").eq(uuid::text_on(uuid, route.connection.driver())?))
+}
+
+pub(crate) fn original_holder(wallet: &Wallet) -> Result<db::Condition, Error> {
+    let state = wallet.record_state().expect("wallet state");
+    let Some(A::Text(kind)) = state.original_attribute("holder_type") else {
+        return Err(Error::runtime("Missing persisted holder type"));
+    };
+    let id = match state.original_attribute("holder_id") {
+        Some(A::Integer(id)) => id,
+        Some(A::Text(id)) => id
+            .parse()
+            .map_err(|_| Error::runtime("Invalid persisted holder ID"))?,
+        _ => return Err(Error::runtime("Missing persisted holder ID")),
+    };
+    Ok(db::all([
+        db::col("holder_type").eq(kind),
+        db::col("holder_id").eq(id),
+    ]))
+}
+
+fn wallet_identity(wallet: &Wallet, route: &NativeRoute) -> Result<db::Condition, Error> {
+    let state = wallet.record_state().expect("wallet state");
+    let deleted = match state.original_attribute("deleted_at") {
+        None | Some(A::Null) => db::col("deleted_at").is_null(),
+        _ => db::col("deleted_at").is_not_null(),
+    };
+    Ok(db::all([
+        original_uuid(route, state.original_attribute("uuid"))?,
+        original_holder(wallet)?,
+        deleted,
+    ]))
+}
+
+async fn update_wallet(query: db::Builder, changes: db::Values) -> Result<(), Error> {
+    let changed = query
+        .update(changes)
+        .await
+        .map_err(Error::from_framework_transport)?;
+    // Some drivers count only changed rows on an idempotent save.
+    if changed == 0
+        && !query
+            .exists()
+            .await
+            .map_err(Error::from_framework_transport)?
+    {
+        return Err(Error::runtime("Wallet identity or deletion state changed"));
+    }
+    Ok(())
 }
 
 pub async fn save_wallet(wallet: &Wallet) -> Result<bool, Error> {
@@ -468,12 +526,12 @@ async fn save_wallet_row(wallet: &Wallet) -> Result<bool, Error> {
                 _ => None,
             })
             .or_else(|| seed.key.clone());
-        route
-            .query()
+        let query = route
+            .ledger_write()
+            .await?
             .filter(key_condition("id", original_key.as_ref()))
-            .update(updates)
-            .await
-            .map_err(Error::from_framework_transport)?;
+            .filter(wallet_identity(wallet, &route)?);
+        update_wallet(query, updates).await?;
         state.set_attribute(
             "updated_at",
             A::DateTime(now.to_zoned_datetime(laravel::time::tz::TimeZone::UTC)),
@@ -588,13 +646,26 @@ async fn save_wallet_row(wallet: &Wallet) -> Result<bool, Error> {
 }
 
 pub async fn read_balance(wallet: &Wallet) -> Result<String, Error> {
+    read_wallet_balance(wallet, false).await
+}
+
+pub(crate) async fn read_wallet_balance(wallet: &Wallet, posting: bool) -> Result<String, Error> {
     if !wallet.exists() {
         return Ok("0".into());
     }
-    wallet_route(wallet)?
+    let route = wallet_route(wallet)?;
+    let state = wallet.record_state().expect("wallet state");
+    let mut query = route
         .query()
+        .use_write_connection()
         .filter(key_condition("id", wallet.key().as_ref()))
-        .select(["balance"])
+        .filter(original_uuid(&route, state.original_attribute("uuid"))?)
+        .filter(original_holder(wallet)?)
+        .select(["balance"]);
+    if posting && route.connection.in_transaction() {
+        query = query.lock_for_update();
+    }
+    query
         .first::<String>()
         .await
         .map_err(Error::from_framework_transport)?
@@ -602,13 +673,17 @@ pub async fn read_balance(wallet: &Wallet) -> Result<String, Error> {
 }
 
 pub async fn write_balance(wallet: &Wallet, balance: &str) -> Result<(), Error> {
-    wallet_route(wallet)?
-        .query()
+    let route = wallet_route(wallet)?;
+    let query = route
+        .ledger_write()
+        .await?
         .filter(key_condition("id", wallet.key().as_ref()))
-        .update(values! { balance: balance, updated_at: laravel::now().timestamp() })
-        .await
-        .map_err(Error::from_framework_transport)?;
-    Ok(())
+        .filter(wallet_identity(wallet, &route)?);
+    update_wallet(
+        query,
+        values! { balance: balance, updated_at: laravel::now().timestamp() },
+    )
+    .await
 }
 
 pub async fn create_transaction(
@@ -665,17 +740,27 @@ pub(crate) async fn transaction_by_id_on(
     parent: Option<&str>,
 ) -> Result<Option<Arc<Transaction>>, Error> {
     let route = route::configured_transaction_route_on(parent).await?;
-    transaction_by_route(key, &route).await
+    transaction_by_route(key, &route, None).await
 }
 async fn transaction_by_route(
     key: Option<&WalletKey>,
     route: &NativeRoute,
+    retained: Option<&TransactionRecordState>,
 ) -> Result<Option<Arc<Transaction>>, Error> {
     let Some(key) = key else {
         return Ok(None);
     };
-    let row = transaction_query_on(&crate::models::TransactionQuery::default(), route)
-        .filter(key_condition(&transaction_column("id", route), Some(key)))
+    let mut query = transaction_query_on(&crate::models::TransactionQuery::default(), route)
+        .filter(key_condition(&transaction_column("id", route), Some(key)));
+    if let Some(state) = retained {
+        if state.original_attribute("id") != Some(key_value(key)) {
+            return Ok(None);
+        }
+        query = query
+            .use_write_connection()
+            .filter(original_uuid(route, state.original_attribute("uuid"))?);
+    }
+    let row = query
         .first::<TransactionRow>()
         .await
         .map_err(Error::from_framework_transport)?;
@@ -687,16 +772,12 @@ async fn transaction_by_route(
         .map_err(Error::from_framework_transport)?;
     Ok(Some(hydrate_transaction(row, &factories, route)?))
 }
-pub async fn reload_transaction(transaction: &Transaction) -> Result<(), Error> {
-    if !transaction
-        .record_state()
-        .expect("transaction state")
-        .exists()
-    {
-        return Ok(());
-    }
+pub(crate) async fn retained_transaction(
+    transaction: &Transaction,
+) -> Result<Arc<Transaction>, Error> {
+    let state = transaction.record_state().expect("transaction state");
     let route = transaction_route(transaction)?;
-    let fresh = transaction_by_route(transaction.key().as_ref(), &route)
+    transaction_by_route(transaction.key().as_ref(), &route, Some(state))
         .await?
         .ok_or_else(|| {
             let model = route
@@ -706,23 +787,88 @@ pub async fn reload_transaction(transaction: &Transaction) -> Result<(), Error> 
                 .map(crate::records::ModelIdentity::rust_name)
                 .unwrap_or(std::any::type_name::<crate::records::BaseTransactionRecord>());
             Error::infrastructure(laravel::model::ModelNotFound { model, key: None }.into())
-        })?;
-    transaction
-        .record_state()
-        .expect("transaction state")
-        .replace_seed(fresh.record_state().expect("transaction state").snapshot());
+        })
+}
+
+pub(crate) async fn refresh_from_transaction(
+    transaction: &Transaction,
+    fresh: &Transaction,
+) -> Result<(), Error> {
+    let state = transaction.record_state().expect("transaction state");
+    state.replace_seed(fresh.record_state().expect("transaction state").snapshot());
     transaction.refresh_loaded_relations().await?;
     Ok(())
 }
+pub async fn reload_transaction(transaction: &Transaction) -> Result<(), Error> {
+    let state = transaction.record_state().expect("transaction state");
+    if !state.exists() {
+        return Ok(());
+    }
+    let fresh = retained_transaction(transaction).await?;
+    refresh_from_transaction(transaction, &fresh).await
+}
+
+/// Immutable comparison values for a single conditional confirmation write.
+pub(crate) struct ConfirmationClaim {
+    id: Option<WalletKey>,
+    pub(crate) wallet: Option<WalletKey>,
+    pub(crate) uuid: String,
+    pub(crate) kind: crate::models::TransactionType,
+    pub(crate) amount: String,
+    pub(crate) confirmed: bool,
+}
+impl ConfirmationClaim {
+    pub(crate) fn capture(transaction: &Transaction) -> Self {
+        Self {
+            id: transaction.key(),
+            wallet: transaction.wallet_key(),
+            uuid: transaction.uuid(),
+            kind: transaction.transaction_type(),
+            amount: transaction.amount(),
+            confirmed: transaction.confirmed(),
+        }
+    }
+}
+
 pub async fn set_transaction_confirmation(
     transaction: &Transaction,
     confirmed: bool,
     updated: laravel::time::ZonedDateTime,
 ) -> Result<bool, Error> {
-    let rows = transaction_route(transaction)?
+    claim_transaction_confirmation(
+        transaction,
+        &ConfirmationClaim::capture(transaction),
+        confirmed,
+        updated,
+    )
+    .await
+}
+
+pub(crate) async fn claim_transaction_confirmation(
+    transaction: &Transaction,
+    expected: &ConfirmationClaim,
+    confirmed: bool,
+    updated: laravel::time::ZonedDateTime,
+) -> Result<bool, Error> {
+    let route = transaction_route(transaction)?;
+    let kind = match expected.kind {
+        crate::models::TransactionType::Deposit => "deposit",
+        crate::models::TransactionType::Withdraw => "withdraw",
+    };
+    let claim = route
         .ledger_write()
         .await?
-        .filter(key_condition("id", transaction.key().as_ref()))
+        .filter(key_condition("id", expected.id.as_ref()))
+        .filter(key_condition("wallet_id", expected.wallet.as_ref()))
+        .filter(db::col("uuid").eq(uuid::text_on(
+            expected.uuid.clone(),
+            route.connection.driver(),
+        )?))
+        .filter(db::col("type").eq(kind))
+        .filter(db::col("amount").eq(expected.amount.clone()))
+        .filter(db::col("confirmed").eq(!confirmed))
+        .filter(db::col("deleted_at").is_null());
+    let rows = claim
         .update(values! {confirmed:confirmed,updated_at:updated.timestamp()})
         .await
         .map_err(Error::from_framework_transport)?;
@@ -734,6 +880,17 @@ pub async fn set_transaction_confirmation(
     }
     Ok(rows > 0)
 }
+async fn active_transaction_write(transaction: &Transaction) -> Result<db::Builder, Error> {
+    let route = transaction_route(transaction)?;
+    let state = transaction.record_state().expect("transaction state");
+    Ok(route
+        .ledger_write()
+        .await?
+        .filter(key_condition("id", transaction.key().as_ref()))
+        .filter(original_uuid(&route, state.original_attribute("uuid"))?)
+        .filter(db::col("deleted_at").is_null()))
+}
+
 pub async fn save_transaction(transaction: &Transaction) -> Result<bool, Error> {
     let state = transaction.record_state().expect("transaction state");
     let seed = state.snapshot();
@@ -760,10 +917,8 @@ pub async fn save_transaction(transaction: &Transaction) -> Result<bool, Error> 
             )?,
         );
     }
-    let rows = transaction_route(transaction)?
-        .ledger_write()
+    let rows = active_transaction_write(transaction)
         .await?
-        .filter(key_condition("id", transaction.key().as_ref()))
         .update(values)
         .await
         .map_err(Error::from_framework_transport)?;
@@ -829,6 +984,14 @@ impl db::FromRow for TransferRow {
 impl TransferRow {
     async fn model(self, route: &NativeRoute) -> Result<Arc<crate::models::Transfer>, Error> {
         let Self { base: row, extras } = self;
+        if crate::transfer::TransferStatus::from_name(&row.status).is_none()
+            || row
+                .status_last
+                .as_deref()
+                .is_some_and(|name| crate::transfer::TransferStatus::from_name(name).is_none())
+        {
+            return Err(Error::runtime("Invalid persisted transfer status"));
+        }
         let date = |date: Option<laravel::time::Timestamp>| {
             date.map(|v| A::DateTime(v.to_zoned_datetime(laravel::time::tz::TimeZone::UTC)))
                 .unwrap_or(A::Null)
@@ -1136,6 +1299,9 @@ fn hydrate_transaction(
     route: &NativeRoute,
 ) -> Result<Arc<Transaction>, Error> {
     let TransactionRow { base: row, extras } = row;
+    if !matches!(row.kind.as_str(), "deposit" | "withdraw") {
+        return Err(Error::runtime("Invalid persisted transaction type"));
+    }
     let date = |date: Option<laravel::time::Timestamp>| {
         date.map(|date| A::DateTime(date.to_zoned_datetime(laravel::time::tz::TimeZone::UTC)))
             .unwrap_or(A::Null)
@@ -1245,9 +1411,11 @@ pub async fn wallet_reload(wallet: &Wallet) -> Result<(), Error> {
     let state = wallet
         .record_state()
         .expect("wallet always owns record state");
-    let row = wallet_route(wallet)?
+    let route = wallet_route(wallet)?;
+    let row = route
         .query()
         .filter(key_condition("id", wallet.key().as_ref()))
+        .filter(original_uuid(&route, state.original_attribute("uuid"))?)
         .first::<WalletRow>()
         .await
         .map_err(Error::from_framework_transport)?
@@ -1260,7 +1428,7 @@ pub async fn wallet_reload(wallet: &Wallet) -> Result<(), Error> {
                 None,
             )
         })?;
-    let mut seed = row.seed(&wallet_route(wallet)?);
+    let mut seed = row.seed(&route);
     seed.table = Some(wallet.get_table());
     seed.connection = state.configured_connection();
     state.replace_seed(seed);
@@ -1286,13 +1454,20 @@ pub async fn transaction_update_confirmed(
 pub async fn transaction_sum_amount(
     query: &crate::models::TransactionQuery,
 ) -> Result<crate::NumberInput, Error> {
-    let amounts = transaction_query(query)
+    use laravel::stream::TryStreamExt;
+    let mut amounts = transaction_query(query)
         .await?
         .select(["amount"])
-        .get::<String>()
+        .cursor::<String>();
+    let mut sum = crate::math::text_decimal::ExactSum::new();
+    while let Some(amount) = amounts
+        .try_next()
         .await
-        .map_err(Error::from_framework_transport)?;
-    Ok(crate::math::text_decimal::exact_sum(amounts)?.into())
+        .map_err(Error::from_framework_transport)?
+    {
+        sum.push(amount)?;
+    }
+    Ok(sum.finish()?.into())
 }
 
 pub async fn transaction_delete(query: &crate::models::TransactionQuery) -> Result<u64, Error> {
@@ -1477,3 +1652,26 @@ pub use repositories::{
     repository_find_transactions, repository_find_transfers, repository_insert_transaction,
     repository_insert_transactions, repository_insert_transfer, repository_insert_transfers,
 };
+
+mod refund;
+pub(crate) use refund::lock_refund;
+
+/// Include soft-deleted transfers so a retired key cannot be reused.
+pub(crate) async fn operation_by_uuid(
+    key: &str,
+) -> Result<Option<Arc<crate::models::Transfer>>, Error> {
+    let route = configured_transfer_route().await?;
+    let row = route
+        .ledger_write()
+        .await?
+        .filter(db::col("uuid").eq(uuid::text_on(key, route.connection.driver())?))
+        .use_write_connection()
+        .lock_for_update()
+        .first::<TransferRow>()
+        .await
+        .map_err(Error::from_framework_transport)?;
+    match row {
+        Some(row) => Ok(Some(row.model(&route).await?)),
+        None => Ok(None),
+    }
+}

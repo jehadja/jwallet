@@ -50,11 +50,31 @@ async fn store(Params((name, amount)): Params<(String, String)>) -> (StatusCode,
     match examples::run(example, &amount).await {
         Ok(result) => (StatusCode::OK, Json(result)),
         Err(error) => {
-            eprintln!("Playground error: {error}");
+            eprintln!("{}", playground_diagnostic(error.as_ref()));
             (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 Json(json!({"error":"The example failed. Its temporary database was discarded."})),
             )
         }
+    }
+}
+
+fn playground_diagnostic(error: &(dyn std::error::Error + 'static)) -> &'static str {
+    match error.downcast_ref::<jwallet::Error>() {
+        Some(wallet) if wallet.sql_commit_acknowledged() => "Playground failed after SQL commit",
+        Some(_) => "Playground wallet operation failed",
+        None => "Playground example failed",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn playground_diagnostic_omits_error_text() {
+        let failure = std::io::Error::other("private metadata\nsynthetic marker");
+        let diagnostic = super::playground_diagnostic(&failure);
+        assert!(!diagnostic.contains("private metadata"));
+        assert!(!diagnostic.contains("synthetic marker"));
+        assert_eq!(diagnostic.lines().count(), 1);
     }
 }

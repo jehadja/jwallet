@@ -94,3 +94,37 @@ async fn flush_clears_the_store_and_missing_values_are_typed(_app: laravel::Appl
     assert_eq!(failure.kind(), ErrorKind::RecordNotFound);
     assert_eq!(failure.code(), "512");
 }
+
+#[laravel::test(app = crate::support::create_app)]
+async fn integrity_forget_is_scoped_to_one_wallet_and_preserves_active_lock(
+    _app: laravel::Application,
+) {
+    let storage = storage().await;
+    let cache = laravel::cache::store("memory").unwrap();
+    let lock = cache.lock("wallet_lock::first", Duration::from_secs(30));
+    assert!(lock.acquire().await.unwrap());
+    storage.sync("first", 10).await.unwrap();
+    storage.sync("second", 20).await.unwrap();
+    cache
+        .put("unrelated", "marker", Duration::from_secs(60))
+        .await
+        .unwrap();
+    assert!(storage.forget("first").await.unwrap());
+    assert_eq!(
+        storage.get("first").await.unwrap_err().kind(),
+        ErrorKind::RecordNotFound
+    );
+    assert_eq!(storage.get("second").await.unwrap(), "20");
+    assert_eq!(
+        cache.get::<String>("unrelated").await.unwrap().as_deref(),
+        Some("marker")
+    );
+    assert!(
+        !cache
+            .lock("wallet_lock::first", Duration::from_secs(30))
+            .acquire()
+            .await
+            .unwrap()
+    );
+    assert!(lock.release().await.unwrap());
+}

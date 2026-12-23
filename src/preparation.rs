@@ -152,6 +152,11 @@ impl WalletPreparation for DefaultPreparation {}
 
 #[async_trait::async_trait]
 pub trait ConsistencyPolicy: Send + Sync {
+    /// Opt in to PHP's fractional minor-unit postings. These can round differently
+    /// when applied separately and when reconciling the confirmed ledger.
+    fn allow_fractional_minor_units(&self) -> bool {
+        false
+    }
     fn check_positive(&self, context: &PreparationContext<'_>, amount: &str) -> Result<(), Error> {
         context.default_check_positive(amount)
     }
